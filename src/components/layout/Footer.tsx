@@ -1,107 +1,95 @@
 import { Link } from "react-router-dom";
-import { Mail, Instagram, Linkedin } from "lucide-react";
-import { clubConfig } from "@/data/clubConfig";
+import { site } from "@/data/site";
+import Logo from "./Logo";
+import Icon from "@/components/ui/Icon";
 
-const footerLinks = [
-  {
-    title: "Explore",
-    links: [
-      { label: "About Us", href: "/about" },
-      { label: "Events & Competitions", href: "/competitions" },
-      { label: "Resources & Roadmaps", href: "/resources" },
-      { label: "Blog & Articles", href: "/blogs" },
-      { label: "Announcements", href: "/announcements" },
-    ],
-  },
-  {
-    title: "Organization",
-    links: [
-      { label: "Our Team", href: "/team" },
-      { label: "Specialized Divisions", href: "/investment-team" },
-      { label: "Partners & Sponsors", href: "/sponsors" },
-    ],
-  },
+const explore = [
+  { label: "About", to: "/about" },
+  { label: "What We Do", to: "/what-we-do" },
+  { label: "Team & Alumni", to: "/team" },
+  { label: "Stories", to: "/stories" },
+  { label: "Join ShARE", to: "/join" },
 ];
+
+const linkCls =
+  "text-sm text-sage transition-colors duration-300 hover:text-cream";
 
 export default function Footer() {
   return (
-    <footer className="bg-neutral-950 border-t border-neutral-900 text-neutral-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
-          {/* Brand Info */}
-          <div className="md:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center font-bold text-xs text-neutral-200">
-                {clubConfig.acronym}
-              </div>
-              <div>
-                <span className="font-bold text-base text-neutral-100 block">
-                  {clubConfig.name}
-                </span>
-                <span className="text-xs text-neutral-400 block">
-                  {clubConfig.institution}
-                </span>
-              </div>
-            </Link>
-            <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    <footer className="border-t border-edge bg-black">
+      <div className="container-x pb-10 pt-16 md:pt-20">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-6 text-sm text-sage">Do Well. Do Good.</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-sage">
+              Part of the Do Well Do Good (DWDG) Future Leaders Programme.{" "}
+              <span className="mt-1.5 inline-block rounded-md border border-dashed border-edge-2 px-2 py-0.5 text-xs text-sage-2">
+                DWDG logo
+              </span>
             </p>
-            {/* Social Links */}
-            <div className="flex items-center gap-2 pt-2">
-              <a
-                href={clubConfig.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-8 h-8 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:border-neutral-700 transition-colors"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={clubConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:border-neutral-700 transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${clubConfig.email}`}
-                aria-label="Email"
-                className="w-8 h-8 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-neutral-100 hover:border-neutral-700 transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Nav Columns */}
-          {footerLinks.map((column) => (
-            <div key={column.title} className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-200">
-                {column.title}
-              </h3>
-              <ul className="space-y-2 text-sm">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      to={link.href}
-                      className="hover:text-neutral-100 transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Explore">
+            <h2 className="mb-5 text-sm font-semibold text-cream">Explore</h2>
+            <ul className="space-y-3">
+              {explore.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className={linkCls}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Contact">
+            <h2 className="mb-5 text-sm font-semibold text-cream">Contact</h2>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/contact" className={linkCls}>
+                  Contact form
+                </Link>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className={`${linkCls} break-all`}>
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <Link to="/contact?type=partner" className={linkCls}>
+                  Partner with us
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Follow">
+            <h2 className="mb-5 text-sm font-semibold text-cream">Follow</h2>
+            <ul className="space-y-3">
+              {site.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group inline-flex items-center gap-1.5 ${linkCls}`}
+                  >
+                    {s.label}
+                    <span className="arrow-slide text-sage-2 group-hover:text-lime">
+                      <span className="inline-flex">
+                        <Icon name="arrowUpRight" className="h-3 w-3" strokeWidth={2} />
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        {/* Bottom Sub-footer */}
-        <div className="mt-12 pt-8 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>© {new Date().getFullYear()} {clubConfig.name}. All rights reserved.</p>
-          <p>Skeletal wireframe foundation built with React + Vite + TypeScript + Tailwind.</p>
+        <div className="mt-16 flex flex-col gap-2 border-t border-edge pt-6 text-xs text-sage-2 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} ShARE IIT Bombay</p>
         </div>
       </div>
     </footer>

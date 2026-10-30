@@ -1,383 +1,313 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Trophy,
-  Users,
-  Layers,
-  Sparkles,
-  Building2,
-  FileText,
-  CheckCircle2,
-} from "lucide-react";
-import { clubConfig } from "@/data/clubConfig";
-import { eventsData } from "@/data/events";
-import { blogPosts } from "@/data/blogs";
-import { sponsors } from "@/data/sponsors";
+
+import { home } from "@/data/copy";
+import { heroStats, site } from "@/data/site";
+import { img } from "@/data/images";
+import { pillars } from "@/data/programme";
+import { cases } from "@/data/projects";
+
+import Section from "@/components/ui/Section";
+import SectionHead, { Label } from "@/components/ui/SectionHead";
+import Reveal, { RevealLines } from "@/components/ui/Reveal";
+import Figure from "@/components/ui/Figure";
+import Card from "@/components/ui/Card";
+import Icon from "@/components/ui/Icon";
+import Button, { TextLink } from "@/components/ui/Button";
+
+import StatStrip from "@/components/sections/StatStrip";
+import YearFlow from "@/components/sections/YearFlow";
+import VoicesSlider from "@/components/sections/VoicesSlider";
+import CaseCard from "@/components/sections/CaseCard";
+import CaseModal from "@/components/sections/CaseModal";
+import ClosingBanner from "@/components/sections/ClosingBanner";
+
+import { useScrollVar } from "@/lib/useScrollVar";
+
+const WHAT_WE_DO = [
+  {
+    title: "Projects",
+    body: "Consulting for start-ups and NGOs, from market sizing to go-to-market.",
+    to: "/what-we-do/projects",
+    figure: img.doProjects,
+  },
+  {
+    title: "Events",
+    body: "Industry sessions, strategy games and the global World Seminar.",
+    to: "/what-we-do/events",
+    figure: img.doEvents,
+  },
+  {
+    title: "Networking",
+    body: "ShARE chapters across India and top universities worldwide.",
+    to: "/what-we-do/networking",
+    figure: img.doNetworking,
+  },
+  {
+    title: "Weekly Sessions",
+    body: "Learning Units meet every week and compete through the year.",
+    to: "/what-we-do/weekly-sessions",
+    figure: img.doWeekly,
+  },
+];
+
+const GLIMPSES = [
+  img.glimpseSession,
+  img.glimpseCase,
+  img.glimpseInterLU,
+  img.glimpseGroup,
+];
 
 export default function HomePage() {
-  const featuredEvents = eventsData.slice(0, 3);
-  const latestBlogs = blogPosts.slice(0, 3);
-
-  const domains = [
-    {
-      title: "Lorem Focus Domain One",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      tags: ["Topic A", "Topic B", "Topic C"],
-    },
-    {
-      title: "Lorem Focus Domain Two",
-      desc: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      tags: ["Topic D", "Topic E", "Topic F"],
-    },
-    {
-      title: "Lorem Focus Domain Three",
-      desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      tags: ["Topic G", "Topic H", "Topic I"],
-    },
-    {
-      title: "Lorem Focus Domain Four",
-      desc: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      tags: ["Topic J", "Topic K", "Topic L"],
-    },
-    {
-      title: "Lorem Focus Domain Five",
-      desc: "Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor pellentesque nibh.",
-      tags: ["Topic M", "Topic N", "Topic O"],
-    },
-    {
-      title: "Lorem Focus Domain Six",
-      desc: "Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod in pharetra a ultricies in.",
-      tags: ["Topic P", "Topic Q", "Topic R"],
-    },
-  ];
+  const [openCase, setOpenCase] = useState<number | null>(null);
+  const heroPhoto = useScrollVar<HTMLDivElement>(0.35);
 
   return (
-    <div className="flex flex-col w-full">
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
-        {/* Meme Background Placeholder */}
-        <div className="meme-bg-container">
-          <img
-            src={clubConfig.memes.heroBg}
-            alt="Meme background placeholder"
-            className="w-full h-full object-cover opacity-30"
-          />
-          <div className="meme-bg-overlay" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
-          <div className="skeleton-badge mx-auto">
-            <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
-            <span>{clubConfig.institution} · {clubConfig.acronym}</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-neutral-100">
-            Lorem Ipsum Dolor Sit Amet
+    <div className="page-enter">
+      {/* ───────────────────────── hero ───────────────────────── */}
+      <section className="relative overflow-hidden pt-32 md:pt-40">
+        <div className="container-x">
+          <p className="hero-after mb-8" style={{ ["--d" as string]: "0ms" }}>
+            <Label>{site.kicker}</Label>
+          </p>
+          <h1 className="display-xl text-cream">
+            <span className="hero-line">
+              <span style={{ ["--d" as string]: "80ms" }}>{home.headline[0]}</span>
+            </span>
+            <span className="hero-line mt-[0.06em] pb-[0.04em]">
+              <span
+                className="relative px-[0.08em] text-black"
+                style={{ ["--d" as string]: "260ms" }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="hero-band"
+                  style={{ ["--d" as string]: "520ms" }}
+                />
+                <span className="relative">{home.headline[1]}</span>
+              </span>
+            </span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-            {clubConfig.tagline} Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link to="/competitions" className="skeleton-btn-primary">
-              <Trophy className="w-4 h-4" />
-              <span>Explore Events</span>
-            </Link>
-            <Link to="/resources" className="skeleton-btn-secondary">
-              <span>View Resources</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Quick Metrics Bar */}
-          <div className="pt-8">
-            <div className="skeleton-card p-6 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {clubConfig.stats.map((stat) => (
-                <div key={stat.label} className="text-center space-y-1">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-neutral-100">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-neutral-400 font-medium uppercase tracking-wider">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= ABOUT / MISSION HIGHLIGHTS ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="skeleton-badge">
-                <Users className="w-3.5 h-3.5 text-neutral-400" />
-                <span>About Our Society</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-100">
-                Lorem Ipsum Dolor Sit Amet Consectetur
-              </h2>
-              <p className="text-neutral-400 leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
-              <p className="text-neutral-400 leading-relaxed">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </p>
-              <div>
-                <Link to="/about" className="skeleton-btn-secondary">
-                  <span>Read Full Story</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Visual Box / Placeholder Card */}
-            <div className="skeleton-card p-8 relative overflow-hidden space-y-4">
-              <h3 className="text-xl font-bold text-neutral-200">
-                Lorem Core Pillars
-              </h3>
-              <ul className="space-y-3 text-sm text-neutral-400">
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-neutral-300 shrink-0 mt-0.5" />
-                  <span>Lorem ipsum pillar one: Hands-on structured workshops & case studies.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-neutral-300 shrink-0 mt-0.5" />
-                  <span>Lorem ipsum pillar two: Inter-collegiate competitions with industry mentorship.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-neutral-300 shrink-0 mt-0.5" />
-                  <span>Lorem ipsum pillar three: Publications, reports, and community projects.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FOCUS AREAS / DOMAINS ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-900/30">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className="skeleton-badge mx-auto">
-              <Layers className="w-3.5 h-3.5 text-neutral-400" />
-              <span>What We Do</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-100">
-              Lorem Focus Areas & Wings
-            </h2>
-            <p className="text-neutral-400">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero sed cursus ante dapibus diam.
+          <div className="mt-12 grid gap-8 border-t border-edge pt-8 md:mt-16 md:grid-cols-12 md:gap-10">
+            <p
+              className="hero-after text-lg leading-relaxed text-sage md:col-span-6 md:text-xl"
+              style={{ ["--d" as string]: "900ms" }}
+            >
+              {home.intro}
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {domains.map((dom, index) => (
-              <div key={index} className="skeleton-card p-6 space-y-4 flex flex-col justify-between">
-                <div className="space-y-3">
-                  <div className="w-10 h-10 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 font-bold text-sm">
-                    0{index + 1}
-                  </div>
-                  <h3 className="text-lg font-bold text-neutral-100">
-                    {dom.title}
-                  </h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
-                    {dom.desc}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {dom.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 text-[11px] bg-neutral-800 text-neutral-400 rounded border border-neutral-700/50"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FEATURED EVENTS ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <div className="skeleton-badge">
-                <Trophy className="w-3.5 h-3.5 text-neutral-400" />
-                <span>Competitions & Events</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-neutral-100">
-                Lorem Featured Initiatives
-              </h2>
-              <p className="text-neutral-400 max-w-xl">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
-              </p>
-            </div>
-            <Link to="/competitions" className="skeleton-btn-secondary shrink-0">
-              <span>View All Events</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredEvents.map((evt) => (
-              <div key={evt.id} className="skeleton-card p-6 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded bg-neutral-800 text-neutral-300 border border-neutral-700">
-                      {evt.category}
-                    </span>
-                    <span className="text-xs text-neutral-400">{evt.date}</span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-neutral-100">
-                    {evt.title}
-                  </h3>
-
-                  <p className="text-sm text-neutral-400 line-clamp-3">
-                    {evt.shortDesc}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-neutral-800/80 flex items-center justify-between text-xs text-neutral-400">
-                  <span>{evt.allowTeams ? `Teams of ${evt.maxTeamSize}` : "Individual"}</span>
-                  <Link
-                    to={`/competitions/${evt.slug}`}
-                    className="text-neutral-200 font-semibold hover:underline inline-flex items-center gap-1"
-                  >
-                    Details <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PARTNERS / SPONSORS ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-900/20">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <div className="skeleton-badge">
-                <Building2 className="w-3.5 h-3.5 text-neutral-400" />
-                <span>Our Collaborators</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-neutral-100">
-                Lorem Partners & Sponsors
-              </h2>
-            </div>
-            <Link to="/sponsors" className="skeleton-btn-secondary shrink-0">
-              <span>Partner With Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {sponsors.map((sp) => (
-              <div
-                key={sp.id}
-                className="skeleton-card p-6 flex items-center justify-center text-center font-bold text-neutral-400 text-sm tracking-wider border-neutral-800 min-h-[90px]"
+            <div
+              className="hero-after flex flex-wrap items-start gap-3 md:col-span-5 md:col-start-8 md:justify-end"
+              style={{ ["--d" as string]: "1000ms" }}
+            >
+              <a
+                href="#what-is-share"
+                className="group inline-flex items-center gap-3 text-base font-semibold text-cream"
               >
-                {sp.logoText}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= LATEST BLOGS ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <div className="skeleton-badge">
-                <FileText className="w-3.5 h-3.5 text-neutral-400" />
-                <span>Insights & Publications</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-neutral-100">
-                Lorem Latest Articles
-              </h2>
+                <span className="link-line !text-cream">{home.cta}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-edge-2 transition-colors duration-300 group-hover:border-lime group-hover:bg-lime group-hover:text-black">
+                  <Icon name="arrowDown" className="h-4 w-4" strokeWidth={1.9} />
+                </span>
+              </a>
             </div>
-            <Link to="/blogs" className="skeleton-btn-secondary shrink-0">
-              <span>All Articles</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {latestBlogs.map((post) => (
-              <div key={post.id} className="skeleton-card p-6 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-neutral-400">
-                    <span>{post.tag}</span>
-                    <span>{post.date}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-neutral-100">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-neutral-400 line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-neutral-800">
-                  <Link
-                    to={`/blogs/${post.slug}`}
-                    className="text-xs font-semibold text-neutral-200 hover:underline inline-flex items-center gap-1"
-                  >
-                    Read Post <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
+        {/* the team photo opens out to the full width as it scrolls in */}
+        <div
+          ref={heroPhoto}
+          className="relative mt-14 md:mt-20"
+          style={{ ["--p" as string]: "0" }}
+        >
+          <div
+            className="group mx-auto max-w-[110rem] overflow-hidden"
+            style={{
+              clipPath:
+                "inset(0 calc((1 - var(--p)) * max(1.25rem, (100vw - 80rem) / 2 + 3rem)) round calc((1 - var(--p)) * 10px))",
+            }}
+          >
+            <div
+              style={{
+                transform: "scale(calc(1.06 - var(--p) * 0.06))",
+                transformOrigin: "50% 30%",
+              }}
+            >
+              <Figure img={img.heroTeam} rounded="rounded-none" priority />
+            </div>
+          </div>
+        </div>
+
+        <div className="container-x mt-16 md:mt-24">
+          <StatStrip stats={heroStats} />
+        </div>
+      </section>
+
+      {/* ───────────────────── what is ShARE ───────────────────── */}
+      <Section id="what-is-share">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-20">
+          <div>
+            <Reveal from="none" className="mb-5 block">
+              <Label>{home.whatIsShare.label}</Label>
+            </Reveal>
+            <RevealLines
+              as="h2"
+              className="display-lg text-cream"
+              lines={[home.whatIsShare.title]}
+            />
+            <Reveal delay={180}>
+              <div className="prose-share mt-7 max-w-xl">
+                {home.whatIsShare.body.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
               </div>
-            ))}
+            </Reveal>
+            <Reveal delay={280}>
+              <div className="mt-9">
+                <TextLink to="/about">{home.whatIsShare.link}</TextLink>
+              </div>
+            </Reveal>
           </div>
-        </div>
-      </section>
 
-      {/* ================= CALL TO ACTION ================= */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950 overflow-hidden">
-        {/* Meme background placeholder */}
-        <div className="meme-bg-container">
-          <img
-            src={clubConfig.memes.ctaBg}
-            alt="Meme background placeholder"
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="meme-bg-overlay" />
+          <Reveal from="left" delay={120} className="group">
+            <Figure img={img.whatIsShare} rounded="rounded-lg" />
+          </Reveal>
         </div>
+      </Section>
 
-        <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-          <div className="skeleton-badge mx-auto">
-            <span>Join the Community</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-neutral-100 tracking-tight">
-            Lorem Ready To Get Involved?
-          </h2>
-          <p className="text-neutral-400 text-base sm:text-lg leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link to="/competitions" className="skeleton-btn-primary">
-              <Trophy className="w-4 h-4" />
-              <span>Explore Events</span>
-            </Link>
-            <Link to="/team" className="skeleton-btn-secondary">
-              <Users className="w-4 h-4" />
-              <span>Meet the Team</span>
-            </Link>
-          </div>
+      {/* ───────────────────────── pillars ───────────────────────── */}
+      <Section divide>
+        <SectionHead
+          label={home.pillars.label}
+          title={home.pillars.title}
+          note={home.pillars.note}
+          aside={<TextLink to="/join">{home.pillars.link}</TextLink>}
+        />
+
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map((pillar, i) => (
+            <Reveal key={pillar.title} delay={i * 110}>
+              <Card className="group flex h-full flex-col p-6 md:p-8">
+                <Icon name={pillar.icon} className="h-6 w-6 text-lime" strokeWidth={1.6} />
+                <h3 className="display-sm mt-10 text-cream">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-sage">
+                  {pillar.short}
+                </p>
+              </Card>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      {/* ───────────────── this year at ShARE ───────────────── */}
+      <Section divide >
+        <SectionHead
+          label={home.year.label}
+          title={home.year.title}
+          note={home.year.note}
+          aside={<TextLink to="/what-we-do/events">See all events</TextLink>}
+        />
+        <div className="mt-16">
+          <YearFlow />
+        </div>
+      </Section>
+
+      {/* ───────────────────── what we do ───────────────────── */}
+      <Section divide>
+        <SectionHead label={home.whatWeDo.label} title={home.whatWeDo.title} />
+
+        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+          {WHAT_WE_DO.map((item, i) => (
+            <Reveal key={item.title} delay={i * 110}>
+              <Card
+                as={Link}
+                to={item.to}
+                className="group flex h-full flex-col overflow-hidden p-0"
+              >
+                <Figure
+                  img={item.figure}
+                  rounded="rounded-none"
+                  className="border-0"
+                />
+                <div className="flex flex-1 flex-col p-6 md:p-7">
+                  <h3 className="display-sm text-cream">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-sage">
+                    {item.body}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-lime">
+                    <span className="link-line">Learn more</span>
+                  </span>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ───────────────────────── impact ───────────────────────── */}
+      <Section divide >
+        <SectionHead
+          label={home.impact.label}
+          title={home.impact.title}
+          note={home.impact.note}
+          aside={
+            <TextLink to="/what-we-do/projects">{home.impact.link}</TextLink>
+          }
+        />
+
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
+          {cases.map((study, i) => (
+            <Reveal key={study.slug} delay={i * 110} className="h-full">
+              <CaseCard
+                study={study}
+                onOpen={() => setOpenCase(i)}
+                className="h-full"
+              />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ──────────────────── alumni voices ──────────────────── */}
+      <Section id="voices" divide>
+        <SectionHead label={home.voices.label} title={home.voices.title} />
+        <div className="mt-12">
+          <VoicesSlider />
+        </div>
+      </Section>
+
+      {/* ───────────────────────── glimpses ───────────────────────── */}
+      <Section divide>
+        <SectionHead
+          label={home.glimpses.label}
+          title={home.glimpses.title}
+          note={home.glimpses.note}
+        />
+
+        <div className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {GLIMPSES.map((figure, i) => (
+            <Reveal key={figure.file} delay={i * 90} className="group">
+              <Figure img={figure} rounded="rounded-md" />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <ClosingBanner
+        label={home.closing.label}
+        title={home.closing.title}
+        note={home.closing.note}
+        primary={{ label: "Join ShARE", to: "/join" }}
+        secondary={{ label: "Partner with us", to: "/contact?type=partner" }}
+      />
+
+      <CaseModal
+        index={openCase}
+        onClose={() => setOpenCase(null)}
+      />
     </div>
   );
 }

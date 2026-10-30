@@ -1,112 +1,722 @@
 @import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/instrument-serif/400-italic.css";
 
-:root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card-bg: #141414;
-  --card-border: #262626;
-  --muted-text: #a1a1aa;
+/* ============================================================
+   ShARE IIT Bombay design tokens
+   Black page, one green. Green is used as a field (bands, blocks,
+   buttons) rather than as a glow, and type does the rest.
+   Token names are kept from the first version so every component
+   picks up the new values without edits.
+   ============================================================ */
+
+@theme {
+  /* black and greys, all neutral */
+  --color-ink: #000000;
+  --color-ink-2: #0a0a0a;
+  --color-panel: #121212;
+  --color-panel-2: #1a1a1a;
+  --color-edge: #242424;
+  --color-edge-2: #3a3a3a;
+
+  /* greens */
+  --color-lime: #20a866; /* the ShARE green: text on black, fills under black text */
+  --color-leaf: #2db36f;
+  --color-moss: #14864a;
+  --color-forest: #0b3d23;
+
+  /* text */
+  --color-cream: #f2f2f0;
+  --color-sage: #a3a3a3;
+  --color-sage-2: #6e6e6e;
+
+  /* Schibsted Grotesk for headings: a newsroom grotesk, sturdy and direct.
+     Hanken Grotesk for reading: open, even, quiet. */
+  --font-display: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Instrument Serif, italic, for the motto only: one editorial note
+     against the grotesk, used where the type is decoration not reading. */
+  --font-motto: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 16px;
+  --radius-3xl: 22px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
+/* ============================================================
+   Base
+   ============================================================ */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    /* two soft, fixed pools of green light: the glass cards refract them,
+       otherwise frosted glass on flat black reads as plain grey */
+    background-image:
+      radial-gradient(55vw 45vw at 92% 8%, rgba(32, 168, 102, 0.13), transparent 62%),
+      radial-gradient(45vw 40vw at 4% 78%, rgba(32, 168, 102, 0.09), transparent 62%);
+    background-attachment: fixed;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: #000;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border: 2px solid #000;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-moss);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
 }
 
-/* Neutral wireframe & skeletal utility tokens */
-.skeleton-card {
-  background-color: #121212;
-  border: 1px solid #27272a;
-  border-radius: 0.75rem;
+/* Display face: Archivo pushed wide. Applies wherever the old serif was used. */
+.font-display {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
-.skeleton-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 9999px;
-  background-color: #27272a;
-  color: #e4e4e7;
-  border: 1px solid #3f3f46;
-}
+/* ============================================================
+   Utilities
+   ============================================================ */
 
-.skeleton-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  background-color: #f4f4f5;
-  color: #09090b;
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
-  cursor: pointer;
-}
-
-.skeleton-btn-primary:hover {
-  background-color: #e4e4e7;
-}
-
-.skeleton-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  background-color: #18181b;
-  color: #f4f4f5;
-  border: 1px solid #27272a;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.skeleton-btn-secondary:hover {
-  background-color: #27272a;
-  border-color: #3f3f46;
-}
-
-.skeleton-input {
+@utility container-x {
   width: 100%;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  background-color: #18181b;
-  border: 1px solid #27272a;
-  border-radius: 0.5rem;
-  color: #f4f4f5;
-  outline: none;
-  transition: border-color 0.2s ease;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .container-x {
+    padding-inline: 3rem;
+  }
 }
 
-.skeleton-input:focus {
-  border-color: #71717a;
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 620;
 }
 
-/* Background meme overlay container */
-.meme-bg-container {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
+/* Small labels: plain sentence case, no tracking, no caps. */
+@utility mono-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-.meme-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 10, 10, 0.85);
+@utility prose-share {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-sage);
 }
+.prose-share p + p {
+  margin-top: 1em;
+}
+.prose-share strong {
+  color: var(--color-cream);
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .prose-share {
+    font-size: 1.0625rem;
+  }
+}
+
+@utility hairline {
+  height: 1px;
+  background: var(--color-edge);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Components
+   ============================================================ */
+
+@layer components {
+  /* ---------- retired decoration ----------
+     The first version layered grain, blurred light discs, dot grids
+     and sweeping shimmers over everything. Kept as no-ops so old
+     markup stays harmless. */
+  .grain::after,
+  .aura,
+  .shimmer::after {
+    display: none;
+  }
+  .dotgrid,
+  .hatch {
+    background-image: none;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(var(--rx, 0px), var(--ry, 14px), 0);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .line-mask > span {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 0.9s var(--ease-out-soft);
+    transition-delay: var(--rd, 0ms);
+  }
+  .is-in .line-mask > span {
+    transform: translateY(0);
+  }
+
+  /* ---------- liquid glass ----------
+     Every panel on the site is a sheet of frosted glass over the page's
+     green light. Three layers:
+       the sheet   translucent fill, blur and saturation, a bright top lip
+       ::before    a specular highlight that sits where the pointer is
+       ::after     a green rim, lit only on the edge nearest the pointer
+     --mx / --my are written by one pointer listener in App.tsx. */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(255, 255, 255, 0.02) 38%,
+        rgba(255, 255, 255, 0.012) 62%,
+        rgba(32, 168, 102, 0.045) 100%
+      );
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.025),
+      inset 0 0 24px rgba(255, 255, 255, 0.015),
+      0 24px 48px -28px rgba(0, 0, 0, 0.9);
+    transition:
+      transform 0.6s var(--ease-out-soft),
+      border-color 0.4s ease,
+      box-shadow 0.6s var(--ease-out-soft),
+      background 0.4s ease;
+  }
+  .glass::before,
+  .glass::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .glass::before {
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.09),
+        transparent 45%
+      ),
+      radial-gradient(
+        520px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(32, 168, 102, 0.1),
+        transparent 55%
+      );
+  }
+  .glass::after {
+    inset: 0;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(64, 214, 140, 0.95),
+      rgba(32, 168, 102, 0.25) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .glass:hover::before,
+  .glass:hover::after,
+  .glass:focus-within::after {
+    opacity: 1;
+  }
+
+  /* cards that lead somewhere also lift and catch more light */
+  .card-glow {
+    border-radius: 16px;
+  }
+  .card-glow:hover,
+  .card-glow:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      inset 0 0 30px rgba(255, 255, 255, 0.03),
+      0 40px 70px -30px rgba(0, 0, 0, 0.95),
+      0 0 0 1px rgba(32, 168, 102, 0.08);
+  }
+  .card-glow:active {
+    transform: translateY(-3px) scale(0.995);
+  }
+
+  /* ---------- arrows ---------- */
+
+  .arrow-slide {
+    display: inline-flex;
+    overflow: hidden;
+    width: 1.05em;
+  }
+  .arrow-slide > span {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+  .group:hover .arrow-slide > span,
+  .arrow-slide:hover > span {
+    transform: translateX(0.15em) translateY(-0.15em);
+  }
+  .arrow-right > span {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+  .group:hover .arrow-right > span {
+    transform: translateX(0.25em);
+  }
+
+  /* ---------- links & buttons ---------- */
+
+  .link-line {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-lime);
+    text-decoration: none;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .link-line:hover::after,
+  .group:hover .link-line::after {
+    transform: scaleX(1);
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.875rem 1.375rem;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .btn > * {
+    position: relative;
+    z-index: 2;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out-soft);
+  }
+  .btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-primary {
+    background: var(--color-lime);
+    color: #000;
+    border: 1px solid var(--color-lime);
+  }
+  .btn-primary::before {
+    background: #fff;
+  }
+  .btn-primary:hover {
+    border-color: #fff;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-cream);
+    border: 1px solid var(--color-edge-2);
+  }
+  .btn-ghost::before {
+    background: var(--color-cream);
+  }
+  .btn-ghost:hover {
+    color: #000;
+    border-color: var(--color-cream);
+  }
+
+  /* on a green field */
+  .btn-dark {
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+  }
+  .btn-dark::before {
+    background: #fff;
+  }
+  .btn-dark:hover {
+    color: #000;
+  }
+  .btn-outline-dark {
+    background: transparent;
+    color: #000;
+    border: 1px solid rgba(0, 0, 0, 0.45);
+  }
+  .btn-outline-dark::before {
+    background: #000;
+  }
+  .btn-outline-dark:hover {
+    color: var(--color-lime);
+    border-color: #000;
+  }
+
+  /* ---------- chips ---------- */
+
+  .chip {
+    position: relative;
+    padding: 0.5rem 0.95rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-edge);
+    background: transparent;
+    color: var(--color-sage);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background 0.25s ease;
+  }
+  .chip:hover {
+    color: var(--color-cream);
+    border-color: var(--color-edge-2);
+  }
+  .chip[data-on="true"] {
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+    color: #000;
+    font-weight: 600;
+  }
+
+  /* ---------- forms ---------- */
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-edge-2);
+    padding: 0.75rem 0 0.65rem;
+    color: var(--color-cream);
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.3s ease;
+  }
+  .field::placeholder {
+    color: var(--color-sage-2);
+  }
+  .field:hover {
+    border-color: var(--color-sage-2);
+  }
+  .field:focus {
+    border-color: var(--color-lime);
+    outline: none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #e5484d;
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a3a3a3' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+  }
+  select.field option {
+    background: #121212;
+    color: #f2f2f0;
+  }
+
+  /* ---------- marquee ---------- */
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--mq-dur, 38s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---------- small motions ---------- */
+
+  .anim-float,
+  .anim-spin-slow,
+  .anim-pulse-ring {
+    animation: none;
+  }
+  .anim-pulse-ring {
+    display: none;
+  }
+  .anim-fade-up {
+    animation: fade-up 0.6s var(--ease-out-soft) both;
+  }
+  .anim-scale-in {
+    animation: scale-in 0.4s var(--ease-out-soft) both;
+  }
+
+  .page-enter {
+    animation: fade 0.5s ease both;
+  }
+
+  /* ---------- hero load sequence ----------
+     The one orchestrated moment on the site: the two headline lines
+     rise, then the green band wipes in under "Do good." from the left,
+     then the supporting copy settles. */
+  .hero-line {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-line > span {
+    display: inline-block;
+    animation: rise 1s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-band {
+    position: absolute;
+    inset: 0;
+    background: var(--color-lime);
+    transform-origin: left;
+    animation: wipe-in 1.1s var(--ease-in-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-after {
+    animation: fade-up 0.8s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card-glow:hover {
+    transform: none;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .line-mask > span {
+    transform: none;
+  }
+}
+

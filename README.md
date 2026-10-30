@@ -1,175 +1,109 @@
-# Club Website Template & Starter Kit
+# ShARE IIT Bombay
 
-A production-ready, modular, and unstyled frontend starter kit designed for student clubs, technical teams, and university societies. Built with **React 19, Vite, TypeScript, and Tailwind CSS**, this template provides a standardized architectural baseline that allows any organization to rapidly build, brand, and deploy a modern web presence.
+The website for ShARE IIT Bombay — the IIT Bombay chapter of the Do Well Do Good
+Future Leaders Programme.
 
----
+Built with React 19, Vite 6, TypeScript and Tailwind CSS 4.
 
-## Tech Stack
-
-| Layer | Technology | Description |
-|---|---|---|
-| **Framework** | [React 19](https://react.dev/) | Modern UI library with functional components & hooks |
-| **Tooling & Bundler** | [Vite 6](https://vite.dev/) | Sub-millisecond HMR and optimized production builds |
-| **Language** | [TypeScript 5](https://www.typescriptlang.org/) | End-to-end type safety and structured data interfaces |
-| **Routing** | [React Router DOM v6](https://reactrouter.com/) | Client-side routing with automatic route scroll restoration |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first styling powered by `@tailwindcss/vite` |
-| **Icons** | [Lucide React](https://lucide.dev/) | Lightweight, consistent iconography |
-
----
-
-## Included Pages & Modules
-
-- **Home (`/`)**: High-impact hero section, live metrics counter, organization overview, 6-pillar focus areas grid, featured initiatives, partner directory, latest publications, and call-to-action banner.
-- **About (`/about`)**: Organization background, mission & vision statements, core activities bento grid, and historical milestones timeline.
-- **Events & Competitions (`/competitions` & `/competitions/:slug`)**: Filterable events catalog (Open Now, Upcoming, Past), featured event spotlight, and detailed dynamic event pages complete with stage timelines, rules, eligibility, FAQs, and registration CTAs.
-- **Team Directory (`/team`)**: Categorized team roster with interactive tabs for Executive Leadership, Core Team, and Coordinators with contact links.
-- **Specialized Divisions (`/investment-team` / Divisions)**: Dedicated module for research wings, project divisions, focus areas, key deliverables, and downloadable whitepapers.
-- **Resource Repository (`/resources`)**: Searchable, category-filtered hub for guides, toolkits, templates, and structured learning pathways.
-- **Blog & Publications (`/blogs` & `/blogs/:slug`)**: Tag-filtered editorial articles with estimated reading times, author biographies, and related post suggestions.
-- **Announcements & Notice Board (`/announcements`)**: Timestamped bulletin board with category pills and priority flags.
-- **Partners & Sponsors (`/sponsors`)**: Tiered sponsor showcase, value proposition highlights, tier comparison matrix, and an interactive partnership inquiry form.
-
----
-
-## Project Structure
-
-```text
-ClubWebsiteTemplate/
-├── public/
-│   └── images/
-│       └── memes/              # Placeholder background imagery
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Navbar.tsx      # Responsive header with mobile drawer
-│   │   │   └── Footer.tsx      # Multi-column footer with social links
-│   │   └── ScrollToTop.tsx     # Route-change scroll reset utility
-│   ├── data/
-│   │   ├── clubConfig.ts       # Global organization metadata & configuration
-│   │   ├── events.ts           # Events & competitions dataset & interfaces
-│   │   ├── blogs.ts            # Blog articles dataset & interfaces
-│   │   ├── team.ts             # Team members dataset & role categorization
-│   │   ├── resources.ts        # Resource repository items & learning roadmaps
-│   │   ├── announcements.ts    # Notice board items dataset
-│   │   ├── sponsors.ts         # Sponsors tiers & perk comparisons
-│   │   └── divisions.ts        # Specialized divisions & project initiatives
-│   ├── pages/
-│   │   ├── HomePage.tsx
-│   │   ├── AboutPage.tsx
-│   │   ├── TeamPage.tsx
-│   │   ├── CompetitionsPage.tsx
-│   │   ├── CompetitionDetailPage.tsx
-│   │   ├── BlogsPage.tsx
-│   │   ├── BlogDetailPage.tsx
-│   │   ├── ResourcesPage.tsx
-│   │   ├── AnnouncementsPage.tsx
-│   │   ├── SponsorsPage.tsx
-│   │   └── InvestmentTeamPage.tsx
-│   ├── lib/
-│   │   └── utils.ts            # Class merging utility (clsx + tailwind-merge)
-│   ├── App.tsx                 # Route declarations & root layout
-│   ├── main.tsx                # Application bootstrap
-│   └── index.css               # Design tokens, wireframe utilities & Tailwind imports
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
+```bash
+npm install
+npm run dev      # http://localhost:5177
+npm run build    # type-check + production build into dist/
+npm run preview  # serve the production build
 ```
 
 ---
 
-## Getting Started
+## How the project is laid out
 
-### Prerequisites
-
-Ensure you have [Node.js](https://nodejs.org/) (version 18.0.0 or later) and `npm` installed.
-
-### Installation
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/ugac-iitb/ClubWebsiteTemplate.git
-   cd ClubWebsiteTemplate
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## Customization Guide
-
-### 1. General Organization Configuration
-Update [`src/data/clubConfig.ts`](file:///c:/Users/naiks/OneDrive/Desktop/FinClub%20website/Skeleton/src/data/clubConfig.ts) to define your organization's core details:
-```typescript
-export const clubConfig = {
-  name: "Robotics Club",
-  shortName: "Robotics Club",
-  acronym: "RC",
-  institution: "IIT Bombay",
-  tagline: "Building the next generation of autonomous systems.",
-  description: "Official student robotics society...",
-  email: "contact@roboticsclub.org",
-  socials: {
-    instagram: "https://instagram.com/...",
-    linkedin: "https://linkedin.com/company/...",
-    github: "https://github.com/...",
-  },
-  stats: [
-    { value: "20+", label: "Projects Completed" },
-    { value: "1,500+", label: "Active Members" },
-  ],
-  memes: {
-    heroBg: "/images/your-hero-bg.jpg",
-    // ...
-  },
-};
+```
+src/
+  data/          all copy and content — edit here, not in components
+  components/
+    layout/      header, footer, page header, scroll handling
+    ui/          the kit: Section, Card, Figure, Button, Chips, Modal, …
+    sections/    composed blocks (timelines, sliders, diagrams)
+      panels/    the tabbed panels inside What We Do and Team & Alumni
+  pages/         one file per route
+  lib/           small hooks and helpers
+  index.css      design tokens, utilities and component classes
 ```
 
-### 2. Updating Content & Datasets
-Modify the strongly-typed files in `src/data/`:
-- **`events.ts`**: Add or edit workshops, hackathons, and competitions.
-- **`team.ts`**: Update current council members, conveners, and faculty advisors.
-- **`blogs.ts`**: Publish new articles, guides, and technical tutorials.
-- **`resources.ts`**: Curate learning roadmaps, cheatsheets, and repository links.
-- **`sponsors.ts`**: Manage corporate partners, sponsor tiers, and benefit matrices.
-- **`divisions.ts`**: Detail special interest groups (SIGs), research labs, or project teams.
+**Content lives in `src/data/`.** Every page reads from a typed module there, so
+updating the site for a new year is editing data, not JSX:
 
-### 3. Branding & Styling
-Customize the color palette and typography in [`src/index.css`](file:///c:/Users/naiks/OneDrive/Desktop/FinClub%20website/Skeleton/src/index.css):
-- Update CSS variables (`--background`, `--foreground`, `--card-bg`, `--card-border`) to match your club's brand identity.
-- Apply custom fonts via Google Fonts or standard system font stacks.
+| File | Holds |
+|---|---|
+| `site.ts` | chapter facts, navigation, the stat strips, socials |
+| `copy.ts` | long-form copy for each page |
+| `images.ts` | the photo manifest (see below) |
+| `programme.ts` | the four pillars, expertise networks, modules, pedagogy, recruitment steps, FAQ |
+| `projects.ts` | featured case studies, all clients, client quotes, the CCS deck |
+| `events.ts` | the year flow, World Seminar, events archive, inter-chapter work, weekly sessions |
+| `team.ts` | leadership, structure, alumni by year, ShARE Global roles, alumni voices |
+| `milestones.ts` | 2011 to today |
+| `stories.ts` | stories, each pointing at its source write-up |
 
-### 4. Background Imagery & Assets
-Place your organization's event photos and banners in `public/images/` and update references in `src/data/clubConfig.ts` or page components.
+## Adding the photographs
 
----
+Nothing is hard-coded. `src/data/images.ts` declares every photo once, and while
+`src` is `null` the `<Figure>` component draws a hatched frame naming the shot,
+its aspect ratio, and the path it is expected at.
 
-## Available Scripts
+To add a real photo:
 
-- `npm run dev`: Starts the Vite development server with Hot Module Replacement.
-- `npm run build`: Runs TypeScript type checks (`tsc`) and generates an optimized production bundle in `dist/`.
-- `npm run preview`: Locally previews the production build from `dist/`.
+1. Save the file at `public/images/<file>` — the path the placeholder prints.
+2. In `src/data/images.ts`, change that entry's `src: null` to `src: "/images/<file>"`.
 
----
+That is the whole change. If a path is wrong the `<Figure>` falls back to the
+placeholder rather than showing a broken image.
 
-## Deployment
+Portraits work the same way: `Avatar` takes an optional `src` and otherwise
+draws the person's initials.
 
-The template produces a static Single Page Application (SPA) in `dist/` upon running `npm run build`. It can be deployed to any modern static hosting service:
+## Routes
 
-- **Vercel / Netlify / Cloudflare Pages**: Connect the GitHub repository; the build command is `npm run build` and the output directory is `dist`.
-- **GitHub Pages**: Configure GitHub Actions to build and deploy the `dist/` directory on push to `main`. Ensure SPA fallback routing is configured (`index.html` as 404 handler).
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/about` | About |
+| `/what-we-do/:tab` | Projects · Events · Networking · Weekly Sessions |
+| `/team/:tab` | Current Team · Through the Years · Alumni |
+| `/stories` | Stories |
+| `/join` | Join ShARE |
+| `/contact` | Contact (`?type=partner` and `?type=alum` preselect the enquiry) |
 
----
+Both tabbed pages are route-driven, so every tab is a linkable URL.
 
-## License
+## Design notes
 
-This project is open-source and available under the [MIT License](LICENSE).
+Colours, fonts and easings are declared once in the `@theme` block of
+`src/index.css` and used as Tailwind utilities (`bg-ink`, `text-lime`,
+`font-display`). Changing the palette is changing those tokens.
+
+Component classes — `.btn`, `.chip`, `.card-glow`, `.field` — live in
+`@layer components`, so an ordinary Tailwind utility on the same element still
+overrides them.
+
+Motion is CSS transitions toggled by a class rather than a JS animation library:
+
+- `<Reveal>` and `<RevealLines>` fade and lift content into view on first
+  scroll. They fall back to a measured check if `IntersectionObserver`
+  callbacks do not arrive (a tab loaded in the background), so content can
+  never be stranded invisible.
+- `.card-glow` tracks the pointer with two CSS custom properties, so a card
+  hover costs no React re-render.
+- Everything is disabled under `prefers-reduced-motion: reduce`.
+
+## The forms
+
+The Join and Contact forms validate in the browser and then open a prefilled
+mail to the chapter address — there is no backend in this repo. To post to a
+form service instead, replace the body of `submit` in
+`src/pages/JoinPage.tsx` and `src/pages/ContactPage.tsx` with a `fetch`.
+
+## Before launch
+
+See [CONTENT-TODO.md](CONTENT-TODO.md) for the facts the concept flagged as
+needing confirmation — social URLs, programme length, recruitment dates and the
+missing event years among them.

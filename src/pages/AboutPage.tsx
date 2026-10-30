@@ -1,224 +1,179 @@
-import { Link } from "react-router-dom";
-import {
-  Target,
-  Globe,
-  Award,
-  BookOpen,
-  Users,
-  Compass,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
-import { clubConfig } from "@/data/clubConfig";
+import { about } from "@/data/copy";
+import { globalStats } from "@/data/site";
+import { img } from "@/data/images";
+import { expertise } from "@/data/programme";
+
+import PageHeader from "@/components/layout/PageHeader";
+import Section from "@/components/ui/Section";
+import SectionHead, { Label } from "@/components/ui/SectionHead";
+import Reveal, { RevealLines } from "@/components/ui/Reveal";
+import Figure from "@/components/ui/Figure";
+import Card from "@/components/ui/Card";
+import Icon from "@/components/ui/Icon";
+import Marquee from "@/components/ui/Marquee";
+import Avatar from "@/components/ui/Avatar";
+
+import StatStrip from "@/components/sections/StatStrip";
+import MilestoneRail from "@/components/sections/MilestoneRail";
+import ClosingBanner from "@/components/sections/ClosingBanner";
 
 export default function AboutPage() {
-  const initiatives = [
-    {
-      title: "Lorem Educational Initiatives",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      icon: BookOpen,
-    },
-    {
-      title: "Lorem Competitions & Challenges",
-      desc: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      icon: Trophy,
-    },
-    {
-      title: "Lorem Industry & Alumni Outreach",
-      desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      icon: Globe,
-    },
-    {
-      title: "Lorem Research & Publications",
-      desc: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      icon: Award,
-    },
-  ];
-
-  const milestones = [
-    {
-      year: "2023",
-      title: "Lorem Founding & Inception",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero.",
-    },
-    {
-      year: "2024",
-      title: "Lorem First Inter-Collegiate Symposium",
-      desc: "Curabitur sodales ligula in libero. Sed dignissim lacinia nunc curabitur tortor.",
-    },
-    {
-      year: "2025",
-      title: "Lorem Expanded Research Wings & 2000+ Members",
-      desc: "Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod in pharetra a.",
-    },
-  ];
-
   return (
-    <div className="flex flex-col w-full">
-      {/* ================= HERO ================= */}
-      <section className="relative min-h-[60vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
-        <div className="meme-bg-container">
-          <img
-            src={clubConfig.memes.aboutBg}
-            alt="Meme background placeholder"
-            className="w-full h-full object-cover opacity-25"
-          />
-          <div className="meme-bg-overlay" />
-        </div>
+    <div className="page-enter">
+      <PageHeader
+        label={about.label}
+        title={["About ShARE", "IIT Bombay"]}
+        standfirst={about.standfirst}
+      />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
-          <div className="skeleton-badge mx-auto">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>About Us</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-100">
-            About Lorem Club Society
-          </h1>
-          <p className="text-base sm:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-        </div>
-      </section>
-
-      {/* ================= WHO WE ARE ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="skeleton-card p-8 sm:p-12 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-neutral-100">
-              Who We Are
-            </h2>
-            <div className="space-y-4 text-neutral-400 leading-relaxed text-base sm:text-lg">
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
-              <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </p>
-              <p>
-                Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem.
-              </p>
+      {/* ───────────────────── the chapter ───────────────────── */}
+      <Section glow="soft">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:items-start lg:gap-20">
+          <Reveal>
+            <div className="prose-share max-w-xl">
+              {about.body.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal from="left" delay={120} className="group lg:sticky lg:top-28">
+            <Figure img={img.aboutLeadership} rounded="rounded-3xl" />
+          </Reveal>
         </div>
-      </section>
+      </Section>
 
-      {/* ================= MISSION & VISION ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-900/30">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl font-bold text-neutral-100">
-              Our Vision & Mission
-            </h2>
-            <p className="text-neutral-400 text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.
-            </p>
-          </div>
+      {/* ───────────────────── global network ───────────────────── */}
+      <Section divide>
+        <SectionHead
+          label={about.network.label}
+          title={about.network.title}
+          note={about.network.body}
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="skeleton-card p-8 space-y-4">
-              <div className="w-10 h-10 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-200">
-                <Target className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-100">
-                Our Mission
-              </h3>
-              <p className="text-neutral-400 leading-relaxed text-sm">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
-              </p>
-            </div>
-
-            <div className="skeleton-card p-8 space-y-4">
-              <div className="w-10 h-10 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-200">
-                <Compass className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-100">
-                Our Vision
-              </h3>
-              <p className="text-neutral-400 leading-relaxed text-sm">
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </p>
-            </div>
-          </div>
+        <div className="mt-14">
+          <StatStrip stats={globalStats} size="lg" />
         </div>
-      </section>
 
-      {/* ================= WHAT WE DO ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="text-3xl font-bold text-neutral-100">
-              Core Activities & Initiatives
-            </h2>
-            <p className="text-neutral-400 text-sm">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </p>
-          </div>
+        <Reveal delay={120} className="mt-12 block">
+          <Marquee items={about.network.universities} duration={44} />
+        </Reveal>
+      </Section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {initiatives.map((item, i) => (
-              <div key={i} className="skeleton-card p-6 space-y-3">
-                <item.icon className="w-6 h-6 text-neutral-300" />
-                <h3 className="text-lg font-bold text-neutral-100">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-neutral-400 leading-relaxed">
-                  {item.desc}
+      {/* ───────────────────────── mission ───────────────────────── */}
+      <Section divide glow="edge">
+        <Reveal from="none" className="mb-6 block">
+          <Label>{about.mission.label}</Label>
+        </Reveal>
+        <RevealLines
+          as="h2"
+          className="display-lg max-w-4xl text-cream"
+          lines={[
+            "ShARE’s mission is to reconcile",
+            <span key="2">
+              the Do Well world and the Do Good world.
+            </span>,
+          ]}
+        />
+
+        {/* the two careers, and the bridge between them */}
+        <div className="relative mt-16 grid gap-4 md:grid-cols-2">
+          {about.mission.split.map((side, i) => (
+            <Reveal key={side.kind} delay={i * 130}>
+              {/* the corporate side in black, the social side in green:
+                  the two halves ShARE sets out to join */}
+              <div
+                className={`flex h-full min-h-[15rem] flex-col justify-end rounded-lg p-7 md:p-9 ${
+                  i === 0
+                    ? "border border-edge-2 bg-black text-cream"
+                    : "bg-lime text-black"
+                }`}
+              >
+                <span className={`text-sm ${i === 0 ? "text-sage" : "text-black/70"}`}>
+                  {side.kind}
+                </span>
+                <h3 className="display-md mt-2">{side.where}</h3>
+                <p className={`mt-3 ${i === 0 ? "text-sage" : "text-black/75"}`}>
+                  {side.body}
                 </p>
               </div>
+            </Reveal>
+          ))}
+
+        </div>
+
+        <Reveal delay={120}>
+          <div className="prose-share mt-14 max-w-3xl">
+            {about.mission.body.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-        </div>
-      </section>
+        </Reveal>
 
-      {/* ================= TIMELINE / MILESTONES ================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-900/30">
-        <div className="max-w-4xl mx-auto space-y-10">
-          <div className="text-center space-y-3">
-            <h2 className="text-3xl font-bold text-neutral-100">
-              Our Journey & Milestones
-            </h2>
-            <p className="text-neutral-400 text-sm">
-              Lorem ipsum dolor sit amet milestone history.
-            </p>
-          </div>
+        {/* Tony Blair */}
+        <Reveal delay={160} className="mt-14 block">
+          <figure className="relative border-l-[3px] border-lime py-2 pl-6 md:pl-10">
+            <blockquote className="relative">
+              <p className="display-md max-w-3xl text-balance text-cream">
+                “{about.mission.quote}”
+              </p>
+            </blockquote>
+            <figcaption className="relative mt-8 flex items-center gap-4">
+              <Avatar name={about.mission.attribution.name} size="md" />
+              <span className="text-sm">
+                <span className="block font-semibold text-cream">
+                  {about.mission.attribution.name}
+                </span>
+                <span className="text-sage">
+                  {about.mission.attribution.role}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </Section>
 
-          <div className="space-y-6">
-            {milestones.map((m) => (
-              <div key={m.year} className="skeleton-card p-6 flex flex-col sm:flex-row items-start gap-4">
-                <div className="px-3 py-1 bg-neutral-800 border border-neutral-700 rounded text-sm font-bold text-neutral-200 shrink-0">
-                  {m.year}
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-neutral-100">
-                    {m.title}
-                  </h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
-                    {m.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ──────────────────── expertise networks ──────────────────── */}
+      <Section divide>
+        <SectionHead
+          label={about.expertise.label}
+          title={about.expertise.title}
+          note={about.expertise.note}
+        />
 
-      {/* ================= CTA ================= */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-neutral-900 bg-neutral-950 text-center">
-        <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-100">
-            Want to Connect with Our Team?
-          </h2>
-          <p className="text-neutral-400 text-sm">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.
-          </p>
-          <div className="flex justify-center gap-4">
-            <Link to="/team" className="skeleton-btn-primary">
-              <Users className="w-4 h-4" />
-              <span>Meet the Team</span>
-            </Link>
-          </div>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {expertise.map((area, i) => (
+            <Reveal key={area.title} delay={(i % 3) * 110}>
+              <Card className="group flex h-full flex-col p-6 md:p-7">
+                <Icon name={area.icon} className="h-6 w-6 text-lime" strokeWidth={1.6} />
+                <h3 className="display-sm mt-8 text-cream">
+                  {area.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-sage">
+                  {area.body}
+                </p>
+              </Card>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      {/* ───────────────────────── milestones ───────────────────────── */}
+      <Section id="milestones" divide glow="soft">
+        <SectionHead
+          label={about.milestones.label}
+          title={about.milestones.title}
+        />
+        <div className="mt-16">
+          <MilestoneRail />
+        </div>
+      </Section>
+
+      <ClosingBanner
+        title={about.closing.title}
+        primary={{ label: "Join ShARE", to: "/join" }}
+        secondary={{ label: "What we do", to: "/what-we-do" }}
+      />
     </div>
   );
 }

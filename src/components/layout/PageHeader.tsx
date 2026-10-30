@@ -1,0 +1,71 @@
+import type { ReactNode } from "react";
+import Reveal, { RevealLines } from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
+
+/**
+ * The opening block of every page other than Home: the page name in small
+ * green type, a wide display title, standfirst, and anything the page wants
+ * pinned alongside.
+ */
+export default function PageHeader({
+  label,
+  title,
+  standfirst,
+  children,
+  aside,
+  className,
+}: {
+  label: string;
+  title: string | string[];
+  standfirst?: string;
+  children?: ReactNode;
+  aside?: ReactNode;
+  className?: string;
+}) {
+  const lines = Array.isArray(title) ? title : [title];
+
+  return (
+    <header
+      className={cn(
+        "relative border-b border-edge pb-14 pt-32 md:pb-20 md:pt-44",
+        className,
+      )}
+    >
+      <div className="container-x relative">
+        <div className={cn("grid gap-10", aside && "lg:grid-cols-[1.25fr_1fr] lg:items-end")}>
+          <div>
+            <Reveal from="none">
+              <p className="flex items-center gap-2.5 text-sm font-medium text-lime">
+                <span aria-hidden="true" className="h-[3px] w-6 bg-lime" />
+                {label}
+              </p>
+            </Reveal>
+
+            <RevealLines
+              as="h1"
+              delay={80}
+              className={cn("mt-6 text-cream", aside ? "display-lg" : "display-xl")}
+              lines={lines}
+            />
+
+            {standfirst && (
+              <Reveal delay={260}>
+                <p className="prose-share mt-8 max-w-2xl text-pretty md:text-lg">
+                  {standfirst}
+                </p>
+              </Reveal>
+            )}
+
+            {children && <Reveal delay={340}>{children}</Reveal>}
+          </div>
+
+          {aside && (
+            <Reveal delay={300} from="left">
+              {aside}
+            </Reveal>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
