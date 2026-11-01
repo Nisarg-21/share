@@ -13,7 +13,7 @@ export default function Logo({ className }: { className?: string }) {
       <img
         src={brand.share}
         alt="ShARE IIT Bombay"
-        className="h-12 w-auto transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/logo:scale-[1.04] md:h-14"
+        className="h-14 w-auto transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/logo:scale-[1.04] md:h-[4.5rem]"
       />
     </Link>
   );

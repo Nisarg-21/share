@@ -74,7 +74,7 @@ export default function Header() {
         <div
           className={cn(
             "flex items-center gap-2 transition-[height] duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
-            condensed ? "h-16" : "h-20",
+            condensed ? "h-16 md:h-20" : "h-20 md:h-24",
           )}
         >
           <Logo />
@@ -225,7 +225,8 @@ export default function Header() {
         <nav
           aria-label="Mobile"
           className={cn(
-            "no-scrollbar absolute inset-x-0 top-[5rem] max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-edge bg-black px-5 pb-6 pt-2 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+            "no-scrollbar absolute inset-x-0 max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-edge bg-black px-5 pb-6 pt-2 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+            condensed ? "top-16" : "top-20",
             drawer
               ? "translate-y-0 opacity-100"
               : "-translate-y-3 opacity-0",

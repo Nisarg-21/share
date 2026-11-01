@@ -35,7 +35,7 @@ export default function WhatWeDoPage() {
       <PageHeader label={whatWeDo.label} title={whatWeDo.title} />
 
       {/* tab rail sits just under the header and sticks while you read */}
-      <div className="sticky top-[4rem] z-30 py-3">
+      <div className="sticky top-16 z-30 py-3 md:top-20">
         <div className="container-x">
           <TabRail
             tabs={TABS}

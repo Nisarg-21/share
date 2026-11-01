@@ -31,7 +31,7 @@ export default function TeamPage() {
     <div className="page-enter">
       <PageHeader label={team.label} title="Team & Alumni" />
 
-      <div className="sticky top-[4rem] z-30 py-3">
+      <div className="sticky top-16 z-30 py-3 md:top-20">
         <div className="container-x">
           <TabRail
             tabs={TABS}
