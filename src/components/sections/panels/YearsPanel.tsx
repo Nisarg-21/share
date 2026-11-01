@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { team } from "@/data/copy";
 import { teamYears } from "@/data/team";
 import { teamYearPhotos } from "@/data/images";
@@ -7,38 +6,25 @@ import Section from "@/components/ui/Section";
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
 import Figure from "@/components/ui/Figure";
-import Chips from "@/components/ui/Chips";
 
+/** Tab 2 as the content doc lists it: one captioned photo per team, newest first. */
 export default function YearsPanel() {
-  const [year, setYear] = useState(teamYears[0]);
-
   return (
     <Section>
-      <SectionHead
-        label={team.yearsLabel}
-        title={team.yearsTitle}
-        note={team.yearsNote}
-        aside={
-          <Chips
-            options={teamYears}
-            value={year}
-            onChange={setYear}
-            ariaLabel="Choose a team year"
-          />
-        }
-      />
+      <SectionHead title={team.yearsTitle} />
 
-      <Reveal delay={120} className="mt-14 block">
-        {/* keyed so the frame fades in on each year change */}
-        <div key={year} className="group anim-scale-in">
-          <Figure img={teamYearPhotos[year]} rounded="rounded-3xl" />
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
-          <p className="display-sm text-cream">Team photoshoot {year}</p>
-          <p className="mono-label text-sage-2">{year}</p>
-        </div>
-      </Reveal>
+      <div className="mt-12 space-y-14">
+        {teamYears.map((year) => (
+          <Reveal key={year}>
+            <figure className="group">
+              <Figure img={teamYearPhotos[year]} rounded="rounded-2xl" />
+              <figcaption className="mt-5 font-display text-2xl font-bold text-cream md:text-3xl">
+                ShARE Team {year}
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }

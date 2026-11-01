@@ -1,147 +1,102 @@
 import { whatWeDo } from "@/data/copy";
-import { luBattle, monthlyRecap } from "@/data/events";
-import { weeklyLoad } from "@/data/site";
-import { img } from "@/data/images";
+import { deliverables, meetFormat, meets } from "@/data/events";
+import { weeklyStats } from "@/data/site";
+import { photoFor } from "@/data/images";
 
 import Section from "@/components/ui/Section";
-import SectionHead, { Label } from "@/components/ui/SectionHead";
+import SectionHead from "@/components/ui/SectionHead";
 import Reveal, { RevealLines } from "@/components/ui/Reveal";
 import Figure from "@/components/ui/Figure";
 import Card from "@/components/ui/Card";
-import Icon from "@/components/ui/Icon";
+import StatStrip from "@/components/sections/StatStrip";
+
+const copy = whatWeDo.weekly;
 
 export default function WeeklyPanel() {
   return (
     <>
-      {/* a typical week */}
+      {/* heading, intro and this year's numbers */}
       <Section>
-        <SectionHead
-          label={whatWeDo.weekly.label}
-          title={whatWeDo.weekly.title}
-          note={whatWeDo.weekly.note}
-        />
+        <RevealLines as="h2" className="display-lg max-w-4xl text-cream" lines={[copy.title]} />
+        <Reveal delay={140}>
+          <p className="prose-share mt-7 max-w-3xl text-lg">{copy.intro}</p>
+        </Reveal>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
-          {weeklyLoad.map((load, i) => (
-            <Reveal key={load.on} delay={i * 110}>
-              <Card className="group relative overflow-hidden p-7 md:p-8">
-                <div className="font-display text-5xl text-cream md:text-6xl">
-                  {load.amount}
-                </div>
-                <p className="mt-3 text-sage">{load.on}</p>
-                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-lime transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
+        <div className="mt-14">
+          <StatStrip stats={weeklyStats} />
+          <p className="mt-3 text-xs text-sage-2">{copy.statsNote}</p>
+        </div>
+      </Section>
+
+      {/* how the meets work */}
+      <Section divide>
+        <SectionHead title={copy.howLabel} />
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {meetFormat.map((card, i) => (
+            <Reveal key={card.title} delay={i * 110}>
+              <Card className="flex h-full flex-col p-7">
+                <span className="font-display text-sm font-bold text-lime">0{i + 1}</span>
+                <h3 className="display-sm mt-6 text-cream">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-sage">{card.body}</p>
               </Card>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      {/* battle of the learning units */}
-      <Section divide glow="soft">
-        <div className="relative overflow-hidden glass rounded-3xl">
-          <div className="grid lg:grid-cols-[1.1fr_1fr]">
-            <div className="relative min-w-0 p-8 md:p-12">
-              <div className="dotgrid pointer-events-none absolute inset-0 opacity-25" />
-              <div className="relative">
-                <Reveal from="none">
-                  <Label>{luBattle.year}</Label>
-                </Reveal>
-                <RevealLines
-                  as="h2"
-                  delay={90}
-                  className="display-lg mt-6 text-cream"
-                  lines={["The Battle of the", "Learning Units"]}
+      {/* this year's meets, newest first */}
+      <Section divide>
+        <SectionHead label={copy.meetsLabel} title={copy.meetsTitle} />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {meets.map((meet, i) => (
+            <Reveal key={meet.title} delay={(i % 3) * 100} className="h-full">
+              <Card className="group flex h-full flex-col overflow-hidden p-0">
+                <Figure
+                  img={photoFor(meet.image, meet.title, meet.title, "4 / 3")}
+                  rounded="rounded-none"
+                  className="border-0"
                 />
-                <Reveal delay={200}>
-                  <p className="mt-6 font-display text-xl text-lime">
-                    {luBattle.strapline}
-                  </p>
-                  <p className="prose-share mt-5">{luBattle.body}</p>
-                </Reveal>
-
-                <Reveal delay={280}>
-                  <ol className="mt-9 space-y-0 divide-y divide-edge border-y border-edge">
-                    {luBattle.rounds.map((round, i) => (
-                      <li
-                        key={round}
-                        className="group flex items-center gap-4 py-4 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:translate-x-1.5"
-                      >
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-edge font-mono text-[0.62rem] text-sage-2 transition-colors duration-400 group-hover:border-lime group-hover:text-lime">
-                          {i + 1}
-                        </span>
-                        <span className="text-cream transition-colors duration-400 group-hover:text-lime">
-                          {round}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </Reveal>
-
-                <Reveal delay={340}>
-                  <div className="mt-8 flex items-start gap-3 glass rounded-2xl border-l-[3px] !border-l-lime p-5">
-                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
-                      <Icon name="lead" className="h-4 w-4" strokeWidth={1.8} />
-                    </span>
-                    <span>
-                      <span className="mono-label block text-lime">Winner:</span>
-                      <span className="mt-1 block text-cream">
-                        {luBattle.winner}
-                      </span>
-                    </span>
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-
-            <div className="group relative min-h-[18rem] min-w-0 lg:min-h-0">
-              <Figure
-                img={img.teamMobility}
-                rounded="rounded-none"
-                fill
-                className="border-0"
-              />
-            </div>
-          </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="w-fit rounded-full bg-lime px-2.5 py-1 text-[0.7rem] font-semibold text-black">
+                    {meet.tag}
+                  </span>
+                  <h3 className="display-sm mt-4 text-cream">{meet.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-sage">{meet.body}</p>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
-      {/* a sample month */}
+      {/* the three individual deliverables */}
       <Section divide>
         <SectionHead
-          label={whatWeDo.weekly.recapLabel}
-          title={monthlyRecap.month}
-          note={whatWeDo.weekly.recapNote}
+          label={copy.deliverablesLabel}
+          title={copy.deliverablesTitle}
+          note={copy.deliverablesNote}
         />
-
-        <div className="mt-14">
-          <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-            <div className="relative flex min-w-[42rem] md:min-w-0">
-              {/* the month runs left to right */}
-              <div className="pointer-events-none absolute inset-x-0 top-[1.45rem] h-px bg-edge" />
-
-              {monthlyRecap.weeks.map((week, i) => (
-                <Reveal
-                  key={week.week}
-                  delay={i * 110}
-                  className="group/week relative flex-1 px-3"
-                >
-                  <span className="relative mb-7 flex h-3 items-center">
-                    <span className="relative z-10 h-3 w-3 rounded-full border-2 border-edge-2 bg-ink transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover/week:scale-150 group-hover/week:border-lime group-hover/week:bg-lime" />
-                  </span>
-                  <span className="mono-label block text-sage-2 transition-colors duration-400 group-hover/week:text-lime">
-                    {week.week}
-                  </span>
-                  <span className="display-sm mt-2.5 block text-cream transition-colors duration-400 group-hover/week:text-lime">
-                    {week.what}
-                  </span>
-                  {i < monthlyRecap.weeks.length - 1 && (
-                    <span className="absolute right-0 top-10 hidden h-12 w-px bg-gradient-to-b from-edge to-transparent md:block" />
-                  )}
-                </Reveal>
-              ))}
-            </div>
-          </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {deliverables.map((d, i) => (
+            <Reveal key={d.title} delay={i * 110}>
+              <Card className="flex h-full flex-col p-7">
+                <span className="font-display text-sm font-bold text-lime">0{i + 1}</span>
+                <h3 className="display-sm mt-6 text-cream">{d.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-sage">{d.does}</p>
+                <div className="mt-auto border-t border-edge pt-5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-lime">Skills built</span>
+                  <p className="mt-2 text-sm leading-relaxed text-cream/85">{d.builds}</p>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal delay={120}>
+          <p className="mt-12 max-w-3xl border-l-[3px] border-lime pl-5 text-lg leading-relaxed text-cream">
+            {copy.closing}
+          </p>
+        </Reveal>
       </Section>
     </>
   );

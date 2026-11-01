@@ -11,10 +11,15 @@ export const site = {
   kicker: "ShARE IIT Bombay · since 2011",
   email: "president.share.iitb@gmail.com",
   programme: "Do Well Do Good (DWDG) Future Leaders Programme",
+  /** Presidents' numbers, shown in the footer and on Contact. */
+  phones: [
+    { name: "Mridul Gopalia", number: "+91 9079725995" },
+    { name: "Shreyas Kamble", number: "+91 8591126693" },
+  ],
   /**
-   * TODO(ShARE): the concept file linked the social icons to "#", so these
-   * three URLs are best guesses from the handle pattern. Check each one opens
-   * the right page before launch — see CONTENT-TODO.md.
+   * TODO(ShARE): the content doc asks for icon links but gives no URLs, so
+   * these three are best guesses from the handle pattern. Check each one
+   * opens the right page before launch — see CONTENT-TODO.md.
    */
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/share-iit-bombay/" },
@@ -26,30 +31,32 @@ export const site = {
 export type NavChild = { label: string; note: string; to: string };
 export type NavItem = { label: string; to: string; children?: NavChild[] };
 
+/** Order and labels follow the content doc's header list. */
 export const nav: NavItem[] = [
+  { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   {
     label: "What We Do",
     to: "/what-we-do",
     children: [
       {
+        label: "Events",
+        note: "Sessions, competitions, World Seminar",
+        to: "/what-we-do/events",
+      },
+      {
         label: "Projects",
         note: "Consulting for startups and NGOs",
         to: "/what-we-do/projects",
       },
       {
-        label: "Events",
-        note: "Sessions, games, World Seminar",
-        to: "/what-we-do/events",
-      },
-      {
         label: "Networking",
-        note: "ShARE chapters across India",
+        note: "ShARE chapters across India and the world",
         to: "/what-we-do/networking",
       },
       {
-        label: "Weekly Sessions",
-        note: "Learning Units at work",
+        label: "Weekly Meetings",
+        note: "Expertise Network meets",
         to: "/what-we-do/weekly-sessions",
       },
     ],
@@ -66,23 +73,19 @@ export const nav: NavItem[] = [
   { label: "Stories", to: "/stories" },
 ];
 
-/** Hero counter strip. `plain` numbers animate without thousands separators. */
+/** The global numbers, shown on Home and About. */
 export const heroStats = [
-  { value: 2011, display: "2011", label: "Founded at IIT Bombay", plain: true },
-  { value: 10000, display: "10,000+", label: "Students in the global network" },
+  { value: 2500, display: "2500+", label: "Students globally" },
   { value: 130, display: "130+", label: "Top universities" },
-  { value: 50, display: "50+", label: "Countries" },
-  { value: 24, display: "~24", label: "New IITB junior members a year" },
-];
-
-export const globalStats = [
-  { value: 10000, display: "10,000+", label: "Students" },
-  { value: 130, display: "130+", label: "Top universities" },
+  { value: 3000, display: "3000+", label: "Alumni" },
   { value: 50, display: "50+", label: "Countries" },
 ];
 
-export const weeklyLoad = [
-  { amount: "2-3 h", on: "on e-learning" },
-  { amount: "4-5 h", on: "on assignments" },
-  { amount: "2 h", on: "in local team meetings" },
+export const globalStats = heroStats;
+
+/** Weekly Sessions numbers strip, 2026-27 as of October. */
+export const weeklyStats = [
+  { value: 30, display: "30", label: "Junior Members" },
+  { value: 6, display: "6", label: "Expertise Networks" },
+  { value: 3, display: "3", label: "Inter-EN competitions" },
 ];

@@ -1,7 +1,6 @@
 import { cases, clientQuotes } from "@/data/projects";
 import Modal from "@/components/ui/Modal";
 import Avatar from "@/components/ui/Avatar";
-import Icon from "@/components/ui/Icon";
 
 const ROWS = [
   { key: "challenge", label: "Challenge" },

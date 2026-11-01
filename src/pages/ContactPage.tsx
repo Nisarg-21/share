@@ -6,15 +6,14 @@ import { site } from "@/data/site";
 
 import PageHeader from "@/components/layout/PageHeader";
 import Section from "@/components/ui/Section";
-import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
 import Card from "@/components/ui/Card";
 import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
 import { Field } from "./JoinPage";
 
-/** `?type=partner` and `?type=alum` preselect the right enquiry. */
-const PRESETS: Record<string, number> = { partner: 1, alum: 2 };
+/** `?type=partner` preselects the partner enquiry. */
+const PRESETS: Record<string, number> = { partner: 1 };
 
 export default function ContactPage() {
   const [params] = useSearchParams();
@@ -24,7 +23,7 @@ export default function ContactPage() {
     <div className="page-enter">
       <PageHeader
         label={contact.label}
-        title={["Connect", "with us"]}
+        title={["Connect", "With Us"]}
         standfirst={contact.note}
       />
 
@@ -44,7 +43,21 @@ export default function ContactPage() {
                 >
                   {site.email}
                 </a>
-                <p className="mt-2"></p>
+
+                <span className="mono-label mt-7 block text-sage-2">Phone</span>
+                <ul className="mt-2 space-y-1.5">
+                  {site.phones.map((ph) => (
+                    <li key={ph.number} className="text-cream">
+                      {ph.name}:{" "}
+                      <a
+                        href={`tel:${ph.number.replace(/\s/g, "")}`}
+                        className="transition-colors duration-300 hover:text-lime"
+                      >
+                        {ph.number}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </Card>
             </Reveal>
 
@@ -87,14 +100,6 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section divide inner="max-w-3xl">
-        <SectionHead
-          align="center"
-          label="Partner with us"
-          title="Have a problem worth solving?"
-          note="If you’re a start-up looking to partner with ShARE IIT Bombay to work on a project, we would love to connect with you — pick “A start-up or organisation wanting to partner” above."
-        />
-      </Section>
     </div>
   );
 }

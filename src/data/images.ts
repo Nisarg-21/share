@@ -29,148 +29,98 @@ export type Figure = {
 
 const f = (v: Figure): Figure => v;
 
+/** A photo that has been supplied: `src` follows from `file`. */
+const photo = (file: string, alt: string, ratio = "4 / 3", note = alt): Figure => ({
+  src: `/images/${file}`,
+  alt,
+  note,
+  ratio,
+  file,
+});
+
+/** Decorative background behind each alumni year row, as on the current site. */
+export const alumniRowBackground = "/images/alumni/row-background.webp";
+
+/** The logo shown in the header and footer. */
+export const brand = {
+  share: "/images/brand/share.png",
+};
+
 export const img = {
   /* ---------------- home ---------------- */
-  heroTeam: f({
-    src: null,
-    alt: "The ShARE IIT Bombay team of 2026-27 photographed on campus",
-    note: "Team photoshoot 2026-27",
-    meta: "Full team on campus · 16:9, at least 2400 px wide",
-    ratio: "16 / 9",
-    file: "home/team-2026-27.jpg",
-  }),
-  whatIsShare: f({
-    src: null,
-    alt: "A ShARE IIT Bombay weekly session in progress",
-    note: "Weekly session photo",
-    meta: "Candid shot from the photoshoot",
-    ratio: "3 / 2",
-    file: "home/weekly-session.jpg",
-  }),
-  doProjects: f({
-    src: null,
-    alt: "A ShARE project team working together",
-    note: "Project team photo",
-    ratio: "16 / 9",
-    file: "home/do-projects.jpg",
-  }),
-  doEvents: f({
-    src: null,
-    alt: "A ShARE IIT Bombay industry session",
-    note: "Event photo",
-    ratio: "16 / 9",
-    file: "home/do-events.jpg",
-  }),
-  doNetworking: f({
-    src: null,
-    alt: "Members of two ShARE chapters at an inter-chapter event",
-    note: "Inter-chapter photo",
-    ratio: "16 / 9",
-    file: "home/do-networking.jpg",
-  }),
-  doWeekly: f({
-    src: null,
-    alt: "A Learning Unit meeting for its weekly session",
-    note: "Learning Unit photo",
-    ratio: "16 / 9",
-    file: "home/do-weekly.jpg",
-  }),
-
-  /* ---------------- glimpses ---------------- */
-  glimpseSession: f({
-    src: null,
-    alt: "Junior members during a weekly session",
-    note: "Weekly session",
-    meta: "2026-27",
-    ratio: "1 / 1",
-    file: "glimpses/weekly-session.jpg",
-  }),
-  glimpseCase: f({
-    src: null,
-    alt: "Members preparing a consulting case",
-    note: "Case prep",
-    meta: "2026-27",
-    ratio: "1 / 1",
-    file: "glimpses/case-prep.jpg",
-  }),
-  glimpseInterLU: f({
-    src: null,
-    alt: "Teams competing in an inter-Learning-Unit competition",
-    note: "Inter-LU competition",
-    meta: "2026-27",
-    ratio: "1 / 1",
-    file: "glimpses/inter-lu.jpg",
-  }),
-  glimpseGroup: f({
-    src: null,
-    alt: "Group photo of the ShARE IIT Bombay team",
-    note: "Group photo",
-    meta: "current site: IMG_2988",
-    ratio: "1 / 1",
-    file: "glimpses/group.jpg",
-  }),
+  heroTeam: photo(
+    "team/2025-26.jpg",
+    "The ShARE IIT Bombay team photographed outside on campus",
+    "3 / 2",
+  ),
+  globalMap: photo(
+    "home/global-map.jpg",
+    "World map marking the countries where ShARE runs its programme",
+    "1140 / 651",
+  ),
+  fourPillars: photo(
+    "home/four-pillars.png",
+    "The four pillars of the ShARE Programme: Leadership, Do Well Do Good, Corporate Skills, Openness to the World",
+    "1024 / 294",
+  ),
+  whatIsShare: photo(
+    "glimpses/glimpse-2.jpg",
+    "The opening session of the ShARE 2026-27 year in a lecture hall",
+  ),
+  doProjects: photo("weekly/guesstimates-bmc.jpg", "Members presenting a Business Model Canvas", "16 / 9"),
+  doEvents: photo("events/meet-the-leader.jpg", "Audience at the Meet the Leader session", "16 / 9"),
+  doNetworking: photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9"),
+  doWeekly: photo("weekly/share-tank.jpg", "Expertise Networks pitching at ShARE Tank", "16 / 9"),
 
   /* ---------------- about / join ---------------- */
-  aboutLeadership: f({
-    src: null,
-    alt: "The ShARE IIT Bombay leadership group",
-    note: "Leadership group photo",
-    meta: "2026-27 photoshoot",
-    ratio: "3 / 2",
-    file: "about/leadership-group.jpg",
-  }),
-  joinSession: f({
-    src: null,
-    alt: "Junior members at a weekly ShARE session",
-    note: "Junior members at a weekly session",
-    meta: "Photoshoot candid",
-    ratio: "4 / 5",
-    file: "join/junior-members.jpg",
-  }),
+  aboutLeadership: photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9"),
+  joinSession: photo(
+    "weekly/sharing-is-pairing.jpg",
+    "A member speaking at the 2026-27 introductory meet",
+    "3 / 4",
+  ),
+
+  /* ---------------- team ---------------- */
+  mainBuilding: photo(
+    "team/main-building.webp",
+    "The IIT Bombay Main Building seen down its tree-lined approach",
+    "21 / 9",
+  ),
 
   /* ---------------- events ---------------- */
   worldSeminar: f({
-    src: null,
+    src: "/images/events/world-seminar.webp",
     alt: "Students from ShARE chapters worldwide at a World Seminar",
-    note: "World Seminar photo",
-    meta: "current site: “ShARE IITB Highlights”",
-    ratio: "16 / 9",
-    file: "events/world-seminar.jpg",
-  }),
-  teamMobility: f({
-    src: null,
-    alt: "Team Mobility, winners of the Inter-LU Championship",
-    note: "Team Mobility, winners",
-    meta: "current site photo",
-    ratio: "16 / 9",
-    file: "events/team-mobility.jpg",
+    note: "World Seminar highlights",
+    meta: "current site: ShARE IITB Highlights",
+    ratio: "940 / 788",
+    file: "events/world-seminar.webp",
   }),
 } satisfies Record<string, Figure>;
 
-/** Group photo for each of the last three teams, on the Team page. */
+/** The five "Learning in action" photos on the home page. */
+export const glimpses: Figure[] = [
+  photo("glimpses/glimpse-1.jpg", "Junior members in a lecture hall during a weekly meet"),
+  photo("glimpses/glimpse-2.jpg", "The leadership team opening the 2026-27 year"),
+  photo("glimpses/glimpse-3.jpg", "Members presenting to the room"),
+  photo("glimpses/glimpse-4.jpg", "Teams working on an activity at their desks"),
+  photo("glimpses/glimpse-5.jpg", "A team presenting their slides"),
+];
+
+/** Group photo for each team, on the Team page. Newest first. */
 export const teamYearPhotos: Record<string, Figure> = {
-  "2026-27": f({
-    src: null,
-    alt: "The ShARE IIT Bombay team of 2026-27",
-    note: "Team photoshoot 2026-27",
-    meta: "One 16:9 group photo of the 2026-27 team, with a one-line caption",
-    ratio: "16 / 9",
-    file: "team/2026-27.jpg",
-  }),
-  "2025-26": f({
-    src: null,
-    alt: "The ShARE IIT Bombay team of 2025-26",
-    note: "Team photoshoot 2025-26",
-    meta: "One 16:9 group photo of the 2025-26 team, with a one-line caption",
-    ratio: "16 / 9",
-    file: "team/2025-26.jpg",
-  }),
-  "2024-25": f({
-    src: null,
-    alt: "The ShARE IIT Bombay team of 2024-25",
-    note: "Team photoshoot 2024-25",
-    meta: "One 16:9 group photo of the 2024-25 team, with a one-line caption",
-    ratio: "16 / 9",
-    file: "team/2024-25.jpg",
-  }),
+  "2025-26": photo("team/2025-26.jpg", "The ShARE IIT Bombay team of 2025-26", "3 / 2", "ShARE Team 2025-26"),
+  "2024-25": photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9", "ShARE Team 2024-25"),
 };
+
+/** Builds the Figure for a photo that sits beside a data entry. */
+export const photoFor = (file: string | undefined, alt: string, note: string, ratio = "16 / 9"): Figure =>
+  file
+    ? photo(file, alt, ratio, note)
+    : f({
+        src: null,
+        alt,
+        note,
+        ratio,
+        file: "events/" + alt.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) + ".jpg",
+      });

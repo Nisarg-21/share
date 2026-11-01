@@ -1,94 +1,75 @@
-import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
 import { site } from "@/data/site";
 import Logo from "./Logo";
-import Icon from "@/components/ui/Icon";
 
-const explore = [
-  { label: "About", to: "/about" },
-  { label: "What We Do", to: "/what-we-do" },
-  { label: "Team & Alumni", to: "/team" },
-  { label: "Stories", to: "/stories" },
-  { label: "Join ShARE", to: "/join" },
-];
+/** Brand glyphs for the social icons — the doc asks for icons, not text links. */
+const SOCIAL_ICONS: Record<string, ReactNode> = {
+  LinkedIn: (
+    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.05c.53-1 1.84-1.75 3.65-1.75 3.9 0 4.5 2.4 4.5 5.6v5.65h-4v-5c0-1.2 0-2.75-1.7-2.75s-1.95 1.3-1.95 2.65v5.1h-4z" />
+  ),
+  Instagram: (
+    <path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.75a3.05 3.05 0 1 1 0-6.1 3.05 3.05 0 0 1 0 6.1zM16.9 6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3.6c2.73 0 3.06 0 4.13.06 1 .05 1.53.21 1.89.35.48.18.82.4 1.18.76.36.36.58.7.76 1.18.14.36.3.9.35 1.89.05 1.07.06 1.4.06 4.13s0 3.06-.06 4.13c-.05 1-.21 1.53-.35 1.89-.18.48-.4.82-.76 1.18-.36.36-.7.58-1.18.76-.36.14-.9.3-1.89.35-1.07.05-1.4.06-4.13.06s-3.06 0-4.13-.06c-1-.05-1.53-.21-1.89-.35a3.15 3.15 0 0 1-1.18-.76 3.15 3.15 0 0 1-.76-1.18c-.14-.36-.3-.9-.35-1.89C3.61 15.06 3.6 14.73 3.6 12s0-3.06.06-4.13c.05-1 .21-1.53.35-1.89.18-.48.4-.82.76-1.18.36-.36.7-.58 1.18-.76.36-.14.9-.3 1.89-.35C8.94 3.61 9.27 3.6 12 3.6zM12 2c-2.72 0-3.06.01-4.12.06-1.07.05-1.8.22-2.43.46-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.24.64-.41 1.36-.46 2.43C2.01 8.94 2 9.28 2 12s.01 3.06.06 4.12c.05 1.07.22 1.8.46 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.24 1.36.41 2.43.46 1.06.05 1.4.06 4.12.06s3.06-.01 4.12-.06c1.07-.05 1.8-.22 2.43-.46a4.9 4.9 0 0 0 1.77-1.16c.56-.55.9-1.11 1.16-1.77.24-.64.41-1.36.46-2.43.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.07-.22-1.8-.46-2.43a4.9 4.9 0 0 0-1.16-1.77 4.9 4.9 0 0 0-1.77-1.16c-.64-.24-1.36-.41-2.43-.46C15.06 2.01 14.72 2 12 2z" />
+  ),
+  Facebook: (
+    <path d="M13.5 21.5v-8h2.7l.4-3.1h-3.1v-2c0-.9.25-1.5 1.55-1.5h1.65V4.1c-.29-.04-1.27-.12-2.4-.12-2.38 0-4 1.45-4 4.1v2.32H7.6v3.1h2.7v8z" />
+  ),
+};
 
-const linkCls =
-  "text-sm text-sage transition-colors duration-300 hover:text-cream";
-
+/** The footer the content doc specifies: Connect With Us, email, phones, social icons. */
 export default function Footer() {
   return (
     <footer className="border-t border-edge bg-black">
       <div className="container-x pb-10 pt-16 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-[1fr_1.3fr_auto] md:items-start">
           <div>
             <Logo />
-            <p className="mt-6 text-sm text-sage">Do Well. Do Good.</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-sage">
-              Part of the Do Well Do Good (DWDG) Future Leaders Programme.{" "}
-              <span className="mt-1.5 inline-block rounded-md border border-dashed border-edge-2 px-2 py-0.5 text-xs text-sage-2">
-                DWDG logo
-              </span>
-            </p>
+            <p className="mt-6 text-sm text-sage">{site.tagline}</p>
           </div>
 
-          <nav aria-label="Explore">
-            <h2 className="mb-5 text-sm font-semibold text-cream">Explore</h2>
-            <ul className="space-y-3">
-              {explore.map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className={linkCls}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Contact">
-            <h2 className="mb-5 text-sm font-semibold text-cream">Contact</h2>
-            <ul className="space-y-3">
-              <li>
-                <Link to="/contact" className={linkCls}>
-                  Contact form
-                </Link>
-              </li>
-              <li>
-                <a href={`mailto:${site.email}`} className={`${linkCls} break-all`}>
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <Link to="/contact?type=partner" className={linkCls}>
-                  Partner with us
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Follow">
-            <h2 className="mb-5 text-sm font-semibold text-cream">Follow</h2>
-            <ul className="space-y-3">
-              {site.socials.map((s) => (
-                <li key={s.label}>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-cream">Connect With Us</h2>
+            <p className="mt-3 text-sm text-sage">For collaboration or any queries contact at:</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-4 block break-all text-lg text-cream transition-colors duration-300 hover:text-lime"
+            >
+              {site.email}
+            </a>
+            <ul className="mt-3 space-y-1.5 text-sm text-sage">
+              {site.phones.map((ph) => (
+                <li key={ph.number}>
+                  {ph.name}:{" "}
                   <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group inline-flex items-center gap-1.5 ${linkCls}`}
+                    href={`tel:${ph.number.replace(/\s/g, "")}`}
+                    className="text-cream transition-colors duration-300 hover:text-lime"
                   >
-                    {s.label}
-                    <span className="arrow-slide text-sage-2 group-hover:text-lime">
-                      <span className="inline-flex">
-                        <Icon name="arrowUpRight" className="h-3 w-3" strokeWidth={2} />
-                      </span>
-                    </span>
+                    {ph.number}
                   </a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
+
+          <ul className="flex gap-3" aria-label="Social media">
+            {site.socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`ShARE IIT Bombay on ${s.label}`}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-edge-2 text-cream transition-colors duration-300 hover:border-lime hover:bg-lime hover:text-black"
+                >
+                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+                    {SOCIAL_ICONS[s.label]}
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-edge pt-6 text-xs text-sage-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 border-t border-edge pt-6 text-xs text-sage-2">
           <p>© {new Date().getFullYear()} ShARE IIT Bombay</p>
         </div>
       </div>

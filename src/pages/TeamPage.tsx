@@ -4,7 +4,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { team } from "@/data/copy";
 import PageHeader from "@/components/layout/PageHeader";
 import { TabRail } from "@/components/ui/Section";
-import ClosingBanner from "@/components/sections/ClosingBanner";
 
 import CurrentTeamPanel from "@/components/sections/panels/CurrentTeamPanel";
 import YearsPanel from "@/components/sections/panels/YearsPanel";
@@ -30,11 +29,7 @@ export default function TeamPage() {
 
   return (
     <div className="page-enter">
-      <PageHeader
-        label={team.label}
-        title={["The people of", "ShARE IIT Bombay"]}
-        standfirst={team.standfirst}
-      />
+      <PageHeader label={team.label} title="Team & Alumni" />
 
       <div className="sticky top-[4rem] z-30 py-3">
         <div className="container-x">
@@ -49,13 +44,6 @@ export default function TeamPage() {
       <div key={active} className="page-enter">
         <Panel />
       </div>
-
-      <ClosingBanner
-        title="There is room for twenty-four more"
-        note="Junior members are recruited once a year. The next cycle is coming up."
-        primary={{ label: "Join ShARE", to: "/join" }}
-        secondary={{ label: "Read the stories", to: "/stories" }}
-      />
     </div>
   );
 }

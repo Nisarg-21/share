@@ -20,11 +20,11 @@
   --color-edge: #242424;
   --color-edge-2: #3a3a3a;
 
-  /* greens */
-  --color-lime: #20a866; /* the ShARE green: text on black, fills under black text */
-  --color-leaf: #2db36f;
-  --color-moss: #14864a;
-  --color-forest: #0b3d23;
+  /* greens — taken from the HTML concept's palette */
+  --color-lime: #00c782; /* concept --green: the ShARE green, text on black, fills under black text */
+  --color-leaf: #43dda4; /* concept --deep (dark mode): lighter green for hovers */
+  --color-moss: #0b6b4a; /* concept --deep (light mode) */
+  --color-forest: #123126; /* concept --mint (dark mode): green-tinted dark fill */
 
   /* text */
   --color-cream: #f2f2f0;
@@ -70,8 +70,8 @@
     /* two soft, fixed pools of green light: the glass cards refract them,
        otherwise frosted glass on flat black reads as plain grey */
     background-image:
-      radial-gradient(55vw 45vw at 92% 8%, rgba(32, 168, 102, 0.13), transparent 62%),
-      radial-gradient(45vw 40vw at 4% 78%, rgba(32, 168, 102, 0.09), transparent 62%);
+      radial-gradient(55vw 45vw at 92% 8%, rgba(0, 199, 130, 0.13), transparent 62%),
+      radial-gradient(45vw 40vw at 4% 78%, rgba(0, 199, 130, 0.09), transparent 62%);
     background-attachment: fixed;
     color: var(--color-cream);
     font-family: var(--font-sans);
@@ -349,7 +349,7 @@
         rgba(255, 255, 255, 0.075) 0%,
         rgba(255, 255, 255, 0.02) 38%,
         rgba(255, 255, 255, 0.012) 62%,
-        rgba(32, 168, 102, 0.045) 100%
+        rgba(0, 199, 130, 0.045) 100%
       );
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
@@ -385,7 +385,7 @@
       ),
       radial-gradient(
         520px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(32, 168, 102, 0.1),
+        rgba(0, 199, 130, 0.1),
         transparent 55%
       );
   }
@@ -395,7 +395,7 @@
     background: radial-gradient(
       260px circle at var(--mx, 50%) var(--my, 0%),
       rgba(64, 214, 140, 0.95),
-      rgba(32, 168, 102, 0.25) 40%,
+      rgba(0, 199, 130, 0.25) 40%,
       transparent 70%
     );
     -webkit-mask:
@@ -425,7 +425,7 @@
       inset 0 -1px 0 rgba(255, 255, 255, 0.04),
       inset 0 0 30px rgba(255, 255, 255, 0.03),
       0 40px 70px -30px rgba(0, 0, 0, 0.95),
-      0 0 0 1px rgba(32, 168, 102, 0.08);
+      0 0 0 1px rgba(0, 199, 130, 0.08);
   }
   .card-glow:active {
     transform: translateY(-3px) scale(0.995);

@@ -12,7 +12,6 @@ import Reveal from "@/components/ui/Reveal";
 import Card from "@/components/ui/Card";
 import Chips from "@/components/ui/Chips";
 import Figure from "@/components/ui/Figure";
-import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
 import Avatar from "@/components/ui/Avatar";
 import ArticleModal, { type Article } from "@/components/sections/ArticleModal";
@@ -100,6 +99,23 @@ function resolve(story: Story): Article {
   }
 }
 
+/** A story's cover is the real photo of whatever it retells, where we have one. */
+function coverFor(story: Story): { src: string; contain?: boolean } | null {
+  const ref = story.ref;
+  switch (ref.kind) {
+    case "event":
+      return events[ref.index].image ? { src: `/images/${events[ref.index].image}` } : null;
+    case "collab":
+      return collabs[ref.index].image ? { src: collabs[ref.index].image as string } : null;
+    case "voice":
+      return voices[ref.index].photo ? { src: voices[ref.index].photo, contain: true } : null;
+    case "case":
+      return ref.index === 0 ? { src: "/images/clients/living-things.webp", contain: true } : null;
+    default:
+      return null;
+  }
+}
+
 export default function StoriesPage() {
   const [tag, setTag] = useState(storyTags[0]);
   const [article, setArticle] = useState<Article | null>(null);
@@ -136,8 +152,9 @@ export default function StoriesPage() {
                 className="group flex h-full w-full flex-col overflow-hidden p-0 text-left"
               >
                 <Figure
+                  imgClassName={coverFor(story)?.contain ? "object-contain bg-black" : undefined}
                   img={{
-                    src: null,
+                    src: coverFor(story)?.src ?? null,
                     alt: story.title,
                     note: "Cover photo",
                     meta: story.tag,

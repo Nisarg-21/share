@@ -3,9 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { whatWeDo } from "@/data/copy";
 import PageHeader from "@/components/layout/PageHeader";
-import Section, { TabRail } from "@/components/ui/Section";
-import Reveal from "@/components/ui/Reveal";
-import ClosingBanner from "@/components/sections/ClosingBanner";
+import { TabRail } from "@/components/ui/Section";
 
 import ProjectsPanel from "@/components/sections/panels/ProjectsPanel";
 import EventsPanel from "@/components/sections/panels/EventsPanel";
@@ -34,11 +32,7 @@ export default function WhatWeDoPage() {
 
   return (
     <div className="page-enter">
-      <PageHeader
-        label={whatWeDo.label}
-        title={["Projects, events", "and people"]}
-        standfirst={whatWeDo.standfirst}
-      />
+      <PageHeader label={whatWeDo.label} title={whatWeDo.title} />
 
       {/* tab rail sits just under the header and sticks while you read */}
       <div className="sticky top-[4rem] z-30 py-3">
@@ -55,21 +49,6 @@ export default function WhatWeDoPage() {
       <div key={active} className="page-enter">
         <Panel />
       </div>
-
-      <Section divide inner="max-w-3xl">
-        <Reveal>
-          <p className="display-sm text-balance text-sage">
-            {whatWeDo.footnote}
-          </p>
-        </Reveal>
-      </Section>
-
-      <ClosingBanner
-        title="Work with us, or join us"
-        note="Start-ups can bring a problem to our teams. Students can apply in the next recruitment cycle."
-        primary={{ label: "Join ShARE", to: "/join" }}
-        secondary={{ label: "Partner with us", to: "/contact?type=partner" }}
-      />
     </div>
   );
 }

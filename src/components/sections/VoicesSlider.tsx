@@ -88,7 +88,7 @@ export default function VoicesSlider() {
               <span className="text-lime">”</span>
             </p>
             <footer className="mt-8 flex items-center gap-4">
-              <Avatar name={v.name} size="md" />
+              <Avatar name={v.name} src={v.photo} size="lg" />
               <div>
                 <div className="font-semibold text-cream">{v.name}</div>
                 <div className="text-sm text-sage">{v.role}</div>

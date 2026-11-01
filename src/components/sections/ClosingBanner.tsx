@@ -11,7 +11,7 @@ const MOTTO = Array.from({ length: 6 }, () => "Do well. Do good.");
  * and the motto runs along the bottom edge as outlined type.
  */
 export default function ClosingBanner({
-  label = "Next step",
+  label,
   title,
   note,
   primary = { label: "Join ShARE", to: "/join" },
@@ -42,12 +42,14 @@ export default function ClosingBanner({
     <section className="relative overflow-hidden bg-lime text-black">
       <div className="container-x relative grid items-center gap-12 pb-16 pt-20 md:grid-cols-12 md:pb-20 md:pt-28">
         <div className="md:col-span-8">
-          <Reveal from="none" className="mb-6 block">
-            <span className="inline-flex items-center gap-2.5 text-sm font-semibold text-black">
-              <span aria-hidden="true" className="h-2 w-2 bg-black" />
-              {label}
-            </span>
-          </Reveal>
+          {label && (
+            <Reveal from="none" className="mb-6 block">
+              <span className="inline-flex items-center gap-2.5 text-sm font-semibold text-black">
+                <span aria-hidden="true" className="h-2 w-2 bg-black" />
+                {label}
+              </span>
+            </Reveal>
+          )}
           <RevealLines
             as="h2"
             className="display-lg max-w-3xl text-black"

@@ -61,7 +61,7 @@ export function TabRail({
       >
         <span
           aria-hidden="true"
-          className="absolute bottom-1 top-1 rounded-full bg-lime shadow-[0_0_24px_-4px_rgba(32,168,102,0.8)] transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+          className="absolute bottom-1 top-1 rounded-full bg-lime shadow-[0_0_24px_-4px_rgba(0,199,130,0.8)] transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
           style={{
             left: `calc(0.25rem + ${index} * (100% - 0.5rem) / ${tabs.length})`,
             width: `calc((100% - 0.5rem) / ${tabs.length})`,

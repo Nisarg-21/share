@@ -5,7 +5,6 @@ import { collabs, networkingIntro, panIndia } from "@/data/events";
 import Section from "@/components/ui/Section";
 import SectionHead, { Label } from "@/components/ui/SectionHead";
 import Reveal, { RevealLines } from "@/components/ui/Reveal";
-import Card from "@/components/ui/Card";
 import Icon from "@/components/ui/Icon";
 import ArticleModal, { type Article } from "@/components/sections/ArticleModal";
 
@@ -16,7 +15,11 @@ export default function NetworkingPanel() {
     <>
       <Section inner="max-w-3xl">
         <Reveal>
-          <p className="prose-share text-lg md:text-xl">{networkingIntro}</p>
+          <div className="prose-share text-lg md:text-xl">
+            {networkingIntro.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
         </Reveal>
       </Section>
 
@@ -34,10 +37,18 @@ export default function NetworkingPanel() {
                 as="h2"
                 delay={90}
                 className="display-md mt-6 text-cream"
-                lines={["Six chapters,", "one network"]}
+                lines={["Pan-India Partnership"]}
               />
               <Reveal delay={200}>
                 <p className="prose-share mt-6">{panIndia.body}</p>
+              </Reveal>
+              <Reveal delay={260} className="mt-8 block">
+                <img
+                  src={panIndia.graphic}
+                  alt="ShAREing, the pan-India guest lecture series run with partner chapters"
+                  loading="lazy"
+                  className="w-full max-w-md rounded-2xl"
+                />
               </Reveal>
             </div>
 
@@ -68,7 +79,6 @@ export default function NetworkingPanel() {
         <SectionHead
           label={whatWeDo.networking.nationalLabel}
           title={whatWeDo.networking.nationalTitle}
-          note="Group discussions, guest lectures and games run with other chapters."
         />
 
         <ol className="mt-14 divide-y divide-edge border-y border-edge">
@@ -81,10 +91,24 @@ export default function NetworkingPanel() {
                     title: collab.title,
                     meta: collab.with,
                     body: [collab.body],
+                    figure: collab.image
+                      ? { src: collab.image, alt: collab.title, note: collab.title, ratio: "auto", file: collab.image }
+                      : undefined,
                   })
                 }
                 className="group flex w-full flex-col gap-3 py-7 text-left md:flex-row md:items-center md:gap-8"
               >
+                {/* photo where the doc supplies one; #3 is text-only in the doc */}
+                <span className="block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-panel md:w-44">
+                  {collab.image && (
+                    <img
+                      src={collab.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
+                </span>
                 <span className="mono-label w-28 shrink-0 text-sage-2 transition-colors duration-400 group-hover:text-lime">
                   {collab.date}
                 </span>

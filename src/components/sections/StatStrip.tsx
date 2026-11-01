@@ -23,7 +23,9 @@ export default function StatStrip({
         "grid gap-3",
         stats.length >= 5
           ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-          : "grid-cols-1 sm:grid-cols-3",
+          : stats.length === 4
+            ? "grid-cols-2 lg:grid-cols-4"
+            : "grid-cols-1 sm:grid-cols-3",
         className,
       )}
     >

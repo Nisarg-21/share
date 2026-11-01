@@ -25,7 +25,7 @@ export const stories: Story[] = [
     tag: "Events",
     title: "A day in the life of a Private Equity Analyst",
     date: "30 Mar 2023",
-    ref: { kind: "event", index: 0 },
+    ref: { kind: "event", index: 2 },
   },
   {
     tag: "Projects",
