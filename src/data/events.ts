@@ -3,6 +3,8 @@
  * weekly meets. Source of truth: "ShARE IITB Website Content Doc".
  */
 
+import { asset } from "@/lib/asset";
+
 export type Phase = "done" | "now" | "next";
 
 export type YearStep = {
@@ -183,7 +185,7 @@ export const networkingIntro = [
 export const panIndia = {
   eyebrow: "2021-22",
   body: "In the year 2021-22, we formed a pan India partnership with ShARE chapters at BITS Goa, IIT Madras, IIT Roorkee, IIT-BHU, BITS Pilani, and SRCC. Through this tie-up, we aspire to improve the exposure of ShARE students via live guest lectures, case competitions, buddy case interviews... and more!",
-  graphic: "/images/networking/pan-india.webp",
+  graphic: asset("images/networking/pan-india.webp"),
   chapters: ["BITS Goa", "IIT Madras", "IIT Roorkee", "IIT-BHU", "BITS Pilani", "SRCC"],
 };
 
@@ -193,21 +195,21 @@ export type Collab = { title: string; date: string; with: string; body: string; 
 export const collabs: Collab[] = [
   {
     title: "Inter-Chapter Group Discussion (2nd edition)",
-    image: "/images/networking/igd-2nd-edition.webp",
+    image: asset("images/networking/igd-2nd-edition.webp"),
     date: "9 Mar 2023",
     with: "ShARE IIT BHU · ShARE IIT Kharagpur",
     body: "We collaborated with ShARE IIT BHU and ShARE IIT Kharagpur, to organise the second edition of the Inter-Chapter Group Discussion. It aimed at promoting intellectual engagement and cultural exchange among students of different chapters! The event saw a participation of more than 50 junior and senior members from the 3 chapters and successfully provided a platform for participants to share their ideas and perspectives. Harshil Khatri, Anushka Nalawade and Mukul Hatekar from IIT Bombay were adjudged among the top performers.",
   },
   {
     title: "ShARE IIT Bombay x ShARE BITS Goa",
-    image: "/images/networking/bits-goa.webp",
+    image: asset("images/networking/bits-goa.webp"),
     date: "19 Jan 2023",
     with: "ShARE BITS Goa",
     body: "ShARE IIT Bombay collaborated with ShARE BITS Goa on a riveting team-based game ‘Paisa Parliament Policy’! As part of the strategic game, ShARE members came together in teams to discuss the fate and budget of a country which is facing crises in some or other aspects of national growth. As upcoming leaders, members needed to ensure an equitable and well-thought allocation of budgets based on the current situation of the country. With countries the world over, including Brazil, Japan, UK and Mexico, and verticals like healthcare, education, defence, the session was well-received while being filled with learning and networking!",
   },
   {
     title: "#4: Investment Banking: Breaking into the sector",
-    image: "/images/networking/investment-banking.webp",
+    image: asset("images/networking/investment-banking.webp"),
     date: "30 Oct 2021",
     with: "Hosted by ShARE SRCC",
     body: "ShARE SRCC hosted Harish Menon, CEO of H-Zone Capital for the Industrial Talk and Networking session on investment banking under the ShARE collaboration with chapters across India. Mr. Menon explained in detail about the wide-ranging pool of financial services and its intricacies. He presented the opportunities and mentored students on how to break into the sector. It was a privilege to gain knowledge and expertise from such an experienced individual.",
@@ -220,14 +222,14 @@ export const collabs: Collab[] = [
   },
   {
     title: "#2: Venture Capital 101",
-    image: "/images/networking/vc-101.webp",
+    image: asset("images/networking/vc-101.webp"),
     date: "2 Sep 2021",
     with: "ShAREing guest lecture series",
     body: "ShARE IIT Bombay organized the second networking event as part of the pan India partnership. The guest lecture series, ShAREing had Akshay Agarwal from Sequoia Capital providing deep insight into Venture Capital as an industry and a career. An IIT Bombay alumnus of the 2017 batch, Akshay is presently associated with Sequoia Capital as an Investment Analyst. He focussed on the basics of Venture Capital while also making it interactive. With BYJU’s as an example, the student got a chance to ponder on the various metrics a VC would take into consideration while investing.",
   },
   {
     title: "#1: Not Another Intro to Consulting",
-    image: "/images/networking/intro-to-consulting.webp",
+    image: asset("images/networking/intro-to-consulting.webp"),
     date: "7 Aug 2021",
     with: "Organised by ShARE BITS Goa",
     body: "BITS Goa organized the maiden guest lecture with Harika Kothapalli, ShARE IIM Indore Alumni, and Unnati Mahajan, ShARE IIM Calcutta Alumni. They hosted an interactive session on making issue trees, taking the example of vaccine availability in India. They also talked about their experience at ShARE and guided on professional development.",

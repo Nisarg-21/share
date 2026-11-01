@@ -16,6 +16,7 @@ import Button from "@/components/ui/Button";
 import Avatar from "@/components/ui/Avatar";
 import ArticleModal, { type Article } from "@/components/sections/ArticleModal";
 import ClosingBanner from "@/components/sections/ClosingBanner";
+import { asset } from "@/lib/asset";
 
 /** Build the detail panel for a story from whatever it points at. */
 function resolve(story: Story): Article {
@@ -104,13 +105,13 @@ function coverFor(story: Story): { src: string; contain?: boolean } | null {
   const ref = story.ref;
   switch (ref.kind) {
     case "event":
-      return events[ref.index].image ? { src: `/images/${events[ref.index].image}` } : null;
+      return events[ref.index].image ? { src: asset(`images/${events[ref.index].image}`) } : null;
     case "collab":
       return collabs[ref.index].image ? { src: collabs[ref.index].image as string } : null;
     case "voice":
       return voices[ref.index].photo ? { src: voices[ref.index].photo, contain: true } : null;
     case "case":
-      return ref.index === 0 ? { src: "/images/clients/living-things.webp", contain: true } : null;
+      return ref.index === 0 ? { src: asset("images/clients/living-things.webp"), contain: true } : null;
     default:
       return null;
   }

@@ -7,10 +7,12 @@
  *
  * To drop real photos in:
  *   1. save the file at  public/images/<file>
- *   2. change `src: null`  ->  `src: "/images/<file>"`
+ *   2. change `src: null`  ->  `src: asset("images/<file>")`
  *
  * Nothing else in the codebase needs to change.
  */
+
+import { asset } from "@/lib/asset";
 
 export type Figure = {
   /** `null` until the real photo is dropped in. */
@@ -31,7 +33,7 @@ const f = (v: Figure): Figure => v;
 
 /** A photo that has been supplied: `src` follows from `file`. */
 const photo = (file: string, alt: string, ratio = "4 / 3", note = alt): Figure => ({
-  src: `/images/${file}`,
+  src: asset(`images/${file}`),
   alt,
   note,
   ratio,
@@ -39,11 +41,11 @@ const photo = (file: string, alt: string, ratio = "4 / 3", note = alt): Figure =
 });
 
 /** Decorative background behind each alumni year row, as on the current site. */
-export const alumniRowBackground = "/images/alumni/row-background.webp";
+export const alumniRowBackground = asset("images/alumni/row-background.webp");
 
 /** The logo shown in the header and footer. */
 export const brand = {
-  share: "/images/brand/share.png",
+  share: asset("images/brand/share.png"),
 };
 
 export const img = {
@@ -89,7 +91,7 @@ export const img = {
 
   /* ---------------- events ---------------- */
   worldSeminar: f({
-    src: "/images/events/world-seminar.webp",
+    src: asset("images/events/world-seminar.webp"),
     alt: "Students from ShARE chapters worldwide at a World Seminar",
     note: "World Seminar highlights",
     meta: "current site: ShARE IITB Highlights",
