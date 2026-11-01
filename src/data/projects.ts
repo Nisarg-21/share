@@ -2,45 +2,6 @@
 
 import { asset } from "@/lib/asset";
 
-export type CaseStudy = {
-  slug: string;
-  client: string;
-  sector: string;
-  challenge: string;
-  did: string;
-  outcome: string | null;
-};
-
-export const cases: CaseStudy[] = [
-  {
-    slug: "living-things",
-    client: "Living Things",
-    sector: "Climate tech · IoT and AI",
-    challenge:
-      "Find the sectors and customers most likely to adopt an IoT-AI product that cuts air-conditioner energy use.",
-    did: "Built a business development strategy, identified target sectors and approached prospects directly.",
-    outcome:
-      "Proof of Concept agreements signed with target customers, in the client’s own words.",
-  },
-  {
-    slug: "falhari",
-    client: "Falhari",
-    sector: "Food & beverage",
-    challenge:
-      "Position Falhari as a healthy, fasting-friendly brand and improve repeat purchase.",
-    did: "Developed the go-to-market strategy and optimized pricing, menu and distribution for better unit economics.",
-    outcome: null,
-  },
-  {
-    slug: "pace-robotics",
-    client: "Pace Robotics",
-    sector: "Construction tech",
-    challenge: "Take construction robots to market as a service.",
-    did: "Go-to-market and pricing strategy, plus proposals for multiple business models.",
-    outcome: null,
-  },
-];
-
 export type Project = {
   client: string;
   /** Path under public/ — when absent the card shows the client name as a wordmark. */
@@ -169,15 +130,3 @@ export const clientQuotes = [
   },
 ];
 
-/** A published Strategic Presentation, linked from Projects and Stories. */
-export const strategicPresentation = {
-  kind: "Strategic Presentation",
-  title: "Carbon Capture and Storage: a lever for net zero",
-  summary:
-    "A data-driven deep dive into Carbon Capture and Storage (CCS) as a critical lever for achieving global net-zero targets. The presentation combines market insights, technological analysis, and strategic recommendations, showcasing a structured consulting approach to solving real-world climate challenges. It further explores the economic viability and scalability of CCS, identifying key cost drivers, policy enablers, and innovation pathways.",
-  long: [
-    "A data-driven deep dive into Carbon Capture and Storage (CCS) as a critical lever for achieving global net-zero targets. The presentation combines market insights, technological analysis, and strategic recommendations, showcasing a structured consulting approach to solving real-world climate challenges.",
-    "It further explores the economic viability and scalability of CCS, identifying key cost drivers, policy enablers, and innovation pathways. By focusing on hard-to-abate sectors and emerging global trends, the presentation outlines actionable strategies to accelerate large-scale deployment and drive meaningful climate impact.",
-  ],
-  pdf: "https://www.shareiitb.org/_files/ugd/4fbebc_1b12a3b5791143fa878a3edf675f0dce.pdf",
-};

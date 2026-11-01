@@ -169,16 +169,6 @@ export const contact = {
   ],
 };
 
-export const stories = {
-  label: "Stories",
-  title: "Stories from ShARE",
-  standfirst:
-    "Sessions, projects and people. The first posts are made from write-ups already on the current site.",
-  closing: {
-    label: "Next step",
-    title: "Want to be in the next story?",
-  },
-};
 
 export const team = {
   label: "Team & Alumni",

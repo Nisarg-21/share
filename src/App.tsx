@@ -10,7 +10,6 @@ import HomePage from "@/pages/HomePage";
 import AboutPage from "@/pages/AboutPage";
 import WhatWeDoPage from "@/pages/WhatWeDoPage";
 import TeamPage from "@/pages/TeamPage";
-import StoriesPage from "@/pages/StoriesPage";
 import JoinPage from "@/pages/JoinPage";
 import ContactPage from "@/pages/ContactPage";
 
@@ -47,7 +46,6 @@ export default function App() {
             <Route path="/what-we-do/:tab" element={<WhatWeDoPage />} />
             <Route path="/team" element={<TeamPage />} />
             <Route path="/team/:tab" element={<TeamPage />} />
-            <Route path="/stories" element={<StoriesPage />} />
             <Route path="/join" element={<JoinPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />

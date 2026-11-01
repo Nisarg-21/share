@@ -14,7 +14,7 @@ export type Article = {
   footer?: ReactNode;
 };
 
-/** One panel shape reused by events, collaborations, stories and insights. */
+/** One panel shape reused by events and collaborations. */
 export default function ArticleModal({
   article,
   onClose,

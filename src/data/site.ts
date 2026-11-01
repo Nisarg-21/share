@@ -70,7 +70,6 @@ export const nav: NavItem[] = [
       { label: "Alumni", note: "Leaders since 2011", to: "/team/alumni" },
     ],
   },
-  { label: "Stories", to: "/stories" },
 ];
 
 /** The global numbers, shown on Home and About. */

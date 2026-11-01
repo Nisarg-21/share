@@ -42,7 +42,6 @@ updating the site for a new year is editing data, not JSX:
 | `events.ts` | the year flow, World Seminar, events archive, inter-chapter work, weekly sessions |
 | `team.ts` | leadership, structure, alumni by year, ShARE Global roles, alumni voices |
 | `milestones.ts` | 2011 to today |
-| `stories.ts` | stories, each pointing at its source write-up |
 
 ## Adding the photographs
 
@@ -69,7 +68,6 @@ draws the person's initials.
 | `/about` | About |
 | `/what-we-do/:tab` | Projects · Events · Networking · Weekly Sessions |
 | `/team/:tab` | Current Team · Through the Years · Alumni |
-| `/stories` | Stories |
 | `/join` | Join ShARE |
 | `/contact` | Contact (`?type=partner` and `?type=alum` preselect the enquiry) |
 

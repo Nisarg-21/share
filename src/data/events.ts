@@ -321,10 +321,3 @@ export const deliverables = [
   },
 ];
 
-/** Kept for the Stories page, which retells it. */
-export const luBattle = {
-  year: "2022-23",
-  title: "The Battle of the Learning Units",
-  rounds: ["Problem Solving Challenge", "The Debate", "ShARE Tank"],
-  winner: "Team Mobility, first in the Inter-LU Championship.",
-};
