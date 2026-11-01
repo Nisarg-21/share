@@ -34,7 +34,7 @@ function NotFoundPage() {
 export default function App() {
   useGlassPointer();
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <div className="grain flex min-h-screen flex-col bg-ink text-cream antialiased">
         <ScrollProgress />
