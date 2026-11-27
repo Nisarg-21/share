@@ -1,102 +1,148 @@
+import { useState } from "react";
+
 import { whatWeDo } from "@/data/copy";
-import { clientQuotes, projects } from "@/data/projects";
+import { clientQuotes, projects, type Project } from "@/data/projects";
 
 import Section from "@/components/ui/Section";
 import SectionHead from "@/components/ui/SectionHead";
 import Reveal from "@/components/ui/Reveal";
-import Card from "@/components/ui/Card";
+import Modal from "@/components/ui/Modal";
 import Avatar from "@/components/ui/Avatar";
-import Button, { TextLink } from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import PartnerButton from "@/components/sections/PartnerDialog";
+import { cn } from "@/lib/utils";
 
-const copy = whatWeDo.projects;
+/** The first sentence of a description, for the card preview. */
+const firstSentence = (text: string) => {
+  const m = text.match(/^.*?[.!?](\s|$)/);
+  return m ? m[0].trim() : text;
+};
 
+/** Every logo sits on the same white tile at the same size. */
+function LogoTile({ project, className }: { project: Project; className?: string }) {
+  return (
+    <span className={cn("grid shrink-0 place-items-center rounded-xl border border-edge bg-white p-2.5", className)}>
+      {project.logo ? (
+        <img src={project.logo} alt={`${project.client} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
+      ) : (
+        <span className="text-center text-xs font-bold text-black">{project.client}</span>
+      )}
+    </span>
+  );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {tags.map((t) => (
+        <li key={t} className="rounded-full border border-edge-2 px-2.5 py-0.5 text-xs text-sage">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Projects as a consulting portfolio: a grid of short cards, each opening
+ * the full approved description. No project is featured until the team
+ * decides on one. Client testimonials follow, then the call for new partners.
+ */
 export default function ProjectsPanel() {
+  const [open, setOpen] = useState<Project | null>(null);
+
   return (
     <>
-      <Section inner="max-w-3xl">
-        <Reveal>
-          <div className="prose-share text-lg md:text-xl">
-            <p>{whatWeDo.standfirst}</p>
-            <p>{copy.intro}</p>
-          </div>
-        </Reveal>
-      </Section>
+      <Section>
+        <SectionHead title={whatWeDo.projects.startupTitle} note={whatWeDo.projects.intro} />
+        <p className="prose-share mt-4 max-w-[65ch]">{whatWeDo.projects.startupNote}</p>
 
-      {/* every client, newest first */}
-      <Section divide>
-        <SectionHead label={copy.startupLabel} title={copy.startupTitle} note={copy.startupNote} />
-
-        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <Reveal key={project.client} delay={(i % 3) * 90}>
-              <Card className="group flex h-full flex-col p-5 md:p-6">
-                {/* logo on a white tile when we have it, the name as a wordmark when we don't */}
-                <div className="mb-5 grid h-20 place-items-center overflow-hidden rounded-lg bg-white px-4">
-                  {project.logo ? (
-                    <img
-                      src={project.logo}
-                      alt={`${project.client} logo`}
-                      loading="lazy"
-                      className="max-h-16 w-auto max-w-full object-contain"
-                    />
-                  ) : (
-                    <span className="text-center font-display text-lg font-bold leading-tight tracking-tight text-black">
-                      {project.client}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="text-base font-semibold text-cream">{project.client}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-sage">{project.body}</p>
-
-                {project.url && (
-                  <span className="mt-auto pt-5">
-                    <TextLink href={project.url} icon="arrowUpRight">
-                      Visit
-                    </TextLink>
+        {/* the portfolio */}
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <Reveal as="li" key={p.client} delay={(i % 3) * 80} className="h-full">
+              <button
+                type="button"
+                onClick={() => setOpen(p)}
+                className="glass card-glow group flex h-full w-full flex-col rounded-2xl p-6 text-left"
+              >
+                <span className="flex items-center gap-4">
+                  <LogoTile project={p} className="h-14 w-14" />
+                  <span className="min-w-0">
+                    <span className="block font-display font-bold leading-tight text-cream">{p.client}</span>
+                    <span className="mt-0.5 block text-sm text-sage">{p.focus}</span>
                   </span>
-                )}
-              </Card>
+                </span>
+                <span className="mt-4 line-clamp-3 text-sm leading-relaxed text-sage">{firstSentence(p.body)}</span>
+                <span className="mt-auto flex items-end justify-between gap-3 pt-5">
+                  <Tags tags={p.tags} />
+                  <Icon name="arrow" className="h-4 w-4 shrink-0 text-sage transition-transform duration-300 group-hover:translate-x-1 group-hover:text-cream" strokeWidth={2} />
+                </span>
+              </button>
             </Reveal>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      {/* client testimonials */}
+      {/* testimonials */}
       <Section divide>
-        <SectionHead label={copy.quotesLabel} title={copy.quotesTitle} />
-
-        <div className="mt-14 grid gap-4 lg:grid-cols-2">
-          {clientQuotes.map((quote, i) => (
-            <Reveal key={quote.name} delay={i * 130}>
-              <Card className="group flex h-full flex-col p-7 md:p-9">
-                <blockquote className="flex-1 leading-relaxed text-cream/90">“{quote.quote}”</blockquote>
-                <figcaption className="mt-7 flex items-center gap-3 border-t border-edge pt-6">
-                  <Avatar name={quote.name} src={quote.photo} size="md" />
-                  <span className="text-sm">
-                    <span className="block font-semibold text-cream">{quote.name}</span>
-                    <span className="text-sage-2">{quote.role}</span>
+        <SectionHead title={whatWeDo.projects.quotesTitle} />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {clientQuotes.map((q, i) => (
+            <Reveal key={q.name} delay={i * 100} className="h-full">
+              <figure className="glass flex h-full flex-col rounded-2xl p-7 md:p-9">
+                <span aria-hidden="true" className="block h-1.5 w-10 bg-lime" />
+                <blockquote className="mt-6 flex-1">
+                  <p className="text-lg leading-relaxed text-cream">“{q.quote}”</p>
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-4 border-t border-edge pt-5">
+                  <Avatar name={q.name} src={q.photo} size="lg" />
+                  <span>
+                    <span className="block font-semibold text-cream">{q.name}</span>
+                    <span className="block text-sm text-sage">{q.role}</span>
                   </span>
                 </figcaption>
-              </Card>
+              </figure>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      {/* partner with us */}
+      {/* partner call */}
       <Section divide>
-        <div className="glass relative overflow-hidden rounded-3xl p-8 md:p-14">
-          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <SectionHead label={copy.partnerLabel} title={copy.partnerTitle} note={copy.partnerNote} />
-            <Reveal delay={200} className="lg:text-right">
-              <Button to="/contact?type=partner" icon="arrow">
-                {copy.partnerCta}
-              </Button>
-            </Reveal>
+        <div className="glass grid gap-8 rounded-3xl p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
+          <div>
+            <h2 className="display-lg text-cream">Have a challenge for us?</h2>
+            <p className="prose-share mt-4 max-w-[60ch]">{whatWeDo.projects.partnerNote}</p>
           </div>
+          <PartnerButton className="btn btn-primary">{whatWeDo.projects.partnerCta}</PartnerButton>
         </div>
       </Section>
+
+      <Modal open={open !== null} onClose={() => setOpen(null)} label={open?.client ?? "Project"}>
+        {open && (
+          <article>
+            <LogoTile project={open} className="h-24 w-24" />
+            <h2 className="display-md mt-6 text-cream">{open.client}</h2>
+            <p className="mt-1 text-lg text-sage">{open.focus}</p>
+            <div className="mt-4">
+              <Tags tags={open.tags} />
+            </div>
+            <p className="prose-share mt-8">{open.body}</p>
+            {open.url && (
+              <a
+                href={open.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cream underline decoration-lime decoration-2 underline-offset-4"
+              >
+                Visit {open.client}
+                <Icon name="arrowUpRight" className="h-3.5 w-3.5" strokeWidth={2} />
+              </a>
+            )}
+          </article>
+        )}
+      </Modal>
     </>
   );
 }

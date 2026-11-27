@@ -22,8 +22,7 @@ export default function ContactPage() {
   return (
     <div className="page-enter">
       <PageHeader
-        label={contact.label}
-        title={["Connect", "With Us"]}
+        title={contact.title}
         standfirst={contact.note}
       />
 
@@ -33,13 +32,13 @@ export default function ContactPage() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal>
               <Card className="group p-7">
-                <span className="grid h-8 w-8 place-items-center text-lime">
+                <span className="grid h-8 w-8 place-items-center text-accent">
                   <Icon name="mail" className="h-5 w-5" />
                 </span>
                 <span className="mono-label mt-6 block text-sage-2">Email</span>
                 <a
                   href={`mailto:${site.email}`}
-                  className="mt-2 block break-all text-lg text-cream transition-colors duration-300 hover:text-lime"
+                  className="mt-2 block break-all text-lg text-cream transition-colors duration-300 hover:text-accent"
                 >
                   {site.email}
                 </a>
@@ -51,7 +50,7 @@ export default function ContactPage() {
                       {ph.name}:{" "}
                       <a
                         href={`tel:${ph.number.replace(/\s/g, "")}`}
-                        className="transition-colors duration-300 hover:text-lime"
+                        className="transition-colors duration-300 hover:text-accent"
                       >
                         {ph.number}
                       </a>
@@ -73,10 +72,10 @@ export default function ContactPage() {
                         rel="noopener noreferrer"
                         className="group/s flex items-center justify-between gap-4 py-4 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:translate-x-1.5"
                       >
-                        <span className="display-sm text-cream transition-colors duration-400 group-hover/s:text-lime">
+                        <span className="display-sm text-cream transition-colors duration-400 group-hover/s:text-accent">
                           {social.label}
                         </span>
-                        <span className="arrow-slide text-sage-2 transition-colors duration-400 group-hover/s:text-lime">
+                        <span className="arrow-slide text-sage-2 transition-colors duration-400 group-hover/s:text-accent">
                           <span className="inline-flex">
                             <Icon
                               name="arrowUpRight"
@@ -160,7 +159,7 @@ function ContactForm({ preset }: { preset: number }) {
           <p className="mt-2 text-sm text-sage">
             Your mail app should have opened with your message ready to send. If
             it did not, write to{" "}
-            <a href={`mailto:${site.email}`} className="text-lime">
+            <a href={`mailto:${site.email}`} className="text-accent">
               {site.email}
             </a>
             .

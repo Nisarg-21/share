@@ -16,7 +16,7 @@ export function Label({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 text-sm font-medium text-lime",
+        "inline-flex items-center gap-2.5 text-sm font-medium text-accent",
         className,
       )}
     >

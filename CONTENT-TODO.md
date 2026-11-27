@@ -1,32 +1,72 @@
 # Content still to confirm
 
-The site now follows **"ShARE IITB Website Content Doc"** (it supersedes the
-earlier HTML concept wherever the two differ). This file lists what the doc
-itself flags as open, and the assets it references but did not include.
+The site follows **"share final.docx"**, the redesign brief, on top of the
+content from "ShARE IITB Website Content Doc". This file lists what is still
+open: facts the docs flag, and the places where the redesign needed a label or
+an order that no doc states.
 
-## Flagged "to confirm" in the doc
+## Still open
 
-| Where | What to check |
+The team answered most questions in *Website content doubts clarification.docx*. These are still open.
+
+| Where | What is needed |
 |---|---|
-| `src/data/copy.ts` → `blairQuote` | **Tony Blair** is still listed as Global Mentor of ShARE. |
-| `src/data/programme.ts` → `modules` | The current site says **5 modules** but lists 3. The site shows the 3; add the other two or confirm 3. |
-| `src/data/projects.ts` → `clientQuotes[0]` | **Srinivas Pai's company.** |
+| `src/data/team.ts` → `linkedin` | **LinkedIn links** for the current leaders and the alumni. The team will send them later. The alumni profile pop-up shows a link once it is added; the leadership cards do not show one yet. |
+| `src/data/projects.ts` → `focus`, `tags` | **Project titles and domain tags.** No answer yet. The current ones are worded from each description. |
+| `src/data/projects.ts` → Sense Qube | Has the **same write-up** as Mahika Mishra Foundation. Kept as it is until the team sends the right one. |
+| `src/data/projects.ts` | **Featured project.** None is featured for now; the team will decide. |
+| `src/data/events.ts` → `collabs` | **#3: Inter-chapter Group Discussion** uses a stand-in photo (`glimpses/glimpse-4.jpg`, labelled "Representative photo" on the card) until a real one is supplied. |
+| `src/data/events.ts` → `events` | **Years for The CEO Way, Acing Case Prep and Paisa, Parliament, and Policy.** Not known; they sit under "Other years". |
+| `src/data/events.ts` | **Events from 2023–24 and 2024–25.** To be supplied later if any were held. |
+| Networking map | **The dotted world map** is drawn from the team's country list (`src/data/worldDots.ts`). The team will decide whether to keep it. The map from the content doc is still in `public/images/home/global-map.jpg` (`img.globalMap`) if they want it back. |
+| `src/data/site.ts` → stats, `src/data/events.ts` → `networkingIntro` | **Numbers to reconcile.** The team's list has 41 countries, but the site says "50+ countries". The approved text names Oxford, Cambridge, HEC Paris, Berkeley and the University of Amsterdam, which are not on the team's list (the Netherlands is not on it at all). |
+| Stories | Hidden until there are articles. |
 
-## Photos
+## Answered by the team
 
-**Every image the doc embeds or links is on the site** — all 29 embedded in the doc and all 75 linked from it, matched by file ID. The Main Building is the Current Team banner; the decorative campus background sits, blurred and darkened, behind each alumni year row.
+- **Recruitment:** Pre-Recruitment Challenge in July (winners get prizes and direct entry to the final interview round), then a group discussion and several interview rounds in August. Open to BTech 2nd and 3rd years and 1st-year Master's students. Shown on Join.
+- **Journey order** confirmed. Weekly meets run all year, deliverables are reviewed in the first semester, start-up projects run in the second. No dates needed.
+- **Partner with us** opens a form in a dialog (name, email, organisation, message), like the Join form. It opens a prefilled email to president.share.iitb@gmail.com. Sending without the visitor's mail app would need a form service.
+- **Chapter logos** are not needed for now.
+- **Countries and universities** for the map and the list under it (41 countries). The Indian chapter grid now follows the India entry.
+- **La Guerre:** 6 September 2011, the day the IIT Bombay chapter was founded.
+- **2022–23 team photo** added to Team Memories.
+- **Deliverables order** is fixed.
+- **Tony Blair** stays as Global Mentor.
+- **Srinivas Pai:** testimonial and "Co-Founder" only, no company.
+- **Pan-India partnership** is no longer active: labelled "2021–22 · no longer active", written in the past tense.
+- **president.share.iitb@gmail.com** is the official email.
 
-- **Deep Shah** has no photo link in the doc; his portrait comes from `other images/deepshah.png`, which you supplied by name.
-- **Pan-India Partnership "(graphic)"** links to `…80b24849…`, which is the ShAREing *VC 101* poster (it carries the partner chapters' logos). It is used where the doc links it; check it's the intended graphic.
-- **#3: Inter-chapter Group Discussion** has no photo in the doc ("None (New photo or text-only card)"), so it shows as text only.
+## Done from the brief
 
-## Notes on interpretation
+- One green, `#00C782`, as a single token in both themes. Light and dark themes are switched from a moon / sun control at the far right of the header, with dark as the default. The choice is remembered.
+- The four pillar icons are cut out of the old combined image as separate transparent PNGs (`public/images/home/pillars/`). The sentence "ShARE operates under the following pillars" is gone.
+- The scrolling "Do Well Do Good" marquee is gone. Every page ends with the shared closing panel and a compact footer that carries the ShARE and UGAC logos.
+- "3 inter-EN competitions" is removed from the Weekly numbers.
+- The heading reads "This year's meets (2026–27)".
+- Join lists three modules.
+- Team & Alumni is one continuous page. The old `/team/current`, `/team/through-the-years` and `/team/alumni` addresses jump to the matching section.
+- Stories stays out of the navigation until there are real articles.
 
-- **Green.** The site uses the HTML concept's green, `#00C782` (`--green`), with the concept's `#43DDA4`, `#0B6B4A` and `#123126` for the supporting shades.
-- **Header.** Only the ShARE logo, per your request; the UGAC logo was removed.
+## Where each part comes from
 
-- **Weekly Meetings vs Weekly Sessions.** Both are used as the doc writes them: "Weekly Meetings" in the header menu, "Weekly Sessions" for the tab and the Home card.
-- **Sense Qube** has the same write-up as Mahika Mishra Foundation in the doc. Kept as written; worth checking.
-- **"Liing Things"** in the doc is spelled "Living Things" on the site.
-- **Each page contains only what the doc lists under it, in the doc's order.** Removed as not in the doc: the Home "this year" timeline, case studies, section eyebrow labels and "Explore" button; About's milestones and ticker; the What We Do and Team closing banners; the team-structure diagram; the alumni pull quote and "Missing or outdated?" box; Join's pillars / typical week / recruitment steps / FAQ; Contact's extra partner section; the footer's Explore column. The "this year" timeline lives on the Events tab as the doc's *Upcoming* block.
-- **Photos appear only where the doc places them.** The hero, What is ShARE, the What We Do cards, About and Join have no photo because the doc names none there.
+"Content doc" is *ShARE IITB Website Content Doc*, "final doc" is *share final.docx*, "HTML concept" is *ShARE IIT Bombay Web Concept.html*.
+
+| Part of the site | Source |
+|---|---|
+| World map (Networking) | **Team's country list** (clarification doc), drawn as dots from Natural Earth outlines so only those countries are highlighted. Replaces the content doc's light map image, which is kept in the repo. |
+| No map behind the Home / About numbers | **Final doc** says a map "can" sit there, so it is optional. It was tried and removed. |
+| Liquid glass cards | **This repo**, commit "second iteration" (`.glass` + `useGlassPointer`). Not in either doc or the HTML concept. Restored and adapted for the light theme. The final doc only asks for consistent cards with "restrained hover" states. |
+| Moon / sun toggle | **Final doc** 1.1: a sun/moon control in the top-right of the header, with an accessible name and a visible active state. Placed after Join ShARE at the user's request. |
+| Home hero: headline + one team photo | **Final doc** 2: "a large real team/event photograph or carefully composed photo collage", plus Explore ShARE and Join ShARE buttons. The HTML concept had the team photo with no buttons; the final doc overrides that. The earlier second, inset photo was a design choice and has been removed. |
+| Portrait backdrop (Team & Alumni) | **Design choice.** The supplied portraits are cut-outs; the final doc asks for "consistent crop rules" and real faces. The studio backdrop gives them one consistent setting. |
+| "This year at ShARE" flow (Events, Join journey) | **HTML concept** (its Events page). Order and semesters confirmed by the team. |
+| Dark default + light theme | **Final doc** 1 and 1.1 (keep the dark identity; both themes required). The HTML concept defaulted to light. |
+| Four alumni voices vs five | **Content doc** and **final doc** say four; the site keeps all five at the user's request. |
+| Stories hidden | **Final doc** 7.2: hide it from the navigation until there is content. |
+
+## Notes
+
+- **Alumni voices:** all five are kept, including Kshitiz Singhal, although the brief says four.
+- **The ShARE and UGAC logos** have dark lettering, so each has a lightened copy for dark backgrounds (`share-on-dark.png`, `ugac-on-dark.png`).
+- **Deep Shah's** portrait comes from `other images/deepshah.png`.

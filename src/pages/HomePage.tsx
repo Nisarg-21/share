@@ -2,160 +2,156 @@ import { Link } from "react-router-dom";
 
 import { blairQuote, home } from "@/data/copy";
 import { heroStats } from "@/data/site";
-import { glimpses, img } from "@/data/images";
+import { glimpses, img, pillarIcons } from "@/data/images";
 import { pillars } from "@/data/programme";
 
 import Section from "@/components/ui/Section";
 import SectionHead from "@/components/ui/SectionHead";
-import Reveal, { RevealLines } from "@/components/ui/Reveal";
-import Card from "@/components/ui/Card";
+import Reveal from "@/components/ui/Reveal";
+import Figure from "@/components/ui/Figure";
 import Icon from "@/components/ui/Icon";
 
-import StatStrip from "@/components/sections/StatStrip";
+import ImpactBand from "@/components/sections/ImpactBand";
 import VoicesSlider from "@/components/sections/VoicesSlider";
-import GlimpsesSlideshow from "@/components/sections/GlimpsesSlideshow";
-import ClosingBanner from "@/components/sections/ClosingBanner";
+import PhotoStrip from "@/components/sections/PhotoStrip";
 
-/** 5. What we do — four cards, each linking to its tab on What We Do. */
+/** What we do: one photo and one line per tab, each linking to it. */
 const WHAT_WE_DO = [
-  { title: "Projects", body: "Consulting for startups and NGOs.", to: "/what-we-do/projects" },
-  { title: "Events", body: "Sessions, competitions and the World Seminar.", to: "/what-we-do/events" },
-  { title: "Networking", body: "ShARE chapters across India and the world.", to: "/what-we-do/networking" },
-  { title: "Weekly Sessions", body: "Learning Unit meetings and competitions.", to: "/what-we-do/weekly-sessions" },
+  { title: "Projects", body: "Consulting for startups and NGOs.", to: "/what-we-do/projects", photo: img.doProjects },
+  { title: "Events", body: "Sessions, competitions and the World Seminar.", to: "/what-we-do/events", photo: img.doEvents },
+  { title: "Networking", body: "ShARE chapters across India and the world.", to: "/what-we-do/networking", photo: img.doNetworking },
+  { title: "Weekly Sessions", body: "Expertise Network meets and inter-EN competitions.", to: "/what-we-do/weekly-sessions", photo: img.doWeekly },
 ];
 
 /**
- * Home, section for section as the content doc lists it:
- * 1 Hero · 2 Global Network · 3 What is ShARE? · 5 What we do ·
- * 7 Alumni voices · 8 Glimpses · 9 Closing banner.
+ * Home, in the approved order: hero, global network and its numbers,
+ * What is ShARE? with the four pillars, What we do, alumni voices and the
+ * glimpses. The closing call to action is part of the shared footer.
  */
 export default function HomePage() {
   return (
     <div className="page-enter">
-      {/* ─────────────────────── 1. Hero ─────────────────────── */}
-      <section className="relative overflow-hidden pb-20 pt-36 md:pb-28 md:pt-48">
-        <div className="container-x">
-          <h1 className="display-xl text-cream">
-            <span className="hero-line">
-              <span style={{ ["--d" as string]: "80ms" }}>{home.headline[0]}</span>
-            </span>
-            <span className="hero-line mt-[0.06em] pb-[0.04em]">
-              <span className="relative px-[0.08em] text-black" style={{ ["--d" as string]: "260ms" }}>
-                <span aria-hidden="true" className="hero-band" style={{ ["--d" as string]: "520ms" }} />
-                <span className="relative">{home.headline[1]}</span>
+      {/* ─────────────────────── hero ─────────────────────── */}
+      <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div>
+            <h1 className="font-display text-[clamp(2.4rem,4.5vw,4.6rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-cream">
+              <span className="hero-line">
+                <span style={{ ["--d" as string]: "80ms" }}>{home.headline[0]}</span>
               </span>
-            </span>
-          </h1>
+              <span className="hero-line mt-[0.08em] pb-[0.04em]">
+                <span className="relative px-[0.08em] text-black" style={{ ["--d" as string]: "240ms" }}>
+                  <span aria-hidden="true" className="hero-band" style={{ ["--d" as string]: "480ms" }} />
+                  <span className="relative">{home.headline[1]}</span>
+                </span>
+              </span>
+            </h1>
 
-          <p
-            className="hero-after mt-12 max-w-2xl border-t border-edge pt-8 text-lg leading-relaxed text-sage md:mt-16 md:text-2xl"
-            style={{ ["--d" as string]: "900ms" }}
-          >
-            {home.intro}
-          </p>
+            <p
+              className="hero-after mt-8 max-w-xl text-lg leading-relaxed text-sage md:mt-10 md:text-xl"
+              style={{ ["--d" as string]: "800ms" }}
+            >
+              {home.intro}
+            </p>
+
+            <div className="hero-after mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "900ms" }}>
+              <Link to="/about" className="btn btn-primary">
+                <span>{home.cta}</span>
+              </Link>
+              <Link to="/join" className="btn btn-ghost">
+                <span>Join ShARE</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* the team: one large, real photograph */}
+          <figure className="hero-after" style={{ ["--d" as string]: "350ms" }}>
+            <Figure img={img.heroTeam} rounded="rounded-2xl" zoom={false} priority className="border border-edge" />
+            <figcaption className="mt-3 text-right text-xs text-sage-2 sm:pr-1">The ShARE IIT Bombay team, 2025–26</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* ─────────────────── 2. Global Network ─────────────────── */}
+      {/* ─────────────────── global network ─────────────────── */}
       <Section id="global-network" divide>
         <SectionHead title={home.network.title} note={home.network.body} />
 
-        {/* Mission: the map and Tony Blair's line */}
-        <div className="mt-16">
-          <RevealLines as="h3" className="display-md text-cream" lines={["Mission"]} />
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
-            <Reveal>
-              <div className="overflow-hidden rounded-2xl bg-white p-4 md:p-6">
-                <img
-                  src={img.globalMap.src ?? undefined}
-                  alt={img.globalMap.alt}
-                  loading="lazy"
-                  className="h-auto w-full"
-                />
-              </div>
-            </Reveal>
-            <Reveal from="left" delay={120}>
-              <figure className="border-l-[3px] border-lime py-2 pl-6 md:pl-8">
-                <blockquote>
-                  <p className="display-md text-balance text-cream">“{blairQuote.quote}”</p>
-                </blockquote>
-                <figcaption className="mt-6 text-sm text-sage">
-                  <span className="font-semibold text-cream">{blairQuote.name}</span>, {blairQuote.role}
-                </figcaption>
-              </figure>
-            </Reveal>
-          </div>
-        </div>
+        <ImpactBand stats={heroStats} className="mt-12" />
 
-        <div className="mt-16">
-          <StatStrip stats={heroStats} />
-        </div>
+        <Reveal className="mt-16 block">
+          <figure className="max-w-4xl border-l-[3px] border-lime py-1 pl-6 md:pl-8">
+            <blockquote>
+              <p className="display-md text-balance text-cream">“{blairQuote.quote}”</p>
+            </blockquote>
+            <figcaption className="mt-5 text-sm text-sage">
+              <span className="font-semibold text-cream">{blairQuote.name}</span>, {blairQuote.role}
+            </figcaption>
+          </figure>
+        </Reveal>
       </Section>
 
-      {/* ─────────────────── 3. What is ShARE? ─────────────────── */}
+      {/* ─────────────────── What is ShARE? ─────────────────── */}
       <Section id="what-is-share" divide>
         <SectionHead title={home.whatIsShare.title} />
-        <Reveal delay={120}>
-          <div className="prose-share mt-7 max-w-3xl">
+        <Reveal delay={100}>
+          <div className="prose-share mt-7 max-w-[65ch] md:text-lg">
             {home.whatIsShare.body.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
         </Reveal>
 
-        {/* Four pillars: the programme's own graphic, then a line on each */}
-        <div className="mt-20">
-          <RevealLines as="h3" className="display-md text-cream" lines={[home.pillars.title]} />
-
-          <Reveal delay={100} className="mt-8 block">
-            <div className="overflow-hidden rounded-2xl bg-white px-4 py-5 md:px-10 md:py-8">
-              <img
-                src={img.fourPillars.src ?? undefined}
-                alt={img.fourPillars.alt}
-                loading="lazy"
-                className="mx-auto h-auto w-full max-w-4xl"
-              />
-            </div>
-          </Reveal>
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((pillar, i) => (
-              <Reveal key={pillar.title} delay={i * 110}>
-                <Card className="group flex h-full flex-col p-6 md:p-7">
-                  <Icon name={pillar.icon} className="h-6 w-6 text-lime" strokeWidth={1.6} />
-                  <h4 className="display-sm mt-8 text-cream">{pillar.title}</h4>
-                  <p className="mt-3 text-sm leading-relaxed text-sage">{pillar.short}</p>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <h3 className="display-md mt-20 text-cream">{home.pillars.title}</h3>
+        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {pillars.map((pillar, i) => (
+            <Reveal as="li" key={pillar.title} delay={i * 90}>
+              <div className="glass flex h-full flex-col items-center rounded-2xl px-4 pb-6 pt-7 text-center md:pb-8 md:pt-9">
+                <img
+                  src={pillarIcons[pillar.title]}
+                  alt=""
+                  loading="lazy"
+                  className="h-24 w-24 object-contain md:h-32 md:w-32"
+                />
+                <span className="mt-5 font-display text-base font-bold leading-tight text-cream md:text-lg">
+                  {pillar.title}
+                </span>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
-      {/* ─────────────────── 5. What we do ─────────────────── */}
+      {/* ─────────────────── what we do ─────────────────── */}
       <Section divide>
         <SectionHead title={home.whatWeDo.title} />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {WHAT_WE_DO.map((item, i) => (
-            <Reveal key={item.title} delay={i * 110}>
-              <Card as={Link} to={item.to} className="group flex h-full min-h-[13rem] flex-col p-7 md:p-9">
-                <span className="font-display text-sm font-bold text-lime">0{i + 1}</span>
-                <h3 className="display-md mt-auto pt-10 text-cream transition-colors duration-300 group-hover:text-lime">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sage">{item.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-lime">
-                  <span className="link-line">Learn more</span>
-                  <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
-                </span>
-              </Card>
+            <Reveal key={item.title} delay={(i % 2) * 100}>
+              <Link
+                to={item.to}
+                className="group relative block overflow-hidden rounded-2xl border border-edge"
+              >
+                <Figure img={item.photo} rounded="rounded-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
+                  <div>
+                    <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-white md:text-4xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-white/80">{item.body}</p>
+                  </div>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lime text-black transition-transform duration-300 group-hover:translate-x-1">
+                    <Icon name="arrow" className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      {/* ─────────────────── 7. Alumni voices ─────────────────── */}
+      {/* ─────────────────── alumni voices ─────────────────── */}
       <Section id="voices" divide>
         <SectionHead title={home.voices.title} />
         <div className="mt-12">
@@ -163,21 +159,17 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ─────────────────── 8. Glimpses ─────────────────── */}
+      {/* ─────────────────── glimpses ─────────────────── */}
       <Section divide>
-        <SectionHead title={home.glimpses.title} />
-        <Reveal delay={120} className="mt-12 block">
-          <GlimpsesSlideshow slides={glimpses} line={home.glimpses.note} />
-        </Reveal>
+        <SectionHead title={home.glimpses.title} note={home.glimpses.note} />
+        <div className="mt-10">
+          <PhotoStrip label={home.glimpses.title} count={glimpses.length}>
+            {glimpses.map((g) => (
+              <Figure key={g.file} img={g} rounded="rounded-2xl" zoom={false} className="border border-edge" />
+            ))}
+          </PhotoStrip>
+        </div>
       </Section>
-
-      {/* ─────────────────── 9. Closing banner ─────────────────── */}
-      <ClosingBanner
-        title={home.closing.title}
-        note={home.closing.note}
-        primary={{ label: "Join ShARE", to: "/join" }}
-        secondary={{ label: "Partner with us", to: "/contact?type=partner" }}
-      />
     </div>
   );
 }

@@ -4,6 +4,12 @@ import { asset } from "@/lib/asset";
 
 export type Project = {
   client: string;
+  /**
+   * Card title and domain tags, worded from the project's own description.
+   * TODO(ShARE): confirm these labels; see CONTENT-TODO.md.
+   */
+  focus: string;
+  tags: string[];
   /** Path under public/ — when absent the card shows the client name as a wordmark. */
   logo?: string;
   url?: string;
@@ -14,99 +20,137 @@ export type Project = {
 export const projects: Project[] = [
   {
     client: "DigiGrain",
+    focus: "Strategic repositioning",
+    tags: ["Strategy", "Financing"],
     logo: asset("images/clients/digigrain.jpg"),
     body: "Conducted an 8-week strategic consulting engagement for DigiGrain, performing a comprehensive current-state and macro analysis to reposition the company from a high-touch, relationship-dependent financing intermediary into a scalable, tech-driven decision support and behavioral data platform centered around its proprietary DigiScore architecture.",
   },
   {
     client: "Incrivelsoft",
+    focus: "Growth strategy for TummyTales",
+    tags: ["Go-to-market", "Healthcare"],
     logo: asset("images/clients/incrivelsoft.png"),
     body: "Formulated a comprehensive growth strategy for Incrivelsoft's TummyTales platform, encompassing market opportunity mapping, unit economics modeling, dual-track AI product positioning, hospital and insurer GTM distribution frameworks, and government grant landscape analysis.",
   },
   {
     client: "Astrovibes (formerly Astrojini)",
+    focus: "Loyalty and referral system",
+    tags: ["User engagement"],
     logo: asset("images/clients/astrovibes.png"),
     body: "Provided Astrovibes with a comprehensive 5-Tier Loyalty System—rewarding user engagement, driving repeat consultations through Karma Points, and building a two-sided viral loop with referral rewards.",
   },
   {
     client: "Zealopia",
+    focus: "User acquisition and partnerships",
+    tags: ["Growth", "Partnerships"],
     logo: asset("images/clients/zealopia.png"),
     body: "Provided Zealopia with student-led execution teams to drive user acquisition, design growth funnels, build corporate and campus partnerships (including MoU discussions and integration with IIT Bombay resources like hostels and student mentors), and structure marketing campaigns targeting specific user personas.",
   },
   {
     client: "Apli.ai",
+    focus: "Market sizing and competitor analysis",
+    tags: ["Market research", "HR"],
     logo: asset("images/clients/apli-ai.webp"),
     url: "https://apli.ai/",
     body: "Market Sizing and Competitor Analysis for an IIT Bombay human resources start-up.",
   },
   {
     client: "Falhari",
+    focus: "Go-to-market strategy",
+    tags: ["Go-to-market", "Pricing", "Food"],
     logo: asset("images/clients/falhari.webp"),
     body: "Developed a go-to-market strategy to position Falhari as a healthy, fasting-friendly brand. Optimized pricing, menu, and distribution to improve repeat consumption and unit economics.",
   },
   {
     client: "Life Bound Technologies Pvt Ltd",
+    focus: "Growth strategy",
+    tags: ["Healthcare", "Partnerships"],
     logo: asset("images/clients/life-bound.webp"),
     body: "Developed a growth strategy for healthcare solutions focusing on accessibility and impact. Mapped stakeholders and designed partnerships to scale adoption.",
   },
   {
     client: "SustLabs",
+    focus: "Sustainability-driven business model",
+    tags: ["Sustainability", "ESG"],
     logo: asset("images/clients/sustlabs.webp"),
     body: "Built a sustainability-driven business model with key ESG metrics. Developed partnerships and revenue streams aligned with circular economy goals.",
   },
   {
     client: "Pace Robotics",
+    focus: "Go-to-market and pricing strategy",
+    tags: ["Go-to-market", "Pricing", "Construction"],
     logo: asset("images/clients/pace-robotics.webp"),
     url: "https://www.pacerobotics.net/",
     body: "Go-to-market strategy, pricing strategy, and proposals of multiple business models for a start-up providing construction robots as a service.",
   },
   {
     client: "FitFire",
+    focus: "ESG rating system",
+    tags: ["ESG", "Sustainable investing"],
     logo: asset("images/clients/fitfire.webp"),
     body: "Modelled an ESG Rating System to facilitate sustainable investing for a sustainability consultancy firm.",
   },
   {
     client: "ProMeat",
+    focus: "Roadmap to scale adoption",
+    tags: ["Food", "Product-market fit"],
     logo: asset("images/clients/promeat.webp"),
     body: "Designed a roadmap to scale plant-based protein adoption through segmentation and product-market fit. Identified partnerships, pricing, and branding levers to accelerate market penetration.",
   },
   {
     client: "Ayati Devices",
+    focus: "Commercialisation strategy",
+    tags: ["Healthcare", "Pricing"],
     logo: asset("images/clients/ayati-devices.webp"),
     body: "Created a commercialization strategy for life-saving medical devices in emerging markets. Identified regulatory pathways and optimized pricing for affordability and margins.",
   },
   {
     client: "TerraSustain",
+    focus: "Growth strategy",
+    tags: ["Competitor analysis"],
     logo: asset("images/clients/terrasustain.webp"),
     url: "https://www.linkedin.com/company/terrasustain2021/",
     body: "Formulated a growth strategy using benchmarking and competitor analysis. Proposed scalable initiatives to strengthen market presence and revenue.",
   },
   {
     client: "Mahika Mishra Foundation",
+    focus: "Fundraising strategy and pitch deck",
+    tags: ["Non-profit", "Fundraising"],
     logo: asset("images/clients/mahika-mishra-foundation.webp"),
     body: "Developed fund-raising strategies and pitch-deck for a Mumbai based non-profit organization.",
   },
   {
     client: "Sense Qube",
+    focus: "Fundraising strategy and pitch deck",
+    tags: ["Fundraising"],
     logo: asset("images/clients/sense-qube.webp"),
     body: "Developed fund-raising strategies and pitch-deck for a Mumbai based non-profit organization.",
   },
   {
     client: "Acuradyne Systems",
+    focus: "Market entry strategy",
+    tags: ["Market entry", "Industrial"],
     logo: asset("images/clients/acuradyne.webp"),
     body: "Built a market entry strategy targeting high-growth industrial segments. Analyzed competition and recommended efficiencies to improve scalability and client acquisition.",
   },
   {
     client: "KIDiAREE",
+    focus: "User acquisition strategy",
+    tags: ["Growth", "Branding"],
     logo: asset("images/clients/kidiaree.webp"),
     body: "Designed a user acquisition strategy emphasizing trust and safety. Recommended branding and product enhancements to improve retention and adoption.",
   },
   {
     client: "Whizlabs",
+    focus: "Product and pricing strategy",
+    tags: ["Pricing", "Education"],
     logo: asset("images/clients/whizlabs.webp"),
     body: "Optimized product and pricing strategy for certification programs. Recommended bundling, partnerships, and marketing to improve acquisition and retention.",
   },
   {
     client: "Living Things",
+    focus: "Business development strategy",
+    tags: ["Energy", "IoT"],
     logo: asset("images/clients/living-things.webp"),
     url: "https://www.livingthings.in/",
     body: "Business development strategy and identification of sectors with potential customers for a start-up using IoT-AI-based solutions to save energy usage for air conditioners.",

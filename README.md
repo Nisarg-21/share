@@ -37,28 +37,17 @@ updating the site for a new year is editing data, not JSX:
 | `site.ts` | chapter facts, navigation, the stat strips, socials |
 | `copy.ts` | long-form copy for each page |
 | `images.ts` | the photo manifest (see below) |
-| `programme.ts` | the four pillars, expertise networks, modules, pedagogy, recruitment steps, FAQ |
-| `projects.ts` | featured case studies, all clients, client quotes, the CCS deck |
-| `events.ts` | the year flow, World Seminar, events archive, inter-chapter work, weekly sessions |
-| `team.ts` | leadership, structure, alumni by year, ShARE Global roles, alumni voices |
-| `milestones.ts` | 2011 to today |
+| `programme.ts` | the four pillars, Expertise Networks, modules, pedagogy, the one-year journey, recruitment stages |
+| `projects.ts` | every client project (the first is featured), client quotes |
+| `events.ts` | the year flow, World Seminar, events archive, Indian chapters, collaborations, weekly sessions |
+| `team.ts` | leadership, alumni by year, ShARE Global roles, alumni voices |
+| `legacy.ts` | the alumni archive rearranged for the Team page's timeline, wall and pathways |
 
-## Adding the photographs
+## Photographs
 
-Nothing is hard-coded. `src/data/images.ts` declares every photo once, and while
-`src` is `null` the `<Figure>` component draws a hatched frame naming the shot,
-its aspect ratio, and the path it is expected at.
-
-To add a real photo:
-
-1. Save the file at `public/images/<file>` — the path the placeholder prints.
-2. In `src/data/images.ts`, change that entry's `src: null` to `src: "/images/<file>"`.
-
-That is the whole change. If a path is wrong the `<Figure>` falls back to the
-placeholder rather than showing a broken image.
-
-Portraits work the same way: `Avatar` takes an optional `src` and otherwise
-draws the person's initials.
+`src/data/images.ts` declares the page photos once. Each path goes through
+`asset()` so the site still works when it is built under a subpath. Portraits
+are referenced from `team.ts` and show initials when a portrait is missing.
 
 ## Routes
 
@@ -67,31 +56,47 @@ draws the person's initials.
 | `/` | Home |
 | `/about` | About |
 | `/what-we-do/:tab` | Projects · Events · Networking · Weekly Sessions |
-| `/team/:tab` | Current Team · Through the Years · Alumni |
+| `/team` | Team & Alumni, one page. Sections: `#leadership`, `#timeline`, `#alumni`, `#global`, `#memories` |
 | `/join` | Join ShARE |
 | `/contact` | Contact (`?type=partner` and `?type=alum` preselect the enquiry) |
 
-Both tabbed pages are route-driven, so every tab is a linkable URL.
+What We Do is route-driven, so every tab is a linkable URL. The old
+`/team/current`, `/team/through-the-years` and `/team/alumni` addresses jump
+to the matching Team section.
 
 ## Design notes
 
-Colours, fonts and easings are declared once in the `@theme` block of
-`src/index.css` and used as Tailwind utilities (`bg-ink`, `text-lime`,
-`font-display`). Changing the palette is changing those tokens.
+Colours, fonts and easings are declared once in `src/index.css` and used as
+Tailwind utilities (`bg-ink`, `text-cream`, `bg-lime`).
 
-Component classes — `.btn`, `.chip`, `.card-glow`, `.field` — live in
+**Themes.** Dark is the default. `data-theme="light"` on `<html>` swaps the
+surface and text tokens. The brand green, `#00C782`, is the same in both themes.
+Green *text* uses `text-accent`, which becomes near-black in the light theme,
+because green text on a light page fails contrast. The green then shows as the
+fill, the underline or the marker. A section wrapped in `.theme-dark` stays
+dark in either theme. The inline script in `index.html` applies the saved theme
+before the first paint, and `src/lib/theme.ts` switches it.
+
+Component classes such as `.btn`, `.chip`, `.glass` and `.field` live in
 `@layer components`, so an ordinary Tailwind utility on the same element still
 overrides them.
 
-Motion is CSS transitions toggled by a class rather than a JS animation library:
+**Cards** are liquid glass (`.glass`): a frosted, translucent sheet over two
+fixed pools of green light on the page, with a highlight and a green rim that
+follow the pointer (`src/lib/useGlassPointer.ts`). Its tint, border and shadow
+come from the `--glass-*` tokens, so it is smoked glass on the dark theme and
+clear white glass on the light one.
 
-- `<Reveal>` and `<RevealLines>` fade and lift content into view on first
-  scroll. They fall back to a measured check if `IntersectionObserver`
-  callbacks do not arrive (a tab loaded in the background), so content can
-  never be stranded invisible.
-- `.card-glow` tracks the pointer with two CSS custom properties, so a card
-  hover costs no React re-render.
-- Everything is disabled under `prefers-reduced-motion: reduce`.
+**Portraits** are cut-outs on transparent backgrounds. Each stands on the same
+studio backdrop (`.portrait-stage`, `--stage-*` tokens), so the people wall
+reads as one photo session in either theme.
+
+The moon / sun **theme switch** sits at the far right of the header, after
+Join ShARE, on every screen size.
+
+Motion is kept small. The headline rises once on load, and content fades in
+the first time it scrolls into view. Everything else moves only when someone
+clicks or taps. All of it is switched off under `prefers-reduced-motion: reduce`.
 
 ## The forms
 
@@ -102,6 +107,6 @@ form service instead, replace the body of `submit` in
 
 ## Before launch
 
-See [CONTENT-TODO.md](CONTENT-TODO.md) for the facts the concept flagged as
-needing confirmation — social URLs, programme length, recruitment dates and the
-missing event years among them.
+See [CONTENT-TODO.md](CONTENT-TODO.md) for what still needs the team's
+confirmation: recruitment stages and dates, the order of the year, project
+labels and a few facts.

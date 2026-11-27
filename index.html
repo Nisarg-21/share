@@ -10,6 +10,22 @@
       name="description"
       content="Since 2011, ShARE IIT Bombay has been the IIT Bombay chapter of the Do Well Do Good Future Leaders Programme — training students who want to do well for themselves and do good for the world."
     />
+    <!-- Set the theme before the first paint, so a visitor who chose light
+         never sees a flash of dark. Dark is the default. -->
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          if (localStorage.getItem("share-theme") === "light") theme = "light";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "light") {
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#f3f5f4");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

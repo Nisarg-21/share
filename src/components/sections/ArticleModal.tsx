@@ -31,7 +31,7 @@ export default function ArticleModal({
       {article && (
         <article>
           {article.eyebrow && (
-            <span className="mono-label text-lime">{article.eyebrow}</span>
+            <span className="mono-label text-accent">{article.eyebrow}</span>
           )}
           <h2 className="display-md mt-4 text-cream">{article.title}</h2>
           {article.meta && (

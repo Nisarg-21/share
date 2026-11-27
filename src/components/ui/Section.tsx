@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
-import Backdrop from "./Backdrop";
 import { cn } from "@/lib/utils";
 
-/** Consistent vertical rhythm, with an optional glow behind the content. */
+/** Consistent vertical rhythm for every section on the site. */
 export default function Section({
   children,
   id,
   className,
   inner,
-  glow,
   divide = false,
 }: {
   children: ReactNode;
   id?: string;
   className?: string;
   inner?: string;
-  glow?: "soft" | "hero" | "edge";
   divide?: boolean;
 }) {
   return (
@@ -27,14 +24,13 @@ export default function Section({
         className,
       )}
     >
-      {glow && <Backdrop variant={glow} />}
       <div className={cn("container-x relative", inner)}>{children}</div>
     </section>
   );
 }
 
-/** Route-level tabs: a centred glass segmented control with a green pill
- *  that slides to the active tab. */
+/** Route-level tabs: a centred segmented control with a green pill that
+ *  slides to the active tab. */
 export function TabRail({
   tabs,
   value,
@@ -56,12 +52,12 @@ export function TabRail({
       <div
         role="tablist"
         aria-label="Sections"
-        className="glass relative mx-auto grid shrink-0 rounded-full !bg-black/85 p-1"
+        className="glass relative mx-auto grid shrink-0 rounded-full !bg-panel/95 p-1 backdrop-blur-md"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
       >
         <span
           aria-hidden="true"
-          className="absolute bottom-1 top-1 rounded-full bg-lime shadow-[0_0_24px_-4px_rgba(0,199,130,0.8)] transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+          className="absolute bottom-1 top-1 rounded-full bg-lime transition-[left] duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
           style={{
             left: `calc(0.25rem + ${index} * (100% - 0.5rem) / ${tabs.length})`,
             width: `calc((100% - 0.5rem) / ${tabs.length})`,

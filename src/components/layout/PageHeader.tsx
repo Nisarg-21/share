@@ -3,9 +3,8 @@ import Reveal, { RevealLines } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * The opening block of every page other than Home: the page name in small
- * green type, a wide display title, standfirst, and anything the page wants
- * pinned alongside.
+ * The opening block of the tabbed and contact pages: a wide display title,
+ * an optional small label and standfirst, and anything pinned alongside.
  */
 export default function PageHeader({
   label,
@@ -15,7 +14,7 @@ export default function PageHeader({
   aside,
   className,
 }: {
-  label: string;
+  label?: string;
   title: string | string[];
   standfirst?: string;
   children?: ReactNode;
@@ -34,17 +33,19 @@ export default function PageHeader({
       <div className="container-x relative">
         <div className={cn("grid gap-10", aside && "lg:grid-cols-[1.25fr_1fr] lg:items-end")}>
           <div>
-            <Reveal from="none">
-              <p className="flex items-center gap-2.5 text-sm font-medium text-lime">
-                <span aria-hidden="true" className="h-[3px] w-6 bg-lime" />
-                {label}
-              </p>
-            </Reveal>
+            {label && (
+              <Reveal from="none">
+                <p className="flex items-center gap-2.5 text-sm font-medium text-accent">
+                  <span aria-hidden="true" className="h-[3px] w-6 bg-lime" />
+                  {label}
+                </p>
+              </Reveal>
+            )}
 
             <RevealLines
               as="h1"
               delay={80}
-              className={cn("mt-6 text-cream", aside ? "display-lg" : "display-xl")}
+              className={cn(label && "mt-6", "text-cream", aside ? "display-lg" : "display-xl")}
               lines={lines}
             />
 

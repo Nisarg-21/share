@@ -43,9 +43,15 @@ const photo = (file: string, alt: string, ratio = "4 / 3", note = alt): Figure =
 /** Decorative background behind each alumni year row, as on the current site. */
 export const alumniRowBackground = asset("images/alumni/row-background.webp");
 
-/** The logo shown in the header and footer. */
+/**
+ * Logos. Both have dark lettering, so each has a lightened copy for dark
+ * backgrounds; <Logo> shows whichever suits the theme.
+ */
 export const brand = {
   share: asset("images/brand/share.png"),
+  shareOnDark: asset("images/brand/share-on-dark.png"),
+  ugac: asset("images/brand/ugac.png"),
+  ugacOnDark: asset("images/brand/ugac-on-dark.png"),
 };
 
 export const img = {
@@ -60,22 +66,18 @@ export const img = {
     "World map marking the countries where ShARE runs its programme",
     "1140 / 651",
   ),
-  fourPillars: photo(
-    "home/four-pillars.png",
-    "The four pillars of the ShARE Programme: Leadership, Do Well Do Good, Corporate Skills, Openness to the World",
-    "1024 / 294",
-  ),
   whatIsShare: photo(
     "glimpses/glimpse-2.jpg",
     "The opening session of the ShARE 2026-27 year in a lecture hall",
   ),
   doProjects: photo("weekly/guesstimates-bmc.jpg", "Members presenting a Business Model Canvas", "16 / 9"),
   doEvents: photo("events/meet-the-leader.jpg", "Audience at the Meet the Leader session", "16 / 9"),
-  doNetworking: photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9"),
+  doNetworking: photo("networking/igd-2nd-edition.webp", "Members of three ShARE chapters at an inter-chapter group discussion", "16 / 9"),
   doWeekly: photo("weekly/share-tank.jpg", "Expertise Networks pitching at ShARE Tank", "16 / 9"),
 
   /* ---------------- about / join ---------------- */
   aboutLeadership: photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9"),
+  joinHero: photo("glimpses/glimpse-4.jpg", "Junior Members working together on an activity at their desks", "4 / 3"),
   joinSession: photo(
     "weekly/sharing-is-pairing.jpg",
     "A member speaking at the 2026-27 introductory meet",
@@ -100,6 +102,14 @@ export const img = {
   }),
 } satisfies Record<string, Figure>;
 
+/** The four pillars, one transparent icon each, cut from the programme graphic. */
+export const pillarIcons: Record<string, string> = {
+  Leadership: asset("images/home/pillars/leadership.png"),
+  "Do Well, Do Good": asset("images/home/pillars/do-well-do-good.png"),
+  "Corporate Skills": asset("images/home/pillars/corporate-skills.png"),
+  "Openness to the World": asset("images/home/pillars/openness-to-the-world.png"),
+};
+
 /** The five "Learning in action" photos on the home page. */
 export const glimpses: Figure[] = [
   photo("glimpses/glimpse-1.jpg", "Junior members in a lecture hall during a weekly meet"),
@@ -113,6 +123,7 @@ export const glimpses: Figure[] = [
 export const teamYearPhotos: Record<string, Figure> = {
   "2025-26": photo("team/2025-26.jpg", "The ShARE IIT Bombay team of 2025-26", "3 / 2", "ShARE Team 2025-26"),
   "2024-25": photo("team/2024-25.jpg", "The ShARE IIT Bombay team of 2024-25", "16 / 9", "ShARE Team 2024-25"),
+  "2022-23": photo("team/2022-23.jpg", "The ShARE IIT Bombay team of 2022-23 in a lecture hall", "16 / 9", "ShARE Team 2022-23"),
 };
 
 /** Builds the Figure for a photo that sits beside a data entry. */

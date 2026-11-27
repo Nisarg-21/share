@@ -35,54 +35,70 @@ export const pillars: Pillar[] = [
   },
 ];
 
-export type Expertise = { icon: IconKey; title: string; body: string };
+export type Expertise = {
+  icon: IconKey;
+  title: string;
+  /** One or two lines on the closed card. */
+  preview: string;
+  /** The full description, shown when the card is opened. */
+  body: string;
+};
 
 /** Knowledge network groups members work in. */
 export const expertise: Expertise[] = [
   {
     icon: "purpose",
     title: "Purpose Led",
+    preview: "Prioritising societal needs and designing responsible business solutions for essential services such as mobility and education.",
     body: "We empower members to prioritize societal needs, teaching them to design business solutions that address essential services like mobility and education responsibly.",
   },
   {
     icon: "product",
     title: "Inclusive Product",
+    preview: "Developing inclusive solutions for financial and healthcare access for underserved communities.",
     body: "We train members to think inclusively, developing their ability to solve problems in financial and healthcare access for underserved communities globally.",
   },
   {
     icon: "climate",
     title: "Climate Change",
+    preview: "Exploring environmental challenges, including bio-energy and afforestation.",
     body: "We immerse members in critical environmental topics, fostering the mindset needed to tackle global challenges from bio-energy to afforestation effectively.",
   },
   {
     icon: "circle",
     title: "Circular Economy",
+    preview: "Applying sustainable industrial models and circular economy principles, including in construction.",
     body: "We educate members on sustainable industrial models, equipping them with the tools to implement circular economy principles in sectors like construction.",
   },
   {
     icon: "jobs",
     title: "Inclusive Job",
+    preview: "Developing strategies for workforce diversity and equitable employment.",
     body: "We sensitize members to the importance of workforce diversity, guiding them to create strategies that ensure equitable employment opportunities for everyone.",
   },
   {
     icon: "digital",
     title: "Digital Transformation",
+    preview: "Applying digital fluency, analytical skills and modern technologies to complex business problems.",
     body: "We build digital fluency in our members, sharpening their analytical skills to apply modern technologies and data to solve complex business problems.",
   },
 ];
 
 /** Programme modules on the Join page. */
-export const modules = [
+export const modules: { title: string; icon: IconKey; body: string }[] = [
   {
     title: "Do Well Do Good",
+    icon: "dwdg",
     body: "Junior members develop an understanding of “do well, do good” through case studies and real-world context.",
   },
   {
     title: "Strategic Presentation",
+    icon: "deck",
     body: "Junior members develop skills in research, structuring ideas, and delivering effective presentations.",
   },
   {
     title: "Startup Project",
+    icon: "product",
     body: "Junior members develop practical skills through real startup projects, applying their learning in hands-on real-world environments.",
   },
 ];
@@ -99,5 +115,48 @@ export const pedagogy = [
   {
     title: "Learning by Teaching",
     body: "Second-year students mentor first-years, reinforcing their own understanding while guiding others.",
+  },
+];
+
+/**
+ * The one-academic-year journey on the Join page, adapted from the HTML
+ * concept's "This year at ShARE" flow. Order and timing confirmed by the
+ * team (Website content doubts clarification): weekly meets run all year,
+ * deliverables are reviewed in the first semester and the start-up projects
+ * run in the second.
+ */
+export const journey = [
+  { title: "Recruitment", note: "The Pre-Recruitment Challenge in July, then selection in August." },
+  { title: "Introductory meet", note: "Junior Members join their Expertise Networks." },
+  { title: "Weekly meets", note: "All year: skill sessions, speakers and inter-EN competitions." },
+  { title: "Deliverables", note: "First semester: a Do Well Do Good slide, an issue tree and a strategic presentation." },
+  { title: "Startup Project", note: "Second semester: hands-on work with a real start-up." },
+];
+
+/** Who can apply. */
+export const eligibility = "BTech students in their 2nd or 3rd year, and 1st-year Master’s students.";
+
+/**
+ * Recruitment stages, in order, with when each usually happens. Update
+ * `status` as each cycle runs.
+ */
+export const recruitmentSteps: { title: string; when: string; note: string; status: string }[] = [
+  {
+    title: "Pre-Recruitment Challenge",
+    when: "July",
+    note: "Winners get exciting prizes and direct entry to the final interview round.",
+    status: "Completed",
+  },
+  {
+    title: "Group discussion",
+    when: "August",
+    note: "The first round of recruitment.",
+    status: "Completed",
+  },
+  {
+    title: "Interviews",
+    when: "August",
+    note: "Multiple rounds of interviews follow the group discussion.",
+    status: "Completed",
   },
 ];

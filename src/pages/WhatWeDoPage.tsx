@@ -32,7 +32,7 @@ export default function WhatWeDoPage() {
 
   return (
     <div className="page-enter">
-      <PageHeader label={whatWeDo.label} title={whatWeDo.title} />
+      <PageHeader title={whatWeDo.title} />
 
       {/* tab rail sits just under the header and sticks while you read */}
       <div className="sticky top-16 z-30 py-3 md:top-20">

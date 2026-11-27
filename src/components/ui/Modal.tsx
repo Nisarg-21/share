@@ -99,7 +99,7 @@ export default function Modal({
           <button
             ref={closer}
             onClick={onClose}
-            className="group flex h-10 items-center gap-2 rounded-full border border-edge px-4 text-sm text-sage transition-colors duration-300 hover:border-lime hover:text-lime"
+            className="group flex h-10 items-center gap-2 rounded-full border border-edge px-4 text-sm text-sage transition-colors duration-300 hover:border-lime hover:text-accent"
           >
             <span className="mono-label">Close</span>
             <Icon

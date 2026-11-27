@@ -11,8 +11,7 @@ export const initials = (name: string) =>
     .toUpperCase();
 
 /**
- * Stands in for a portrait until the real one is dropped in. The ring rotates
- * on hover so a wall of avatars still feels alive.
+ * A round portrait, or the person's initials where no portrait is supplied.
  */
 export default function Avatar({
   name,
@@ -35,7 +34,7 @@ export default function Avatar({
     <span
       className={cn(
         "group/av relative grid shrink-0 place-items-center overflow-hidden rounded-full",
-        "bg-forest font-semibold text-lime",
+        "bg-panel-2 font-semibold text-sage",
         dims,
         className,
       )}
@@ -45,7 +44,6 @@ export default function Avatar({
         <img src={src} alt={name} className="h-full w-full object-cover" />
       ) : (
         <>
-          <span className="hatch absolute inset-0 opacity-70" />
           <span className="relative">{initials(name)}</span>
           <span className="absolute inset-0 rounded-full border border-transparent transition-colors duration-500 group-hover/av:border-lime/40" />
         </>

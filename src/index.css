@@ -1,44 +1,51 @@
 @import "tailwindcss";
 @import "@fontsource-variable/schibsted-grotesk";
 @import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource/instrument-serif/400-italic.css";
 
 /* ============================================================
    ShARE IIT Bombay design tokens
-   Black page, one green. Green is used as a field (bands, blocks,
-   buttons) rather than as a glow, and type does the rest.
-   Token names are kept from the first version so every component
-   picks up the new values without edits.
+
+   One brand green, #00C782, in both themes. The themes change the
+   surfaces and text around it, never the green itself.
+
+   The token names are semantic, kept from the first version:
+     ink / ink-2      page background, and the band just off it
+     panel / panel-2  card surface, and a raised surface on a card
+     edge / edge-2    hairline border, and a stronger one
+     cream            primary text
+     sage / sage-2    secondary and muted text
+     lime             the ShARE green, as a fill (buttons, markers)
+     accent           the green as text. Green text on a light page
+                      fails contrast, so in the light theme accent
+                      text is ink and the green moves to its marker.
+
+   Dark is the default. `data-theme="light"` on <html> switches the
+   site; `.theme-dark` re-declares the dark set for a section that is
+   designed dark inside the light theme.
    ============================================================ */
 
 @theme {
-  /* black and greys, all neutral */
   --color-ink: #000000;
   --color-ink-2: #0a0a0a;
-  --color-panel: #121212;
-  --color-panel-2: #1a1a1a;
-  --color-edge: #242424;
-  --color-edge-2: #3a3a3a;
+  --color-panel: #111211;
+  --color-panel-2: #1a1b1a;
+  --color-edge: #262726;
+  --color-edge-2: #3b3d3c;
 
-  /* greens — taken from the HTML concept's palette */
-  --color-lime: #00c782; /* concept --green: the ShARE green, text on black, fills under black text */
-  --color-leaf: #43dda4; /* concept --deep (dark mode): lighter green for hovers */
-  --color-moss: #0b6b4a; /* concept --deep (light mode) */
-  --color-forest: #123126; /* concept --mint (dark mode): green-tinted dark fill */
+  --color-lime: #00c782;
+  --color-accent: #00c782;
 
-  /* text */
   --color-cream: #f2f2f0;
-  --color-sage: #a3a3a3;
-  --color-sage-2: #6e6e6e;
+  --color-sage: #a6a8a7;
+  --color-sage-2: #7a7d7b;
+
+  --shadow-card: none;
 
   /* Schibsted Grotesk for headings: a newsroom grotesk, sturdy and direct.
      Hanken Grotesk for reading: open, even, quiet. */
   --font-display: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  /* Instrument Serif, italic, for the motto only: one editorial note
-     against the grotesk, used where the type is decoration not reading. */
-  --font-motto: "Instrument Serif", ui-serif, Georgia, serif;
 
   --radius-lg: 4px;
   --radius-xl: 6px;
@@ -47,6 +54,105 @@
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* the light theme: a cool, slightly grey-green paper, white cards and
+   near-black type. Same green. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f3f5f4;
+  --color-ink-2: #e9edeb;
+  --color-panel: #ffffff;
+  --color-panel-2: #f1f4f2;
+  --color-edge: #d8dedb;
+  --color-edge-2: #b6c0bb;
+  --color-accent: #0a0f0d;
+  --color-cream: #0a0f0d;
+  --color-sage: #48524d;
+  --color-sage-2: #646e69;
+  --shadow-card: 0 1px 2px rgba(10, 15, 13, 0.05), 0 8px 24px -16px rgba(10, 15, 13, 0.18);
+}
+
+:root,
+.theme-dark {
+  color-scheme: dark;
+}
+
+/* glass and the light behind it, dark theme (the default) */
+:root,
+.theme-dark {
+  --glow-1: rgba(0, 199, 130, 0.13);
+  --glow-2: rgba(0, 199, 130, 0.09);
+  --glass-fill: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(255, 255, 255, 0.012) 62%,
+    rgba(0, 199, 130, 0.045) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.085);
+  --glass-spot: rgba(255, 255, 255, 0.09);
+  --stage-1: #2e3431;
+  --stage-2: #181b19;
+  --stage-3: #0b0d0c;
+  --stage-halo: rgba(0, 199, 130, 0.2);
+  --stage-floor: rgba(0, 0, 0, 0.35);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 0 24px rgba(255, 255, 255, 0.015),
+    0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  --glass-shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 30px rgba(255, 255, 255, 0.03),
+    0 40px 70px -30px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(0, 199, 130, 0.08);
+}
+
+/* light theme: clear white glass with a cool edge and a soft drop */
+:root[data-theme="light"] {
+  --glow-1: rgba(0, 199, 130, 0.16);
+  --glow-2: rgba(0, 199, 130, 0.11);
+  --glass-fill: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.66) 45%,
+    rgba(255, 255, 255, 0.58) 70%,
+    rgba(0, 199, 130, 0.07) 100%
+  );
+  --glass-border: rgba(10, 15, 13, 0.09);
+  --glass-spot: rgba(255, 255, 255, 0.9);
+  --stage-1: #ffffff;
+  --stage-2: #e4ebe7;
+  --stage-3: #c8d4ce;
+  --stage-halo: rgba(0, 199, 130, 0.22);
+  --stage-floor: rgba(10, 15, 13, 0.08);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 2px rgba(10, 15, 13, 0.05),
+    0 20px 40px -28px rgba(10, 15, 13, 0.3);
+  --glass-shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 4px rgba(10, 15, 13, 0.05),
+    0 34px 60px -30px rgba(10, 15, 13, 0.4),
+    0 0 0 1px rgba(0, 199, 130, 0.18);
+}
+
+/* a section designed dark, wherever it sits */
+.theme-dark {
+  --color-ink: #000000;
+  --color-ink-2: #0a0a0a;
+  --color-panel: #111211;
+  --color-panel-2: #1a1b1a;
+  --color-edge: #262726;
+  --color-edge-2: #3b3d3c;
+  --color-accent: #00c782;
+  --color-cream: #f2f2f0;
+  --color-sage: #a6a8a7;
+  --color-sage-2: #7a7d7b;
+  --shadow-card: none;
+  color: var(--color-cream);
 }
 
 /* ============================================================
@@ -68,17 +174,24 @@
     margin: 0;
     background-color: var(--color-ink);
     /* two soft, fixed pools of green light: the glass cards refract them,
-       otherwise frosted glass on flat black reads as plain grey */
+       otherwise frosted glass on a flat page reads as plain grey */
     background-image:
-      radial-gradient(55vw 45vw at 92% 8%, rgba(0, 199, 130, 0.13), transparent 62%),
-      radial-gradient(45vw 40vw at 4% 78%, rgba(0, 199, 130, 0.09), transparent 62%);
+      radial-gradient(55vw 45vw at 92% 8%, var(--glow-1), transparent 62%),
+      radial-gradient(45vw 40vw at 4% 78%, var(--glow-2), transparent 62%);
     background-attachment: fixed;
     color: var(--color-cream);
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    
+  }
+
+  /* the theme switch recolours everything at once rather than letting
+     each element run its own transition */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
 
   ::selection {
@@ -91,19 +204,28 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #000;
+    background: var(--color-ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a2a2a;
-    border: 2px solid #000;
+    background: var(--color-edge-2);
+    border: 2px solid var(--color-ink);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-moss);
+    background: var(--color-sage-2);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-lime);
     outline-offset: 3px;
+  }
+  /* on a light page the green ring alone is too faint: dark ring, green halo */
+  :root[data-theme="light"] :focus-visible {
+    outline-color: #0a0f0d;
+    box-shadow: 0 0 0 5px var(--color-lime);
+  }
+  :root[data-theme="light"] .theme-dark :focus-visible {
+    outline-color: var(--color-lime);
+    box-shadow: none;
   }
 
   h1,
@@ -124,14 +246,35 @@
   }
 }
 
-/* Display face: Archivo pushed wide. Applies wherever the old serif was used. */
-.font-display {
-  font-weight: 650;
-  letter-spacing: -0.025em;
+/* Display face: Schibsted Grotesk, slightly tightened. Layered, so a
+   weight or tracking utility on the same element still wins. */
+@layer components {
+  .font-display {
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
 }
-.font-mono {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+
+/* Theme-specific artwork, e.g. a logo with dark lettering needs a
+   lightened copy on a dark page. */
+.show-light {
+  display: none;
+}
+:root[data-theme="light"] .show-light {
+  display: block;
+}
+:root[data-theme="light"] .show-dark {
+  display: none;
+}
+:root[data-theme="light"] .theme-dark .show-dark {
+  display: block;
+}
+:root[data-theme="light"] .theme-dark .show-light {
+  display: none;
 }
 
 /* ============================================================
@@ -228,12 +371,6 @@
    Keyframes
    ============================================================ */
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -288,20 +425,6 @@
    ============================================================ */
 
 @layer components {
-  /* ---------- retired decoration ----------
-     The first version layered grain, blurred light discs, dot grids
-     and sweeping shimmers over everything. Kept as no-ops so old
-     markup stays harmless. */
-  .grain::after,
-  .aura,
-  .shimmer::after {
-    display: none;
-  }
-  .dotgrid,
-  .hatch {
-    background-image: none;
-  }
-
   /* ---------- reveal on scroll ---------- */
 
   [data-reveal] {
@@ -334,36 +457,27 @@
   }
 
   /* ---------- liquid glass ----------
-     Every panel on the site is a sheet of frosted glass over the page's
-     green light. Three layers:
+     Every card on the site is a sheet of frosted glass over the page's
+     two pools of green light. Three layers:
        the sheet   translucent fill, blur and saturation, a bright top lip
-       ::before    a specular highlight that sits where the pointer is
+       ::before    a soft highlight that sits where the pointer is
        ::after     a green rim, lit only on the edge nearest the pointer
-     --mx / --my are written by one pointer listener in App.tsx. */
+     --mx / --my are written by one pointer listener (lib/useGlassPointer).
+     The sheet's tint, border and shadow come from --glass-* tokens, so
+     the same glass reads as smoked on the dark theme and as clear,
+     white glass on the light one. */
   .glass {
     position: relative;
     isolation: isolate;
-    background:
-      linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.075) 0%,
-        rgba(255, 255, 255, 0.02) 38%,
-        rgba(255, 255, 255, 0.012) 62%,
-        rgba(0, 199, 130, 0.045) 100%
-      );
+    background: var(--glass-fill);
     -webkit-backdrop-filter: blur(22px) saturate(160%);
     backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.085);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.025),
-      inset 0 0 24px rgba(255, 255, 255, 0.015),
-      0 24px 48px -28px rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
     transition:
       transform 0.6s var(--ease-out-soft),
       border-color 0.4s ease,
-      box-shadow 0.6s var(--ease-out-soft),
-      background 0.4s ease;
+      box-shadow 0.6s var(--ease-out-soft);
   }
   .glass::before,
   .glass::after {
@@ -378,23 +492,15 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(
-        380px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(255, 255, 255, 0.09),
-        transparent 45%
-      ),
-      radial-gradient(
-        520px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(0, 199, 130, 0.1),
-        transparent 55%
-      );
+      radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--glass-spot), transparent 45%),
+      radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 199, 130, 0.1), transparent 55%);
   }
   .glass::after {
     inset: 0;
     padding: 1px;
     background: radial-gradient(
       260px circle at var(--mx, 50%) var(--my, 0%),
-      rgba(64, 214, 140, 0.95),
+      rgba(0, 199, 130, 0.95),
       rgba(0, 199, 130, 0.25) 40%,
       transparent 70%
     );
@@ -412,23 +518,37 @@
     opacity: 1;
   }
 
+  /* ---------- portrait stage ----------
+     The supplied portraits are cut out on transparent backgrounds. Each
+     one stands on the same studio backdrop: a lit sweep behind the head,
+     a soft green halo, and a darker floor, so a wall of them reads as one
+     photo session rather than heads floating on grey. */
+  .portrait-stage {
+    background:
+      radial-gradient(62% 46% at 50% 34%, var(--stage-halo), transparent 72%),
+      radial-gradient(130% 85% at 50% 18%, var(--stage-1) 0%, var(--stage-2) 55%, var(--stage-3) 100%);
+  }
+  .portrait-stage::after {
+    /* a faint floor line where the shoulders meet the backdrop */
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 38%;
+    background: linear-gradient(to top, var(--stage-floor), transparent);
+    pointer-events: none;
+  }
+
   /* cards that lead somewhere also lift and catch more light */
   .card-glow {
     border-radius: 16px;
   }
   .card-glow:hover,
   .card-glow:focus-visible {
-    transform: translateY(-6px);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-      inset 0 0 30px rgba(255, 255, 255, 0.03),
-      0 40px 70px -30px rgba(0, 0, 0, 0.95),
-      0 0 0 1px rgba(0, 199, 130, 0.08);
+    transform: translateY(-4px);
+    box-shadow: var(--glass-shadow-lift);
   }
   .card-glow:active {
-    transform: translateY(-3px) scale(0.995);
+    transform: translateY(-2px) scale(0.995);
   }
 
   /* ---------- arrows ---------- */
@@ -459,7 +579,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    color: var(--color-lime);
+    color: var(--color-accent);
     text-decoration: none;
   }
   .link-line::after {
@@ -523,10 +643,11 @@
     border: 1px solid var(--color-lime);
   }
   .btn-primary::before {
-    background: #fff;
+    background: var(--color-cream);
   }
   .btn-primary:hover {
-    border-color: #fff;
+    color: var(--color-ink);
+    border-color: var(--color-cream);
   }
 
   .btn-ghost {
@@ -538,7 +659,7 @@
     background: var(--color-cream);
   }
   .btn-ghost:hover {
-    color: #000;
+    color: var(--color-ink);
     border-color: var(--color-cream);
   }
 
@@ -629,19 +750,8 @@
     background-position: right 2px center;
   }
   select.field option {
-    background: #121212;
-    color: #f2f2f0;
-  }
-
-  /* ---------- marquee ---------- */
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee var(--mq-dur, 38s) linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+    background: var(--color-panel);
+    color: var(--color-cream);
   }
 
   /* ---------- small motions ---------- */
@@ -707,9 +817,6 @@
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .card-glow:hover {
-    transform: none;
   }
   [data-reveal] {
     opacity: 1;

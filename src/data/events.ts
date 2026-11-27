@@ -14,17 +14,25 @@ export type YearStep = {
   note: string;
 };
 
-/** The 2026-27 year, in order, shown as the "Upcoming" flow on Events. */
+/**
+ * The 2026-27 year, in order. Adapted from the HTML concept's "This year at
+ * ShARE" flow; the team confirmed the order and that no dates are needed.
+ * The Events tab
+ * lists the open steps as Upcoming and the finished ones under Past.
+ * Deliverables review is finished; Startup Projects stays the last upcoming
+ * step until its status changes.
+ */
 export const yearFlow: YearStep[] = [
-  { phase: "done", label: "Done", title: "Leadership handover", note: "2026-27 team takes over" },
-  { phase: "done", label: "Done", title: "Recruitment", note: "Pre-Recruitment Challenge and selection" },
-  { phase: "done", label: "Done", title: "Introductory meet", note: "Junior Members join their Expertise Networks" },
-  { phase: "now", label: "You are here", title: "Weekly meets", note: "Skill sessions, speakers and inter-EN competitions" },
-  { phase: "next", label: "Upcoming", title: "Deliverables review", note: "Issue trees and strategic presentations" },
+  { phase: "done", label: "Completed", title: "Leadership handover", note: "2026-27 team takes over" },
+  { phase: "done", label: "Completed", title: "Recruitment", note: "Pre-Recruitment Challenge in July, selection in August" },
+  { phase: "done", label: "Completed", title: "Introductory meet", note: "Junior Members join their Expertise Networks" },
+  { phase: "done", label: "Completed", title: "Deliverables review", note: "First semester: issue trees and strategic presentations" },
+  { phase: "now", label: "Ongoing", title: "Weekly meets", note: "All year: skill sessions, speakers and inter-EN competitions" },
+  { phase: "next", label: "Upcoming", title: "Startup Projects", note: "Second semester: Junior Members work with start-ups on real problems" },
 ];
 
 export const worldSeminar = {
-  eyebrow: "Flagship · Global",
+  eyebrow: "Flagship global event",
   title: "World Seminar",
   body: [
     "Every year, ShARE organizes a global event: the World Seminar where ShARE students can get together around ShARE’s mission – do well do good. During those events, we like to confront the experience of world leaders with the fresh ideas and aspirations of energetic and bright students. Students can meet Global Leaders, interact together and collaborate on projects with other students from different countries.",
@@ -111,7 +119,7 @@ export const events: EventItem[] = [
   {
     title: "The CEO Way",
     image: "events/ceo-way.webp",
-    year: "Older",
+    year: "Other years",
     who: "Archit Nanda, Founder and CEO, CoinMint",
     line: "“Learn to fall in love with the problem, not your solution.”",
     photo: "Event poster",
@@ -124,7 +132,7 @@ export const events: EventItem[] = [
   {
     title: "Acing Case Prep",
     image: "events/acing-case-prep.webp",
-    year: "Older",
+    year: "Other years",
     who: "Tanul Gupta, BCG · Siddhant Nahata, McKinsey & Co.",
     line: "A two-session deep dive into cracking consulting cases.",
     photo: "Event poster",
@@ -150,7 +158,7 @@ export const events: EventItem[] = [
   {
     title: "Paisa, Parliament, and Policy",
     image: "events/paisa-parliament-policy.webp",
-    year: "Older",
+    year: "Other years",
     who: "Simulation game",
     line: "Run a country in crisis: the one with the most long-term growth wins.",
     photo: "Game photo",
@@ -162,18 +170,21 @@ export const events: EventItem[] = [
   {
     title: "La Guerre",
     image: "events/la-guerre.webp",
-    year: "Older",
+    year: "2011-12",
+    date: "6 September 2011",
     who: "With Energy Club IITB and Avenues, SJMSOM",
     line: "A trading game that drew more than 150 participants.",
     photo: "Game photo",
     body: [
       "La Guerre, conducted in association with Energy Club IITB was organized in collaboration with Avenues, the annual business festival of SJMSOM. This collaboration resulted in more than 150 participants for the game.",
       "The game simulated a market where different participants had different resources and needed to acquire some more resources from other teams. The participants had to interact with other teams and trade materials to maximize their wealth. It was a close competition and some of the teams did extremely well in the final round of asset valuation.",
+      "La Guerre was held on 6 September 2011, the day the IIT Bombay chapter of ShARE was founded.",
     ],
   },
 ];
 
-export const eventYears = ["All", "2026-27", "2025-26", "2022-23", "2021-22", "Older"];
+/** "Other years" holds the events whose write-up gives no year. */
+export const eventYears = ["All", "2026-27", "2025-26", "2022-23", "2021-22", "2011-12", "Other years"];
 
 /* ---------------- networking ---------------- */
 
@@ -182,14 +193,232 @@ export const networkingIntro = [
   "ShARE is present in the top universities of the world like Oxford, Cambridge, HEC Paris, Berkeley, University of Amsterdam. In India, ShARE is present in some of the top IITs and IIMs such as IITB, IITD, IITM, IITK, IIM A, IIM B, IIM C, and many more.",
 ];
 
+/**
+ * Where ShARE runs, by region: each country with its universities, as
+ * listed by the team in "Website content doubts clarification".
+ */
+export const globalNetwork: { region: string; countries: { country: string; universities: string }[] }[] = [
+  {
+    "region": "Africa",
+    "countries": [
+      {
+        "country": "Benin",
+        "universities": "University of Abomey-Calavi (UAC)"
+      },
+      {
+        "country": "Botswana",
+        "universities": "Botswana International University of Science and Technology (BIUST), University of Botswana"
+      },
+      {
+        "country": "Cameroon",
+        "universities": "University of Buea (BUEA)"
+      },
+      {
+        "country": "Chad",
+        "universities": "École Normale Supérieure de N'Djamena (ENS N'djamena)"
+      },
+      {
+        "country": "Egypt",
+        "universities": "Ain Shams University, Alexandria University, Cairo University"
+      },
+      {
+        "country": "Ethiopia",
+        "universities": "Addis Ababa University (Institute of Technology, School of Commerce, School of Law), Jimma University"
+      },
+      {
+        "country": "Gambia",
+        "universities": "University of The Gambia"
+      },
+      {
+        "country": "Ghana",
+        "universities": "Ashesi University, Kwame Nkrumah University of Science and Technology (KNUST), University of Ghana (Legon), University of Professional Studies, Accra (UPSA)"
+      },
+      {
+        "country": "Ivory Coast",
+        "universities": "Institut National Polytechnique Félix Houphouët-Boigny (INP-HB)"
+      },
+      {
+        "country": "Kenya",
+        "universities": "Jomo Kenyatta University of Agriculture and Technology (JKUAT), Kenyatta University, Strathmore University, University of Nairobi"
+      },
+      {
+        "country": "Lesotho",
+        "universities": "National University of Lesotho"
+      },
+      {
+        "country": "Liberia",
+        "universities": "University of Liberia"
+      },
+      {
+        "country": "Malawi",
+        "universities": "Malawi University of Business and Applied Sciences (MUBAS), University of Malawi"
+      },
+      {
+        "country": "Morocco",
+        "universities": "École Nationale de Commerce et de Gestion de Settat (ENCG-Settat), Institut Supérieur de Commerce et d'Administration des Entreprises (ISCAE)"
+      },
+      {
+        "country": "Mozambique",
+        "universities": "Eduardo Mondlane University, Joaquim Chissano University (UJC), Universidade São Tomás de Moçambique"
+      },
+      {
+        "country": "Niger",
+        "universities": "Abdou Moumouni University (UAM), African Development University (ADU)"
+      },
+      {
+        "country": "Nigeria",
+        "universities": "Covenant University, Obafemi Awolowo University, University of Ibadan, University of Lagos"
+      },
+      {
+        "country": "Rwanda",
+        "universities": "University of Rwanda"
+      },
+      {
+        "country": "Senegal",
+        "universities": "École Supérieure Polytechnique de Dakar (ESP-Dakar)"
+      },
+      {
+        "country": "South Africa",
+        "universities": "University of Cape Town"
+      },
+      {
+        "country": "Tanzania",
+        "universities": "Sokoine University of Agriculture (SUA), University of Dar es Salaam"
+      },
+      {
+        "country": "Uganda",
+        "universities": "Makerere University"
+      },
+      {
+        "country": "Zambia",
+        "universities": "Copperbelt University, Mulungushi University, University of Lusaka, University of Zambia"
+      }
+    ]
+  },
+  {
+    "region": "Asia",
+    "countries": [
+      {
+        "country": "Bangladesh",
+        "universities": "Bangladesh University of Engineering and Technology (BUET)"
+      },
+      {
+        "country": "China",
+        "universities": "Fudan University, Peking University, Renmin University of China, University of Hong Kong, Xiamen University"
+      },
+      {
+        "country": "India",
+        "universities": "BITS Pilani (Pilani and Goa campuses), Indian Institute of Foreign Trade (IIFT), IIM Ahmedabad, IIM Bangalore, IIM Calcutta, IIM Indore, IIM Kozhikode, IIM Lucknow, IIT Bhubaneswar, IIT Bombay, IIT Delhi, IIT Kanpur, IIT Kharagpur, IIT Madras, IIT Patna, IIT Roorkee, IIT Ropar, IIT (BHU) Varanasi, Shri Ram College of Commerce (SRCC), St. Stephen's College, Tata Institute of Social Sciences (TISS)"
+      },
+      {
+        "country": "Indonesia",
+        "universities": "Binus University, IPB University, Institut Teknologi Bandung (ITB), Institut Teknologi Sepuluh Nopember (ITS), Trisakti School of Management (TSM), Universitas Airlangga (UNAIR), Universitas Gadjah Mada (UGM), Universitas Indonesia (UI), Universitas Padjadjaran (UNPAD)"
+      },
+      {
+        "country": "Pakistan",
+        "universities": "Institute of Business Administration (IBA) Karachi, Lahore University of Management Sciences (LUMS)"
+      },
+      {
+        "country": "Philippines",
+        "universities": "University of the Philippines Diliman (UPD)"
+      },
+      {
+        "country": "Singapore",
+        "universities": "Nanyang Technological University (NTU)"
+      },
+      {
+        "country": "Sri Lanka",
+        "universities": "University of Peradeniya"
+      }
+    ]
+  },
+  {
+    "region": "Europe & Americas",
+    "countries": [
+      {
+        "country": "Brazil",
+        "universities": "Federal University of Minas Gerais (UFMG)"
+      },
+      {
+        "country": "France",
+        "universities": "ESSEC Business School"
+      },
+      {
+        "country": "Mexico",
+        "universities": "Tecnológico de Monterrey (Tec de Monterrey)"
+      },
+      {
+        "country": "Portugal",
+        "universities": "University of Porto (UP)"
+      },
+      {
+        "country": "Russia",
+        "universities": "National University of Science and Technology (MISiS)"
+      },
+      {
+        "country": "Serbia",
+        "universities": "University of Belgrade"
+      },
+      {
+        "country": "Switzerland",
+        "universities": "École Polytechnique Fédérale de Lausanne (EPFL)"
+      },
+      {
+        "country": "United Kingdom",
+        "universities": "London School of Economics and Political Science (LSE)"
+      },
+      {
+        "country": "United States",
+        "universities": "University of Chicago"
+      },
+      {
+        "country": "Venezuela",
+        "universities": "Andrés Bello Catholic University (UCAB)"
+      }
+    ]
+  }
+];
+
+/** The Indian ShARE chapters, from the team's list, grouped for the grid. */
+export const indianChapters = [
+  {
+    group: "IITs",
+    names: [
+      "IIT Bombay", "IIT Delhi", "IIT Madras", "IIT Kanpur", "IIT Kharagpur",
+      "IIT Roorkee", "IIT (BHU) Varanasi", "IIT Bhubaneswar", "IIT Patna", "IIT Ropar",
+    ],
+  },
+  {
+    group: "IIMs",
+    names: ["IIM Ahmedabad", "IIM Bangalore", "IIM Calcutta", "IIM Indore", "IIM Kozhikode", "IIM Lucknow"],
+  },
+  {
+    group: "Other chapters",
+    names: [
+      "BITS Pilani, Pilani campus", "BITS Pilani, Goa campus", "IIFT",
+      "SRCC", "St. Stephen’s College", "TISS",
+    ],
+  },
+];
+
+/** The 2021-22 partnership. The team confirms it is no longer active, so it
+ *  is written in the past tense. */
 export const panIndia = {
   eyebrow: "2021-22",
-  body: "In the year 2021-22, we formed a pan India partnership with ShARE chapters at BITS Goa, IIT Madras, IIT Roorkee, IIT-BHU, BITS Pilani, and SRCC. Through this tie-up, we aspire to improve the exposure of ShARE students via live guest lectures, case competitions, buddy case interviews... and more!",
+  body: "In the year 2021-22, we formed a pan India partnership with ShARE chapters at BITS Goa, IIT Madras, IIT Roorkee, IIT-BHU, BITS Pilani, and SRCC. Through this tie-up, we aimed to improve the exposure of ShARE students via live guest lectures, case competitions, buddy case interviews and more.",
   graphic: asset("images/networking/pan-india.webp"),
   chapters: ["BITS Goa", "IIT Madras", "IIT Roorkee", "IIT-BHU", "BITS Pilani", "SRCC"],
 };
 
-export type Collab = { title: string; date: string; with: string; body: string; image?: string };
+export type Collab = {
+  title: string;
+  date: string;
+  with: string;
+  body: string;
+  image?: string;
+  /** The image is a stand-in, not a photo of this event. */
+  placeholder?: boolean;
+};
 
 /** Newest first. */
 export const collabs: Collab[] = [
@@ -216,6 +445,9 @@ export const collabs: Collab[] = [
   },
   {
     title: "#3: Inter-chapter Group Discussion",
+    /* a stand-in photo until one from the event is supplied (team's call) */
+    image: asset("images/glimpses/glimpse-4.jpg"),
+    placeholder: true,
     date: "3 Oct 2021",
     with: "ShARE IIT BHU",
     body: "ShARE IIT Bombay and ShARE IIT BHU conducted an inter-chapter group discussion as an opportunity to facilitate a healthy exchange of thoughts and ideas among the members as well as to network among themselves. When we learn together, we learn better. Every GD room was moderated by various esteemed senior members/alumni of the participating chapters and had an engaging set of discussions. The senior members were Anesh Srivastav, Chirag Goyle, Dhir Priyam Singh, Khushi G., Mohammed KM, Sivasubramaniyan Sivanandan, Vikram Mehta, and Yash Bohra.",

@@ -3,19 +3,21 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { nav } from "@/data/site";
 import Logo from "./Logo";
 import Icon from "@/components/ui/Icon";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 /**
- * Floating header: a single pill that sits over the page, tightens once you
- * scroll past the first screen, and opens a panel under each tab that has
- * children. On phones it becomes a full-height drawer.
+ * Fixed header: transparent over the top of the page, a solid bar once you
+ * scroll, with a panel under each tab that has children. The moon / sun
+ * theme switch sits at the far right, after Join ShARE, on every screen
+ * size; on phones the tabs move into a drawer.
  */
 export default function Header() {
   const [condensed, setCondensed] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const closeTimer = useRef<number | null>(null);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setCondensed(window.scrollY > 24);
@@ -24,11 +26,11 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Route change closes everything. */
+  /* Route change, or a jump to a section, closes everything. */
   useEffect(() => {
     setOpenMenu(null);
     setDrawer(false);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
@@ -57,8 +59,10 @@ export default function Header() {
     closeTimer.current = window.setTimeout(() => setOpenMenu(null), 140);
   };
 
-  const isActive = (to: string) =>
-    pathname === to || pathname.startsWith(`${to}/`);
+  const isActive = (to: string) => {
+    const path = to.split("#")[0];
+    return path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
@@ -66,7 +70,7 @@ export default function Header() {
         className={cn(
           "pointer-events-auto relative z-50 border-b transition-[background-color,border-color] duration-500",
           condensed || drawer
-            ? "border-edge bg-black/90 backdrop-blur-md"
+            ? "border-edge bg-ink/90 backdrop-blur-md"
             : "border-transparent bg-transparent",
         )}
       >
@@ -126,7 +130,7 @@ export default function Header() {
                           : "invisible -translate-y-2 opacity-0",
                       )}
                     >
-                      <div className="overflow-hidden rounded-md border border-edge bg-black p-2">
+                      <div className="overflow-hidden rounded-xl border border-edge bg-panel p-2 shadow-card">
                         {item.children.map((child, i) => (
                           <Link
                             key={child.to}
@@ -140,7 +144,7 @@ export default function Header() {
                           >
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-edge-2 transition-colors duration-300 group-hover/item:bg-lime" />
                             <span className="min-w-0">
-                              <span className="block text-sm font-semibold text-cream transition-colors duration-300 group-hover/item:text-lime">
+                              <span className="block text-sm font-semibold text-cream transition-colors duration-300 group-hover/item:text-accent">
                                 {child.label}
                               </span>
                               <span className="mt-0.5 block text-xs leading-snug text-sage-2">
@@ -173,12 +177,13 @@ export default function Header() {
             >
               <span>Join ShARE</span>
             </Link>
+            <ThemeToggle />
 
             <button
               onClick={() => setDrawer((v) => !v)}
               aria-label={drawer ? "Close menu" : "Open menu"}
               aria-expanded={drawer}
-              className="grid h-10 w-10 place-items-center rounded border border-edge text-cream transition-colors duration-300 hover:border-lime hover:text-lime lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded border border-edge text-cream transition-colors duration-300 hover:border-lime hover:text-accent lg:hidden"
             >
               <span className="relative flex h-3 w-4 flex-col justify-between">
                 <span
@@ -218,14 +223,14 @@ export default function Header() {
           aria-hidden="true"
           onClick={() => setDrawer(false)}
           className={cn(
-            "absolute inset-0 cursor-default bg-black/80 transition-opacity duration-400",
+            "absolute inset-0 cursor-default bg-ink/80 transition-opacity duration-400",
             drawer ? "opacity-100" : "opacity-0",
           )}
         />
         <nav
           aria-label="Mobile"
           className={cn(
-            "no-scrollbar absolute inset-x-0 max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-edge bg-black px-5 pb-6 pt-2 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+            "no-scrollbar absolute inset-x-0 max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-edge bg-ink px-5 pb-6 pt-2 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
             condensed ? "top-16" : "top-20",
             drawer
               ? "translate-y-0 opacity-100"
@@ -246,7 +251,7 @@ export default function Header() {
                 to={item.to}
                 className={cn(
                   "flex items-center justify-between gap-3 py-1 text-lg",
-                  isActive(item.to) ? "text-lime" : "text-cream",
+                  isActive(item.to) ? "text-accent" : "text-cream",
                 )}
               >
                 <span className="font-display text-xl">{item.label}</span>
@@ -258,7 +263,7 @@ export default function Header() {
                     <Link
                       key={child.to}
                       to={child.to}
-                      className="group/sub flex items-baseline gap-2.5 rounded-lg py-1.5 text-sm text-sage transition-colors duration-300 hover:text-lime"
+                      className="group/sub flex items-baseline gap-2.5 rounded-lg py-1.5 text-sm text-sage transition-colors duration-300 hover:text-accent"
                     >
                       <span className="h-1 w-1 shrink-0 bg-edge-2 transition-colors duration-300 group-hover/sub:bg-lime" />
                       {child.label}

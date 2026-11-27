@@ -1,135 +1,212 @@
 import { useState } from "react";
 import { whatWeDo } from "@/data/copy";
-import { collabs, networkingIntro, panIndia } from "@/data/events";
+import { collabs, globalNetwork, indianChapters, networkingIntro, panIndia, type Collab } from "@/data/events";
+import { shareCountries } from "@/data/worldDots";
+import { dash } from "@/data/legacy";
 
 import Section from "@/components/ui/Section";
-import SectionHead, { Label } from "@/components/ui/SectionHead";
-import Reveal, { RevealLines } from "@/components/ui/Reveal";
+import SectionHead from "@/components/ui/SectionHead";
+import Reveal from "@/components/ui/Reveal";
 import Icon from "@/components/ui/Icon";
 import ArticleModal, { type Article } from "@/components/sections/ArticleModal";
+import WorldMap from "@/components/sections/WorldMap";
 
+const [opening, ...afterOpening] = networkingIntro[0].split(/(?<=\.)\s+/);
+
+/** What members gain, each line taken from the approved networking copy. */
+const GAINS = [
+  { title: "Alumni interactions", body: afterOpening[0] },
+  { title: "Cross-chapter collaboration", body: afterOpening[1] },
+  {
+    title: "Exposure to other institutions",
+    body: "Guest lectures, group discussions and games with ShARE chapters at other institutions, like the ShAREing series and the inter-chapter group discussions.",
+  },
+];
+
+const toArticle = (c: Collab): Article => ({
+  eyebrow: c.date,
+  title: c.title,
+  meta: c.with,
+  body: [c.body],
+  figure: c.image && !c.placeholder ? { src: c.image, alt: c.title, note: c.title, ratio: "auto", file: "" } : undefined,
+});
+
+/**
+ * Networking: the global network on a dotted world map (with every country
+ * and university listed under it), the Indian chapters as a grid,
+ * the 2021-22 pan-India partnership, collaborations as cards (newest
+ * first), and what members get out of it.
+ */
 export default function NetworkingPanel() {
   const [article, setArticle] = useState<Article | null>(null);
 
   return (
     <>
-      <Section inner="max-w-3xl">
-        <Reveal>
-          <div className="prose-share text-lg md:text-xl">
-            {networkingIntro.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+      {/* ───────────── global network ───────────── */}
+      <Section>
+        <div className="glass overflow-hidden rounded-3xl">
+          {/* the map, redrawn as dots from the team's country list */}
+          <div className="px-3 pb-4 pt-8 md:px-10 md:pb-6 md:pt-12">
+            <WorldMap className="mx-auto max-w-5xl" />
+            <p className="mx-auto mt-5 flex max-w-5xl items-center gap-2.5 text-sm text-sage">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-lime" />
+              ShARE runs its programme in {shareCountries.length} countries
+            </p>
+          </div>
+          <div className="grid gap-6 border-t border-edge p-7 md:grid-cols-[1fr_1.2fr] md:gap-12 md:p-12">
+            <h2 className="display-md text-cream">{opening}</h2>
+            <p className="prose-share md:text-lg">{networkingIntro[1]}</p>
+          </div>
+          <GlobalList />
+        </div>
+      </Section>
+
+      {/* ───────────── pan-India network ───────────── */}
+      <Section divide>
+        <SectionHead title="ShARE across India" note="Chapters at IITs, IIMs and other institutions across the country." />
+        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+          {indianChapters.map((g, gi) => (
+            <Reveal key={g.group} delay={gi * 90} className="h-full">
+              <div className="glass h-full rounded-2xl p-6 md:p-7">
+                <h3 className="text-sm font-semibold text-sage">{g.group}</h3>
+                <ul className="mt-4 grid grid-cols-2 gap-2">
+                  {g.names.map((name) => (
+                    <li
+                      key={name}
+                      className="rounded-xl border border-edge bg-panel-2 px-3 py-3 font-display text-[0.95rem] font-bold leading-tight text-cream"
+                    >
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* ───────────── pan-India partnership ───────────── */}
+      <Section divide>
+        <Reveal className="block">
+          <div className="grid gap-10 overflow-hidden rounded-3xl bg-lime p-8 text-black md:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div>
+              <p className="text-sm font-semibold text-black/65">{dash(panIndia.eyebrow)} · no longer active</p>
+              <h2 className="display-lg mt-3 text-black">Pan-India Partnership</h2>
+              <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-black/80">{panIndia.body}</p>
+            </div>
+            <ul className="grid grid-cols-2 content-start gap-2 sm:grid-cols-3">
+              {panIndia.chapters.map((c) => (
+                <li
+                  key={c}
+                  className="flex min-h-[5.5rem] flex-col items-center justify-center rounded-2xl border border-black/15 bg-white/30 px-3 text-center"
+                >
+                  <span className="text-[0.7rem] font-semibold text-black/60">ShARE</span>
+                  <span className="font-display text-lg font-bold leading-tight">{c}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </Section>
 
-      {/* pan-India partnership */}
-      <Section divide glow="soft">
-        <div className="relative overflow-hidden glass rounded-3xl p-8 md:p-12">
-          <div className="dotgrid pointer-events-none absolute inset-0 opacity-25" />
-
-          <div className="relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <div>
-              <Reveal from="none">
-                <Label>{panIndia.eyebrow}</Label>
-              </Reveal>
-              <RevealLines
-                as="h2"
-                delay={90}
-                className="display-md mt-6 text-cream"
-                lines={["Pan-India Partnership"]}
-              />
-              <Reveal delay={200}>
-                <p className="prose-share mt-6">{panIndia.body}</p>
-              </Reveal>
-              <Reveal delay={260} className="mt-8 block">
-                <img
-                  src={panIndia.graphic}
-                  alt="ShAREing, the pan-India guest lecture series run with partner chapters"
-                  loading="lazy"
-                  className="w-full max-w-md rounded-2xl"
-                />
-              </Reveal>
-            </div>
-
-            {/* the six partner chapters, as a dialled-in list */}
-            <Reveal from="left" delay={160}>
-              <ul className="divide-y divide-edge border-y border-edge">
-                {panIndia.chapters.map((chapter, i) => (
-                  <li key={chapter} className="group">
-                    <div className="flex items-center gap-4 py-4 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-1.5">
-                      <span className="mono-label w-6 text-sage-2 transition-colors duration-400 group-hover:text-lime">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="display-sm flex-1 text-cream transition-colors duration-400 group-hover:text-lime">
-                        {chapter}
-                      </span>
-                      <span className="h-px w-0 bg-lime transition-all duration-600 ease-[cubic-bezier(.16,1,.3,1)] group-hover:w-10" />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </Section>
-
-      {/* collaborations */}
+      {/* ───────────── national collaborations ───────────── */}
       <Section divide>
-        <SectionHead
-          label={whatWeDo.networking.nationalLabel}
-          title={whatWeDo.networking.nationalTitle}
-        />
-
-        <ol className="mt-14 divide-y divide-edge border-y border-edge">
-          {collabs.map((collab, i) => (
-            <Reveal key={collab.title} delay={(i % 3) * 80} as="li">
+        <SectionHead title={whatWeDo.networking.nationalTitle} note="Newest first. Open any card for the full write-up." />
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {collabs.map((c, i) => (
+            <Reveal as="li" key={c.title} delay={(i % 3) * 80} className="h-full">
               <button
-                onClick={() =>
-                  setArticle({
-                    eyebrow: collab.date,
-                    title: collab.title,
-                    meta: collab.with,
-                    body: [collab.body],
-                    figure: collab.image
-                      ? { src: collab.image, alt: collab.title, note: collab.title, ratio: "auto", file: collab.image }
-                      : undefined,
-                  })
-                }
-                className="group flex w-full flex-col gap-3 py-7 text-left md:flex-row md:items-center md:gap-8"
+                type="button"
+                onClick={() => setArticle(toArticle(c))}
+                className="glass card-glow group flex h-full w-full flex-col overflow-hidden rounded-2xl text-left"
               >
-                {/* photo where the doc supplies one; #3 is text-only in the doc */}
-                <span className="block aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-panel md:w-44">
-                  {collab.image && (
-                    <img
-                      src={collab.image}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                <span className="relative block aspect-[16/9] overflow-hidden bg-panel-2">
+                  {c.image ? (
+                    <>
+                      <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      {c.placeholder && (
+                        <span className="absolute bottom-2 right-2 rounded-full bg-black/65 px-2.5 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
+                          Representative photo
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="grid h-full place-items-center px-6 text-center font-display text-lg font-bold text-sage-2">
+                      {c.with}
+                    </span>
                   )}
                 </span>
-                <span className="mono-label w-28 shrink-0 text-sage-2 transition-colors duration-400 group-hover:text-lime">
-                  {collab.date}
-                </span>
-                <span className="flex-1">
-                  <span className="display-sm block text-cream transition-colors duration-400 group-hover:text-lime">
-                    {collab.title}
+                <span className="flex flex-1 flex-col p-6">
+                  <span className="text-xs font-semibold text-sage">{c.date}</span>
+                  <span className="display-sm mt-2 block text-cream">{c.title}</span>
+                  <span className="mt-1.5 block text-sm font-medium text-cream/80">{c.with}</span>
+                  <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-sage">{c.body}</span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-cream">
+                    Read more
+                    <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
                   </span>
-                  <span className="mt-1.5 block text-sm text-sage">
-                    {collab.with}
-                  </span>
-                </span>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge text-sage-2 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:border-lime group-hover:bg-lime group-hover:text-ink">
-                  <Icon name="arrow" className="h-4 w-4" strokeWidth={1.9} />
                 </span>
               </button>
             </Reveal>
           ))}
-        </ol>
+        </ul>
+      </Section>
+
+      {/* ───────────── why it matters ───────────── */}
+      <Section divide>
+        <SectionHead title="What members gain" />
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {GAINS.map((g, i) => (
+            <Reveal as="li" key={g.title} delay={i * 90} className="h-full">
+              <div className="h-full border-t-2 border-lime pt-6">
+                <h3 className="display-sm text-cream">{g.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-sage md:text-base">{g.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
       <ArticleModal article={article} onClose={() => setArticle(null)} />
     </>
+  );
+}
+
+/**
+ * Every country and its universities, by region. Closed by default so the
+ * map leads; opens in place.
+ */
+function GlobalList() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-t border-edge">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls="global-list"
+        className="flex w-full items-center justify-between gap-4 px-7 py-5 text-left font-semibold text-cream transition-colors hover:text-accent md:px-12"
+      >
+        Universities by country
+        <Icon name="chevron" className={`h-4 w-4 transition-transform duration-300 ${open ? "-rotate-90" : "rotate-90"}`} strokeWidth={2} />
+      </button>
+      {open && (
+        <div id="global-list" className="grid gap-10 px-7 pb-10 md:grid-cols-3 md:px-12">
+          {globalNetwork.map((r) => (
+            <div key={r.region}>
+              <h3 className="display-sm text-cream">{r.region}</h3>
+              <dl className="mt-4 divide-y divide-edge border-t border-edge">
+                {r.countries.map((c) => (
+                  <div key={c.country} className="py-3">
+                    <dt className="font-semibold text-cream">{c.country}</dt>
+                    <dd className="mt-0.5 text-sm leading-relaxed text-sage">{c.universities}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

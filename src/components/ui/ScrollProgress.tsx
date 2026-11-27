@@ -46,7 +46,7 @@ export default function ScrollProgress() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`group fixed bottom-6 right-5 z-[64] grid h-11 w-11 place-items-center rounded-full border border-edge-2 bg-ink-2/90 text-sage backdrop-blur transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:border-lime hover:text-lime md:bottom-8 md:right-8 ${
+        className={`group fixed bottom-6 right-5 z-[64] grid h-11 w-11 place-items-center rounded-full border border-edge-2 bg-ink-2/90 text-sage backdrop-blur transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:border-lime hover:text-accent md:bottom-8 md:right-8 ${
           showTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"

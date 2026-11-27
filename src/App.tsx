@@ -16,7 +16,7 @@ import ContactPage from "@/pages/ContactPage";
 function NotFoundPage() {
   return (
     <div className="container-x flex min-h-[70vh] flex-col items-center justify-center gap-6 py-32 text-center">
-      <p className="mono-label text-lime">404</p>
+      <p className="mono-label text-accent">404</p>
       <h1 className="display-lg text-cream">
         This page has not been written yet.
       </h1>
@@ -35,7 +35,7 @@ export default function App() {
   return (
     <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
-      <div className="grain flex min-h-screen flex-col bg-ink text-cream antialiased">
+      <div className="flex min-h-screen flex-col text-cream antialiased">
         <ScrollProgress />
         <Header />
         <main className="flex-1">

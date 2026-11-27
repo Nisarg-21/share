@@ -54,7 +54,7 @@ export const structure = [
 ];
 
 /** Years with a team photo, newest first. */
-export const teamYears = ["2025-26", "2024-25"];
+export const teamYears = ["2025-26", "2024-25", "2022-23"];
 
 type Alum = { name: string; roles: string; photo?: string; linkedin?: string };
 

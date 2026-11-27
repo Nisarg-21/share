@@ -24,9 +24,7 @@ export const home = {
     link: "Read more about ShARE",
   },
   pillars: {
-    label: "The programme",
     title: "Four pillars",
-    note: "ShARE Programme operates under the following 4 pillars.",
   },
   whatWeDo: {
     label: "What we do",
@@ -123,10 +121,10 @@ export const whatWeDo = {
     title: "Where the learning happens, every week",
     intro:
       "Weekly ShARE Meets are the heart of the programme. Every week, Junior Members and Senior Members come together to pick up a new corporate skill, hear from accomplished guest speakers, and put it straight into practice through team activities, from business model canvases and product prototypes to debates and pitches. Across two semesters, these meets build the skills ShARE is known for: leadership, problem solving, public speaking, presentation and communication.",
-    statsNote: "2026-27, as of October",
+    statsNote: "2026–27, as of October",
     howLabel: "How the meets work",
     meetsLabel: "This year’s meets",
-    meetsTitle: "This year’s meets (2026-27)",
+    meetsTitle: "This year’s meets (2026–27)",
     deliverablesLabel: "Alongside the meets",
     deliverablesTitle: "Alongside the meets: three deliverables",
     deliverablesNote:
@@ -156,6 +154,8 @@ export const join = {
   formTitle: "Join ShARE",
   formNote: "Get recruitment updates in your inbox.",
   closedNotice: "Recruitment for the Year 2026-27 is over!",
+  /** Flip to true when a recruitment cycle opens; the page then invites applications. */
+  recruitmentOpen: false,
 };
 
 export const contact = {
@@ -171,22 +171,15 @@ export const contact = {
 
 
 export const team = {
-  label: "Team & Alumni",
-  title: "The people of ShARE IIT Bombay",
-  standfirst:
-    "This year’s leadership, our team through the years, and everyone who has led ShARE IITB since 2011.",
-  currentLabel: "Leadership 2026-27",
-  currentTitle: "Leadership Team 2026-27",
-  structureLabel: "Team structure",
-  structureTitle: "How ShARE IITB is organised",
-  structureNote: "Presidents, Vice Presidents, six Expertise Networks and their Junior Members.",
-  yearsLabel: "Through the years",
-  yearsTitle: "Team Through the Years",
-  yearsNote: "The full team, year by year.",
-  alumniLabel: "Alumni",
-  alumniTitle: "The people who led ShARE IIT Bombay",
-  alumniNote: "Presidents and Vice Presidents since 2011.",
-  globalLabel: "From IIT Bombay to ShARE Global",
-  missingTitle: "Missing or outdated?",
-  missingCta: "Write to us",
+  heroTitle: ["Built at IIT Bombay.", "Carried forward by generations."],
+  heroLine: "Since 2011, students have built, led and grown the ShARE IIT Bombay chapter.",
+  currentTitle: "Leadership Team 2026–27",
+  timelineTitle: "The legacy, year by year",
+  timelineNote: "Every President and Vice President in the leadership archive, from the founding team to today. Pick a year to see who led it.",
+  peopleTitle: "People who shaped ShARE",
+  peopleNote: "Everyone in the leadership archive. Open a portrait for their roles and years.",
+  globalTitle: "From IIT Bombay to ShARE Global",
+  globalNote: "Leaders of this chapter who went on to lead ShARE across South Asia and the world.",
+  memoriesTitle: "Team Through the Years",
+  memoriesNote: "The full team, year by year.",
 };
