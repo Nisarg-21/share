@@ -93,30 +93,34 @@ export default function ProjectsPanel() {
                     TILTS[i % TILTS.length],
                   )}
                 >
-                  {/* the logo: fills the tile, then moves up to make room */}
+                  {/* the logo: fills the tile, then shrinks into the top half
+                      to make room. The image always fills its box and is
+                      scaled to fit inside it, so square and tall logos shrink
+                      as much as wide ones and never reach the text. */}
                   <span
                     className={cn(
-                      "absolute inset-x-5 bottom-5 top-5 grid place-items-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
-                      "group-hover:bottom-[54%] group-hover:top-3 group-focus-visible:bottom-[54%] group-focus-visible:top-3",
-                      "group-data-[active=true]:bottom-[54%] group-data-[active=true]:top-3",
+                      "absolute inset-x-5 bottom-5 top-5 flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+                      "group-hover:inset-x-8 group-hover:bottom-[62%] group-hover:top-3 sm:group-hover:bottom-[56%]",
+                      "group-focus-visible:inset-x-8 group-focus-visible:bottom-[62%] group-focus-visible:top-3 sm:group-focus-visible:bottom-[56%]",
+                      "group-data-[active=true]:inset-x-8 group-data-[active=true]:bottom-[62%] group-data-[active=true]:top-3 sm:group-data-[active=true]:bottom-[56%]",
                     )}
                   >
                     {p.logo ? (
-                      <img src={p.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+                      <img src={p.logo} alt="" loading="lazy" className="h-full w-full object-contain" />
                     ) : (
                       <span className="text-center font-display font-bold text-black">{p.client}</span>
                     )}
                   </span>
-                  {/* the 2-3 lines */}
+                  {/* the 2-3 lines, on their own white band below the logo */}
                   <span
                     className={cn(
-                      "absolute inset-x-3 bottom-3 translate-y-3 opacity-0 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+                      "absolute inset-x-0 bottom-0 top-[40%] bg-white px-2.5 pb-2 pt-1.5 translate-y-3 sm:top-[46%] sm:px-3 sm:pb-3 sm:pt-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
                       "group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
                       "group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100",
                     )}
                   >
-                    <span className="block font-display text-[0.8rem] font-bold leading-tight text-black md:text-sm">{p.client}</span>
-                    <span className="mt-1 line-clamp-3 text-[0.7rem] leading-snug text-black/70 md:text-xs">
+                    <span className="line-clamp-2 font-display text-[0.8rem] font-bold leading-tight text-black md:text-sm">{p.client}</span>
+                    <span className="mt-1 line-clamp-2 text-xs leading-snug text-black/70 sm:line-clamp-3">
                       {firstSentence(p.body)}
                     </span>
                   </span>

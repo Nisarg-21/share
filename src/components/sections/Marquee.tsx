@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * Items that scroll sideways on their own, in a loop, edge to edge. The list
  * is rendered twice so the loop has no seam; the copy is hidden from screen
- * readers. Pauses while the pointer is over it. With reduced motion it stops
+ * readers. It keeps moving under the pointer. With reduced motion it stops
  * and becomes a strip you can scroll by hand.
  */
 export default function Marquee({

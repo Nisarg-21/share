@@ -100,7 +100,7 @@ export default function NetworkingPanel() {
                   key={c}
                   className="flex min-h-[5.5rem] flex-col items-center justify-center rounded-2xl bg-white px-3 text-center shadow-[0_12px_28px_-18px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <span className="text-[0.7rem] font-semibold text-black/60">ShARE</span>
+                  <span className="text-xs font-semibold text-black/60">ShARE</span>
                   <span className="font-display text-lg font-bold leading-tight">{c}</span>
                 </li>
               ))}
@@ -125,7 +125,7 @@ export default function NetworkingPanel() {
                     <>
                       <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                       {c.placeholder && (
-                        <span className="absolute bottom-2 right-2 rounded-full bg-black/65 px-2.5 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
+                        <span className="absolute bottom-2 right-2 rounded-full bg-black/65 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
                           Representative photo
                         </span>
                       )}

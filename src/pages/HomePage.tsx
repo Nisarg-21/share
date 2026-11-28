@@ -39,7 +39,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div>
-            <h1 className="font-display text-[clamp(2.4rem,4.5vw,4.6rem)] font-extrabold leading-[0.92] tracking-[-0.045em] text-cream">
+            <h1 className="font-display text-[clamp(1.8rem,9vw,3.4rem)] font-extrabold lg:text-[clamp(2.4rem,4.5vw,4.6rem)] leading-[0.92] tracking-[-0.045em] text-cream">
               <span className="hero-line">
                 <span style={{ ["--d" as string]: "80ms" }}>{home.headline[0]}</span>
               </span>
@@ -165,7 +165,7 @@ export default function HomePage() {
         <div className="container-x">
           <SectionHead title={home.glimpses.title} note={home.glimpses.note} />
         </div>
-        {/* edge to edge, always moving; pauses under the pointer */}
+        {/* edge to edge, always moving */}
         <Marquee label={home.glimpses.title} className="mt-12" seconds={45}>
           {glimpses.map((g) => (
             <Figure key={g.file} img={g} rounded="rounded-2xl" zoom={false} className="border border-edge" />

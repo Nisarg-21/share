@@ -17,14 +17,14 @@ export default function ImpactBand({ stats, className }: { stats: Stat[]; classN
             <div
               key={stat.label}
               className={cn(
-                "flex flex-col-reverse items-center gap-2 border-edge px-5 py-9 text-center md:px-9 md:py-14",
+                "flex flex-col-reverse items-center gap-2 border-edge px-3 py-9 text-center sm:px-5 md:px-9 md:py-14",
                 i % 2 === 1 && "border-l",
                 i >= 2 && "border-t lg:border-t-0",
                 i === 2 && "lg:border-l",
               )}
             >
               <dt className="text-sm font-medium text-sage md:text-base">{stat.label}</dt>
-              <dd className="font-display text-[2.6rem] font-extrabold leading-none tracking-[-0.045em] text-accent md:text-7xl">
+              <dd className="font-display text-[clamp(1.9rem,9.5vw,2.6rem)] font-extrabold leading-none tracking-[-0.045em] text-accent md:text-7xl">
                 <CountUp value={stat.value} display={stat.display} />
               </dd>
             </div>

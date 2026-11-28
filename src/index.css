@@ -775,7 +775,7 @@
 
   /* ---------- marquee ----------
      A strip that scrolls on its own, forever: the track holds the items
-     twice and slides by half its width. Pauses under the pointer or focus. */
+     twice and slides by half its width. It keeps moving under the pointer. */
   .marquee {
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
@@ -785,10 +785,6 @@
     display: flex;
     width: max-content;
     animation: marquee var(--marquee-duration, 50s) linear infinite;
-  }
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
   }
 
   /* ---------- world map ----------
@@ -827,29 +823,6 @@
   }
   .is-in .grow-line {
     transform: scaleX(1);
-  }
-
-  /* ---------- the road (Join: one academic year) ---------- */
-  .road-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 2.4s var(--ease-in-out-soft) 0.2s;
-  }
-  .is-in .road-draw {
-    stroke-dashoffset: 0;
-  }
-  /* transform, not translate: Tailwind's translate utilities position
-     these elements with the translate property */
-  .road-stop {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.6s ease var(--sd, 0ms),
-      transform 0.7s var(--ease-out-soft) var(--sd, 0ms);
-  }
-  .is-in .road-stop {
-    opacity: 1;
-    transform: none;
   }
 
   /* ---------- small motions ---------- */
@@ -930,13 +903,6 @@
     animation: none;
   }
   .grow-line {
-    transform: none;
-  }
-  .road-draw {
-    stroke-dashoffset: 0;
-  }
-  .road-stop {
-    opacity: 1;
     transform: none;
   }
 }
