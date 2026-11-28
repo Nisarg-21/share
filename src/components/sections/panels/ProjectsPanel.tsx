@@ -43,44 +43,87 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
+/** A slight, fixed tilt per tile, so the logos read as a collage. */
+const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "rotate-0", "-rotate-[1.5deg]", "rotate-[1.5deg]"];
+
 /**
- * Projects as a consulting portfolio: a grid of short cards, each opening
- * the full approved description. No project is featured until the team
- * decides on one. Client testimonials follow, then the call for new partners.
+ * Projects as a collage of client logos. Hovering a logo (or tapping it on a
+ * touch screen) lifts it, straightens it and shows the client and the first
+ * lines of the project; clicking it (a second tap on touch) opens the full
+ * approved description. Client testimonials follow, then the call for new
+ * partners.
  */
 export default function ProjectsPanel() {
   const [open, setOpen] = useState<Project | null>(null);
+  const [active, setActive] = useState<string | null>(null);
+
+  const choose = (p: Project) => {
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    if (canHover || active === p.client) setOpen(p);
+    else setActive(p.client);
+  };
 
   return (
     <>
       <Section>
         <SectionHead title={whatWeDo.projects.startupTitle} note={whatWeDo.projects.intro} />
-        <p className="prose-share mt-4 max-w-[65ch]">{whatWeDo.projects.startupNote}</p>
+        <Reveal delay={160}>
+          <p className="prose-share mx-auto mt-4 max-w-4xl text-center text-pretty md:text-lg">{whatWeDo.projects.startupNote}</p>
+        </Reveal>
 
-        {/* the portfolio */}
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <Reveal as="li" key={p.client} delay={(i % 3) * 80} className="h-full">
-              <button
-                type="button"
-                onClick={() => setOpen(p)}
-                className="glass card-glow group flex h-full w-full flex-col rounded-2xl p-6 text-left"
-              >
-                <span className="flex items-center gap-4">
-                  <LogoTile project={p} className="h-14 w-14" />
-                  <span className="min-w-0">
-                    <span className="block font-display font-bold leading-tight text-cream">{p.client}</span>
-                    <span className="mt-0.5 block text-sm text-sage">{p.focus}</span>
+        {/* the portfolio, as a collage of logos */}
+        <p className="mt-12 text-center text-sm text-sage">Hover over or tap a logo; click it for the full project.</p>
+        <ul className="mx-auto mt-8 flex max-w-6xl flex-wrap justify-center gap-4 md:gap-5">
+          {projects.map((p, i) => {
+            const on = active === p.client;
+            return (
+              <Reveal as="li" key={p.client} delay={(i % 6) * 60} className="w-[calc(50%-0.5rem)] sm:w-[11rem] lg:w-[12.5rem]">
+                <button
+                  type="button"
+                  onClick={() => choose(p)}
+                  onBlur={() => setActive((a) => (a === p.client ? null : a))}
+                  data-active={on}
+                  aria-label={`${p.client}: ${p.focus}. Open the project`}
+                  className={cn(
+                    "group relative block aspect-square w-full overflow-hidden rounded-2xl bg-white text-left ring-1 ring-black/10 transition-[rotate,scale,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+                    "shadow-[0_14px_30px_-20px_rgba(0,0,0,0.55)]",
+                    "hover:z-10 hover:rotate-0 hover:scale-[1.08] hover:shadow-[0_28px_50px_-22px_rgba(0,0,0,0.6)] hover:ring-2 hover:ring-lime",
+                    "focus-visible:z-10 focus-visible:rotate-0 focus-visible:scale-[1.08]",
+                    "data-[active=true]:z-10 data-[active=true]:rotate-0 data-[active=true]:scale-[1.08] data-[active=true]:ring-2 data-[active=true]:ring-lime",
+                    TILTS[i % TILTS.length],
+                  )}
+                >
+                  {/* the logo: fills the tile, then moves up to make room */}
+                  <span
+                    className={cn(
+                      "absolute inset-x-5 bottom-5 top-5 grid place-items-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+                      "group-hover:bottom-[54%] group-hover:top-3 group-focus-visible:bottom-[54%] group-focus-visible:top-3",
+                      "group-data-[active=true]:bottom-[54%] group-data-[active=true]:top-3",
+                    )}
+                  >
+                    {p.logo ? (
+                      <img src={p.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+                    ) : (
+                      <span className="text-center font-display font-bold text-black">{p.client}</span>
+                    )}
                   </span>
-                </span>
-                <span className="mt-4 line-clamp-3 text-sm leading-relaxed text-sage">{firstSentence(p.body)}</span>
-                <span className="mt-auto flex items-end justify-between gap-3 pt-5">
-                  <Tags tags={p.tags} />
-                  <Icon name="arrow" className="h-4 w-4 shrink-0 text-sage transition-transform duration-300 group-hover:translate-x-1 group-hover:text-cream" strokeWidth={2} />
-                </span>
-              </button>
-            </Reveal>
-          ))}
+                  {/* the 2-3 lines */}
+                  <span
+                    className={cn(
+                      "absolute inset-x-3 bottom-3 translate-y-3 opacity-0 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+                      "group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
+                      "group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100",
+                    )}
+                  >
+                    <span className="block font-display text-[0.8rem] font-bold leading-tight text-black md:text-sm">{p.client}</span>
+                    <span className="mt-1 line-clamp-3 text-[0.7rem] leading-snug text-black/70 md:text-xs">
+                      {firstSentence(p.body)}
+                    </span>
+                  </span>
+                </button>
+              </Reveal>
+            );
+          })}
         </ul>
       </Section>
 
@@ -110,12 +153,10 @@ export default function ProjectsPanel() {
 
       {/* partner call */}
       <Section divide>
-        <div className="glass grid gap-8 rounded-3xl p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
-          <div>
-            <h2 className="display-lg text-cream">Have a challenge for us?</h2>
-            <p className="prose-share mt-4 max-w-[60ch]">{whatWeDo.projects.partnerNote}</p>
-          </div>
-          <PartnerButton className="btn btn-primary">{whatWeDo.projects.partnerCta}</PartnerButton>
+        <div className="glass flex flex-col items-center rounded-3xl p-8 text-center md:p-14">
+          <h2 className="display-lg text-balance text-cream">Have a challenge for us?</h2>
+          <p className="prose-share mt-4 max-w-3xl text-pretty md:text-lg">{whatWeDo.projects.partnerNote}</p>
+          <PartnerButton className="btn btn-primary mt-8">{whatWeDo.projects.partnerCta}</PartnerButton>
         </div>
       </Section>
 

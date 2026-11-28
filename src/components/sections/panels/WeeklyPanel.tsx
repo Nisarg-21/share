@@ -11,6 +11,7 @@ import Figure from "@/components/ui/Figure";
 import Chips from "@/components/ui/Chips";
 import Modal from "@/components/ui/Modal";
 import Icon from "@/components/ui/Icon";
+import CountUp from "@/components/ui/CountUp";
 
 const copy = whatWeDo.weekly;
 const TAGS = ["All", ...Array.from(new Set(meets.map((m) => m.tag)))];
@@ -39,7 +40,9 @@ export default function WeeklyPanel() {
             <dl className="grid grid-cols-2 border-t border-edge pt-5">
               {weeklyStats.map((s, i) => (
                 <div key={s.label} className={i ? "border-l border-edge pl-6" : ""}>
-                  <dd className="font-display text-5xl font-extrabold tracking-[-0.04em] text-accent">{s.display}</dd>
+                  <dd className="font-display text-5xl font-extrabold tracking-[-0.04em] text-accent">
+                    <CountUp value={s.value} display={s.display} duration={1200} />
+                  </dd>
                   <dt className="mt-1 text-sm text-sage">{s.label}</dt>
                 </div>
               ))}
@@ -118,10 +121,11 @@ export default function WeeklyPanel() {
           ))}
         </ul>
 
-        <Reveal delay={100}>
-          <p className="mt-10 max-w-3xl border-l-[3px] border-lime pl-5 text-lg leading-relaxed text-cream">
-            {copy.closing}
-          </p>
+        <Reveal delay={100} className="mt-12 block">
+          <div className="mx-auto max-w-5xl text-center">
+            <span aria-hidden="true" className="grow-line mx-auto block h-1 w-20 bg-lime" />
+            <p className="mt-6 text-balance text-lg leading-relaxed text-cream md:text-xl">{copy.closing}</p>
+          </div>
         </Reveal>
       </Section>
 

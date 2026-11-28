@@ -30,7 +30,7 @@ export function useTheme() {
     root.setAttribute("data-theme", next);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next === "light" ? "#f3f5f4" : "#000000");
+      ?.setAttribute("content", next === "light" ? "#ecede7" : "#000000");
     try {
       localStorage.setItem(KEY, next);
     } catch {

@@ -27,14 +27,15 @@ export function Label({
 }
 
 /**
- * Section opening: a green label, the heading, an optional note, and an
- * optional link set opposite on wide screens.
+ * Section opening: a green label, the heading and an optional note, centred
+ * across the page by default (the team asked for no left-heavy blocks), and
+ * an optional link set opposite on wide screens.
  */
 export default function SectionHead({
   label,
   title,
   note,
-  align = "left",
+  align = "center",
   className,
   aside,
 }: {
@@ -54,7 +55,7 @@ export default function SectionHead({
         className,
       )}
     >
-      <div className={cn("max-w-3xl", centered && "mx-auto text-center")}>
+      <div className={cn(centered ? "mx-auto max-w-5xl text-center" : "max-w-3xl")}>
         {label && (
           <Reveal from="none" className="mb-5 block">
             <Label>{label}</Label>
@@ -62,12 +63,12 @@ export default function SectionHead({
         )}
         <RevealLines
           as="h2"
-          className="display-lg text-cream"
+          className="display-lg text-balance text-cream"
           lines={Array.isArray(title) ? title : [title]}
         />
         {note && (
           <Reveal delay={120}>
-            <p className="prose-share mt-5 max-w-xl">{note}</p>
+            <p className={cn("prose-share mt-5 text-pretty md:text-lg", centered ? "mx-auto max-w-4xl" : "max-w-xl")}>{note}</p>
           </Reveal>
         )}
       </div>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { whatWeDo } from "@/data/copy";
 import { collabs, globalNetwork, indianChapters, networkingIntro, panIndia, type Collab } from "@/data/events";
-import { shareCountries } from "@/data/worldDots";
 import { dash } from "@/data/legacy";
 
 import Section from "@/components/ui/Section";
@@ -45,12 +44,12 @@ export default function NetworkingPanel() {
       {/* ───────────── global network ───────────── */}
       <Section>
         <div className="glass overflow-hidden rounded-3xl">
-          {/* the map, redrawn as dots from the team's country list */}
-          <div className="px-3 pb-4 pt-8 md:px-10 md:pb-6 md:pt-12">
+          {/* the team's map */}
+          <div className="px-4 pb-4 pt-8 md:px-10 md:pb-6 md:pt-12">
             <WorldMap className="mx-auto max-w-5xl" />
-            <p className="mx-auto mt-5 flex max-w-5xl items-center gap-2.5 text-sm text-sage">
+            <p className="mx-auto mt-5 flex max-w-5xl items-center justify-center gap-2.5 text-sm text-sage">
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-lime" />
-              ShARE runs its programme in {shareCountries.length} countries
+              ShARE runs its programme in 40+ countries
             </p>
           </div>
           <div className="grid gap-6 border-t border-edge p-7 md:grid-cols-[1fr_1.2fr] md:gap-12 md:p-12">
@@ -88,17 +87,18 @@ export default function NetworkingPanel() {
       {/* ───────────── pan-India partnership ───────────── */}
       <Section divide>
         <Reveal className="block">
-          <div className="grid gap-10 overflow-hidden rounded-3xl bg-lime p-8 text-black md:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div className="grid gap-10 overflow-hidden rounded-3xl bg-lime p-8 text-black md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-14">
             <div>
               <p className="text-sm font-semibold text-black/65">{dash(panIndia.eyebrow)} · no longer active</p>
               <h2 className="display-lg mt-3 text-black">Pan-India Partnership</h2>
               <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-black/80">{panIndia.body}</p>
             </div>
-            <ul className="grid grid-cols-2 content-start gap-2 sm:grid-cols-3">
+            {/* three rows of two, white, filling the height of the text */}
+            <ul className="grid grid-cols-2 grid-rows-3 gap-3">
               {panIndia.chapters.map((c) => (
                 <li
                   key={c}
-                  className="flex min-h-[5.5rem] flex-col items-center justify-center rounded-2xl border border-black/15 bg-white/30 px-3 text-center"
+                  className="flex min-h-[5.5rem] flex-col items-center justify-center rounded-2xl bg-white px-3 text-center shadow-[0_12px_28px_-18px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1"
                 >
                   <span className="text-[0.7rem] font-semibold text-black/60">ShARE</span>
                   <span className="font-display text-lg font-bold leading-tight">{c}</span>

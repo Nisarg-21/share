@@ -12,9 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 import Figure from "@/components/ui/Figure";
 import Modal from "@/components/ui/Modal";
 import Icon from "@/components/ui/Icon";
-import TeamHero from "@/components/sections/team/TeamHero";
 import Portrait from "@/components/sections/team/Portrait";
-import LegacyTimeline from "@/components/sections/team/LegacyTimeline";
 import PeopleWall from "@/components/sections/team/PeopleWall";
 import GlobalPathway from "@/components/sections/team/GlobalPathway";
 import PhotoStrip from "@/components/sections/PhotoStrip";
@@ -22,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 const SECTIONS = [
   { id: "leadership", label: "Current Leadership" },
-  { id: "timeline", label: "Legacy Timeline" },
   { id: "alumni", label: "Alumni" },
   { id: "global", label: "Global Leadership" },
   { id: "memories", label: "Team Memories" },
@@ -36,9 +33,8 @@ const OLD_TABS: Record<string, string> = {
 };
 
 /**
- * Team & Alumni as one continuous page: who leads now, the archive as a
- * timeline, the people behind it, the route to ShARE Global, and the group
- * photos.
+ * Team & Alumni as one continuous page: who leads now, the people who shaped
+ * the chapter, the route to ShARE Global, and the group photos.
  */
 export default function TeamPage() {
   const { tab } = useParams();
@@ -50,8 +46,10 @@ export default function TeamPage() {
 
   return (
     <div className="page-enter">
-      <TeamHero />
-      <SectionNav />
+      <h1 className="sr-only">Team &amp; Alumni</h1>
+      <div className="pt-20 md:pt-24">
+        <SectionNav />
+      </div>
 
       {/* ─────────────────── current leadership ─────────────────── */}
       <section id="leadership" className="relative scroll-mt-32 overflow-hidden pb-20 pt-16 md:pb-28 md:pt-20">
@@ -64,7 +62,7 @@ export default function TeamPage() {
         <div className="container-x relative">
           <SectionHead title={team.currentTitle} />
 
-          <p className="mt-10 text-sm font-semibold text-sage">Presidents</p>
+          <p className="mt-10 text-center text-sm font-semibold text-sage">Presidents</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {leaders
               .filter((l) => l.role === "President")
@@ -84,7 +82,7 @@ export default function TeamPage() {
               ))}
           </ul>
 
-          <p className="mt-12 text-sm font-semibold text-sage">Vice Presidents</p>
+          <p className="mt-12 text-center text-sm font-semibold text-sage">Vice Presidents</p>
           <ul className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {leaders
               .filter((l) => l.role !== "President")
@@ -103,14 +101,6 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* ─────────────────── legacy timeline ─────────────────── */}
-      <Section id="timeline" divide className="scroll-mt-32">
-        <SectionHead title={team.timelineTitle} note={team.timelineNote} />
-        <div className="mt-12">
-          <LegacyTimeline />
-        </div>
-      </Section>
-
       {/* ─────────────────── people wall ─────────────────── */}
       <Section id="alumni" divide className="scroll-mt-32">
         <SectionHead title={team.peopleTitle} note={team.peopleNote} />
@@ -122,9 +112,9 @@ export default function TeamPage() {
       {/* ─────────────────── global leadership ─────────────────── */}
       <Section id="global" divide className="scroll-mt-32">
         <SectionHead title={team.globalTitle} note={team.globalNote} />
-        <Reveal className="mt-10 block">
+        <div className="mt-10">
           <GlobalPathway />
-        </Reveal>
+        </div>
       </Section>
 
       {/* ─────────────────── team memories ─────────────────── */}

@@ -1,19 +1,23 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { blairQuote, home } from "@/data/copy";
+import { home } from "@/data/copy";
 import { heroStats } from "@/data/site";
 import { glimpses, img, pillarIcons } from "@/data/images";
-import { pillars } from "@/data/programme";
+import { pillars, type Pillar } from "@/data/programme";
 
 import Section from "@/components/ui/Section";
 import SectionHead from "@/components/ui/SectionHead";
-import Reveal from "@/components/ui/Reveal";
+import Reveal, { RevealLines } from "@/components/ui/Reveal";
 import Figure from "@/components/ui/Figure";
 import Icon from "@/components/ui/Icon";
 
 import ImpactBand from "@/components/sections/ImpactBand";
 import VoicesSlider from "@/components/sections/VoicesSlider";
-import PhotoStrip from "@/components/sections/PhotoStrip";
+import Marquee from "@/components/sections/Marquee";
+import WorldMap from "@/components/sections/WorldMap";
+import BlairQuote from "@/components/sections/BlairQuote";
+import { cn } from "@/lib/utils";
 
 /** What we do: one photo and one line per tab, each linking to it. */
 const WHAT_WE_DO = [
@@ -74,48 +78,45 @@ export default function HomePage() {
 
       {/* ─────────────────── global network ─────────────────── */}
       <Section id="global-network" divide>
-        <SectionHead title={home.network.title} note={home.network.body} />
+        {/* the claim on the left, the map that proves it on the right */}
+        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <RevealLines as="h2" className="display-lg text-balance text-cream" lines={[home.network.title]} />
+            <Reveal delay={120}>
+              <p className="prose-share mt-6 text-pretty md:text-lg">{home.network.body}</p>
+            </Reveal>
+          </div>
+          <Reveal delay={150} from="left">
+            <WorldMap />
+            <p className="mt-4 flex items-center justify-center gap-2.5 text-sm text-sage">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-lime" />
+              Countries where ShARE runs its programme
+            </p>
+          </Reveal>
+        </div>
 
-        <ImpactBand stats={heroStats} className="mt-12" />
+        <ImpactBand stats={heroStats} className="mt-14" />
 
-        <Reveal className="mt-16 block">
-          <figure className="max-w-4xl border-l-[3px] border-lime py-1 pl-6 md:pl-8">
-            <blockquote>
-              <p className="display-md text-balance text-cream">“{blairQuote.quote}”</p>
-            </blockquote>
-            <figcaption className="mt-5 text-sm text-sage">
-              <span className="font-semibold text-cream">{blairQuote.name}</span>, {blairQuote.role}
-            </figcaption>
-          </figure>
-        </Reveal>
+        <BlairQuote className="mt-20 md:mt-24" />
       </Section>
 
       {/* ─────────────────── What is ShARE? ─────────────────── */}
       <Section id="what-is-share" divide>
         <SectionHead title={home.whatIsShare.title} />
         <Reveal delay={100}>
-          <div className="prose-share mt-7 max-w-[65ch] md:text-lg">
+          <div className="prose-share mx-auto mt-7 max-w-5xl text-center text-pretty md:text-lg">
             {home.whatIsShare.body.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
         </Reveal>
 
-        <h3 className="display-md mt-20 text-cream">{home.pillars.title}</h3>
+        <h3 className="display-md mt-20 text-center text-cream">{home.pillars.title}</h3>
+        <p className="mt-3 text-center text-sm text-sage">Hover over or tap a pillar.</p>
         <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {pillars.map((pillar, i) => (
             <Reveal as="li" key={pillar.title} delay={i * 90}>
-              <div className="glass flex h-full flex-col items-center rounded-2xl px-4 pb-6 pt-7 text-center md:pb-8 md:pt-9">
-                <img
-                  src={pillarIcons[pillar.title]}
-                  alt=""
-                  loading="lazy"
-                  className="h-24 w-24 object-contain md:h-32 md:w-32"
-                />
-                <span className="mt-5 font-display text-base font-bold leading-tight text-cream md:text-lg">
-                  {pillar.title}
-                </span>
-              </div>
+              <PillarCard pillar={pillar} />
             </Reveal>
           ))}
         </ul>
@@ -154,22 +155,72 @@ export default function HomePage() {
       {/* ─────────────────── alumni voices ─────────────────── */}
       <Section id="voices" divide>
         <SectionHead title={home.voices.title} />
-        <div className="mt-12">
+        <div className="mx-auto mt-12 max-w-5xl">
           <VoicesSlider />
         </div>
       </Section>
 
       {/* ─────────────────── glimpses ─────────────────── */}
-      <Section divide>
-        <SectionHead title={home.glimpses.title} note={home.glimpses.note} />
-        <div className="mt-10">
-          <PhotoStrip label={home.glimpses.title} count={glimpses.length}>
-            {glimpses.map((g) => (
-              <Figure key={g.file} img={g} rounded="rounded-2xl" zoom={false} className="border border-edge" />
-            ))}
-          </PhotoStrip>
+      <section className="relative border-t border-edge py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead title={home.glimpses.title} note={home.glimpses.note} />
         </div>
-      </Section>
+        {/* edge to edge, always moving; pauses under the pointer */}
+        <Marquee label={home.glimpses.title} className="mt-12" seconds={45}>
+          {glimpses.map((g) => (
+            <Figure key={g.file} img={g} rounded="rounded-2xl" zoom={false} className="border border-edge" />
+          ))}
+        </Marquee>
+      </section>
     </div>
+  );
+}
+
+/**
+ * One of the four pillars: the icon and name, and its one-line summary,
+ * which opens on hover (pointer devices) or tap (touch). The card keeps one
+ * height, so nothing around it moves when it opens.
+ */
+function PillarCard({ pillar }: { pillar: Pillar }) {
+  const [open, setOpen] = useState(false);
+  const id = `pillar-${pillar.title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={id}
+      onClick={() => setOpen((v) => !v)}
+      data-open={open}
+      className="glass card-glow group relative flex h-[19rem] w-full flex-col items-center justify-center rounded-2xl px-4 text-center md:h-[21rem] md:px-6"
+    >
+      <img
+        src={pillarIcons[pillar.title]}
+        alt=""
+        loading="lazy"
+        className={cn(
+          "h-24 w-24 object-contain transition-[height,width] duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:h-32 md:w-32",
+          "group-hover:h-16 group-hover:w-16 group-data-[open=true]:h-16 group-data-[open=true]:w-16",
+          "md:group-hover:h-20 md:group-hover:w-20 md:group-data-[open=true]:h-20 md:group-data-[open=true]:w-20",
+        )}
+      />
+      <span className="mt-5 font-display text-base font-bold leading-tight text-cream md:text-lg">{pillar.title}</span>
+      <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:grid-rows-[1fr] group-data-[open=true]:grid-rows-[1fr]">
+        <span className="overflow-hidden">
+          <span
+            id={id}
+            className="block pt-3 text-sm leading-relaxed text-sage opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[open=true]:opacity-100 md:text-[0.95rem]"
+          >
+            {pillar.short}
+          </span>
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute bottom-3.5 right-3.5 grid h-7 w-7 place-items-center rounded-full border border-edge-2 text-sage transition-all duration-300 group-hover:rotate-45 group-hover:border-lime group-hover:text-accent group-data-[open=true]:rotate-45"
+      >
+        <Icon name="plus" className="h-3.5 w-3.5" strokeWidth={2} />
+      </span>
+    </button>
   );
 }

@@ -56,16 +56,16 @@
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* the light theme: a cool, slightly grey-green paper, white cards and
-   near-black type. Same green. */
+/* the light theme: a soft off-white paper (not pure white), slightly
+   lighter cards and near-black type. Same green. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f3f5f4;
-  --color-ink-2: #e9edeb;
-  --color-panel: #ffffff;
-  --color-panel-2: #f1f4f2;
-  --color-edge: #d8dedb;
-  --color-edge-2: #b6c0bb;
+  --color-ink: #ecede7;
+  --color-ink-2: #e3e5de;
+  --color-panel: #f7f7f2;
+  --color-panel-2: #ecede6;
+  --color-edge: #d3d6cd;
+  --color-edge-2: #b3b9af;
   --color-accent: #0a0f0d;
   --color-cream: #0a0f0d;
   --color-sage: #48524d;
@@ -97,6 +97,8 @@
   --stage-3: #0b0d0c;
   --stage-halo: rgba(0, 199, 130, 0.2);
   --stage-floor: rgba(0, 0, 0, 0.35);
+  /* land on the world map; the ShARE countries are the brand green */
+  --map-land: #1d3a2f;
   --glass-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 rgba(255, 255, 255, 0.025),
@@ -116,16 +118,17 @@
   --glow-2: rgba(0, 199, 130, 0.11);
   --glass-fill: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(255, 255, 255, 0.66) 45%,
-    rgba(255, 255, 255, 0.58) 70%,
+    rgba(251, 251, 247, 0.86) 0%,
+    rgba(249, 249, 244, 0.62) 45%,
+    rgba(247, 247, 242, 0.54) 70%,
     rgba(0, 199, 130, 0.07) 100%
   );
   --glass-border: rgba(10, 15, 13, 0.09);
-  --glass-spot: rgba(255, 255, 255, 0.9);
-  --stage-1: #ffffff;
-  --stage-2: #e4ebe7;
-  --stage-3: #c8d4ce;
+  --glass-spot: rgba(255, 255, 255, 0.75);
+  --stage-1: #f8f8f3;
+  --stage-2: #e2e5dd;
+  --stage-3: #c7cec3;
+  --map-land: #cfe6da;
   --stage-halo: rgba(0, 199, 130, 0.22);
   --stage-floor: rgba(10, 15, 13, 0.08);
   --glass-shadow:
@@ -408,6 +411,22 @@
   }
   to {
     transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* a band of light that passes across the green countries */
+@keyframes shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
   }
 }
 
@@ -754,6 +773,85 @@
     color: var(--color-cream);
   }
 
+  /* ---------- marquee ----------
+     A strip that scrolls on its own, forever: the track holds the items
+     twice and slides by half its width. Pauses under the pointer or focus. */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 50s) linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---------- world map ----------
+     The team's map split into two masks, so land and the ShARE countries
+     take the theme's colours. A band of light drifts across the green. */
+  .world-map {
+    position: relative;
+    aspect-ratio: 1547 / 756;
+  }
+  .world-map > span {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .world-map .map-land {
+    background: var(--map-land);
+    -webkit-mask-image: var(--land);
+    mask-image: var(--land);
+  }
+  .world-map .map-share {
+    background: linear-gradient(100deg, var(--color-lime) 40%, #9dffdb 50%, var(--color-lime) 60%);
+    background-size: 260% 100%;
+    animation: shimmer 7s ease-in-out infinite;
+    -webkit-mask-image: var(--share);
+    mask-image: var(--share);
+  }
+
+  /* ---------- a line that draws itself left to right ---------- */
+  .grow-line {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--ease-out-soft) var(--gd, 200ms);
+  }
+  .is-in .grow-line {
+    transform: scaleX(1);
+  }
+
+  /* ---------- the road (Join: one academic year) ---------- */
+  .road-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.4s var(--ease-in-out-soft) 0.2s;
+  }
+  .is-in .road-draw {
+    stroke-dashoffset: 0;
+  }
+  /* transform, not translate: Tailwind's translate utilities position
+     these elements with the translate property */
+  .road-stop {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s ease var(--sd, 0ms),
+      transform 0.7s var(--ease-out-soft) var(--sd, 0ms);
+  }
+  .is-in .road-stop {
+    opacity: 1;
+    transform: none;
+  }
+
   /* ---------- small motions ---------- */
 
   .anim-float,
@@ -825,5 +923,20 @@
   .line-mask > span {
     transform: none;
   }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .grow-line {
+    transform: none;
+  }
+  .road-draw {
+    stroke-dashoffset: 0;
+  }
+  .road-stop {
+    opacity: 1;
+    transform: none;
+  }
 }
-

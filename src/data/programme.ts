@@ -24,7 +24,7 @@ export const pillars: Pillar[] = [
   {
     icon: "corp",
     title: "Corporate Skills",
-    short: "40+ hours of training created by former McKinsey and BCG consultants.",
+    short: "40+ hours of training created by former MBB consultants.",
     full: "To bridge the gap between education and corporate life, we are trained with 40+ hours of corporate training created and delivered by former McKinsey and BCG consultants. Several important tool kits such as problem-solving, slide making, strategy, and communication are worked upon. These are then practiced by working on live consulting and startup projects.",
   },
   {
@@ -111,10 +111,6 @@ export const pedagogy = [
   {
     title: "Learning by Doing",
     body: "Students spend most of their time on real-world projects, building skills through hands-on practice.",
-  },
-  {
-    title: "Learning by Teaching",
-    body: "Second-year students mentor first-years, reinforcing their own understanding while guiding others.",
   },
 ];
 

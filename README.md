@@ -22,7 +22,7 @@ src/
   components/
     layout/      header, footer, page header, scroll handling
     ui/          the kit: Section, Card, Figure, Button, Chips, Modal, …
-    sections/    composed blocks (timelines, sliders, diagrams)
+    sections/    composed blocks (the road, marquee, world map, sliders)
       panels/    the tabbed panels inside What We Do and Team & Alumni
   pages/         one file per route
   lib/           small hooks and helpers
@@ -41,7 +41,7 @@ updating the site for a new year is editing data, not JSX:
 | `projects.ts` | every client project (the first is featured), client quotes |
 | `events.ts` | the year flow, World Seminar, events archive, Indian chapters, collaborations, weekly sessions |
 | `team.ts` | leadership, alumni by year, ShARE Global roles, alumni voices |
-| `legacy.ts` | the alumni archive rearranged for the Team page's timeline, wall and pathways |
+| `legacy.ts` | the alumni archive rearranged for the Team page's people wall and the Global / Regional Presidents |
 
 ## Photographs
 
@@ -56,7 +56,7 @@ are referenced from `team.ts` and show initials when a portrait is missing.
 | `/` | Home |
 | `/about` | About |
 | `/what-we-do/:tab` | Projects · Events · Networking · Weekly Sessions |
-| `/team` | Team & Alumni, one page. Sections: `#leadership`, `#timeline`, `#alumni`, `#global`, `#memories` |
+| `/team` | Team & Alumni, one page. Sections: `#leadership`, `#alumni`, `#global`, `#memories` |
 | `/join` | Join ShARE |
 | `/contact` | Contact (`?type=partner` and `?type=alum` preselect the enquiry) |
 

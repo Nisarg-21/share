@@ -51,7 +51,8 @@ export const brand = {
   share: asset("images/brand/share.png"),
   shareOnDark: asset("images/brand/share-on-dark.png"),
   ugac: asset("images/brand/ugac.png"),
-  ugacOnDark: asset("images/brand/ugac-on-dark.png"),
+  /** All white, for the dark theme. */
+  ugacOnDark: asset("images/brand/ugac-white.png"),
 };
 
 export const img = {
@@ -60,11 +61,6 @@ export const img = {
     "team/2025-26.jpg",
     "The ShARE IIT Bombay team photographed outside on campus",
     "3 / 2",
-  ),
-  globalMap: photo(
-    "home/global-map.jpg",
-    "World map marking the countries where ShARE runs its programme",
-    "1140 / 651",
   ),
   whatIsShare: photo(
     "glimpses/glimpse-2.jpg",
@@ -137,3 +133,12 @@ export const photoFor = (file: string | undefined, alt: string, note: string, ra
         ratio,
         file: "events/" + alt.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) + ".jpg",
       });
+
+/**
+ * The team's world map (mapimage.jpeg), split into two masks so the site can
+ * colour it per theme: every country, and the ShARE countries in green.
+ */
+export const worldMap = {
+  land: asset("images/networking/map-land.webp"),
+  share: asset("images/networking/map-share.webp"),
+};

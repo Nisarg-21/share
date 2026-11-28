@@ -1,11 +1,12 @@
 import Reveal from "@/components/ui/Reveal";
+import CountUp from "@/components/ui/CountUp";
 import { cn } from "@/lib/utils";
 
-type Stat = { display: string; label: string };
+type Stat = { value: number; display: string; label: string };
 
 /**
- * The global numbers as one band: big figures with short labels under them.
- * Used unchanged on Home and About.
+ * The global numbers as one band: big figures that count up as the band
+ * comes into view, with short labels under them. Used on Home and About.
  */
 export default function ImpactBand({ stats, className }: { stats: Stat[]; className?: string }) {
   return (
@@ -16,7 +17,7 @@ export default function ImpactBand({ stats, className }: { stats: Stat[]; classN
             <div
               key={stat.label}
               className={cn(
-                "flex flex-col-reverse gap-2 border-edge px-5 py-9 md:px-9 md:py-14",
+                "flex flex-col-reverse items-center gap-2 border-edge px-5 py-9 text-center md:px-9 md:py-14",
                 i % 2 === 1 && "border-l",
                 i >= 2 && "border-t lg:border-t-0",
                 i === 2 && "lg:border-l",
@@ -24,7 +25,7 @@ export default function ImpactBand({ stats, className }: { stats: Stat[]; classN
             >
               <dt className="text-sm font-medium text-sage md:text-base">{stat.label}</dt>
               <dd className="font-display text-[2.6rem] font-extrabold leading-none tracking-[-0.045em] text-accent md:text-7xl">
-                {stat.display}
+                <CountUp value={stat.value} display={stat.display} />
               </dd>
             </div>
           ))}

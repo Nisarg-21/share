@@ -11,7 +11,7 @@ export const home = {
   cta: "Explore ShARE",
   network: {
     label: "Global network",
-    title: "One programme, 50+ countries",
+    title: "One programme, 40+ countries",
     body: "ShARE is present in the top universities of the world like Oxford, Cambridge, HEC Paris, Berkeley, University of Amsterdam. In India, ShARE is present in some of the top IITs and IIMs such as IITB, IITD, IITM, IITK, IIM A, IIM B, IIM C, and many more.",
   },
   whatIsShare: {
@@ -171,13 +171,10 @@ export const contact = {
 
 
 export const team = {
-  heroTitle: ["Built at IIT Bombay.", "Carried forward by generations."],
-  heroLine: "Since 2011, students have built, led and grown the ShARE IIT Bombay chapter.",
   currentTitle: "Leadership Team 2026–27",
-  timelineTitle: "The legacy, year by year",
-  timelineNote: "Every President and Vice President in the leadership archive, from the founding team to today. Pick a year to see who led it.",
-  peopleTitle: "People who shaped ShARE",
-  peopleNote: "Everyone in the leadership archive. Open a portrait for their roles and years.",
+  /** Opens the Alumni part, in the team's words. */
+  peopleTitle: ["Built at IIT Bombay.", "Carried forward by generations."],
+  peopleNote: "Meet the people who shaped ShARE.",
   globalTitle: "From IIT Bombay to ShARE Global",
   globalNote: "Leaders of this chapter who went on to lead ShARE across South Asia and the world.",
   memoriesTitle: "Team Through the Years",

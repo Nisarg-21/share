@@ -32,10 +32,11 @@ export default function PageHeader({
     >
       <div className="container-x relative">
         <div className={cn("grid gap-10", aside && "lg:grid-cols-[1.25fr_1fr] lg:items-end")}>
-          <div>
+          {/* without anything alongside, the title is centred across the page */}
+          <div className={cn(!aside && "text-center")}>
             {label && (
               <Reveal from="none">
-                <p className="flex items-center gap-2.5 text-sm font-medium text-accent">
+                <p className={cn("flex items-center gap-2.5 text-sm font-medium text-accent", !aside && "justify-center")}>
                   <span aria-hidden="true" className="h-[3px] w-6 bg-lime" />
                   {label}
                 </p>
@@ -51,7 +52,7 @@ export default function PageHeader({
 
             {standfirst && (
               <Reveal delay={260}>
-                <p className="prose-share mt-8 max-w-2xl text-pretty md:text-lg">
+                <p className={cn("prose-share mt-8 max-w-2xl text-pretty md:text-lg", !aside && "mx-auto")}>
                   {standfirst}
                 </p>
               </Reveal>

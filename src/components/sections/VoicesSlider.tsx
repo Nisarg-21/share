@@ -25,10 +25,10 @@ export default function VoicesSlider() {
       aria-roledescription="carousel"
       aria-label="Alumni testimonials"
       onKeyDown={onKey}
-      className="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] md:gap-14"
+      className="grid gap-8 md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14"
     >
-      {/* portrait */}
-      <div key={`p-${index}`} className="anim-fade-up">
+      {/* portrait, about as tall as the testimonial beside it */}
+      <div key={`p-${index}`} className="anim-fade-up mx-auto w-56 md:w-full">
         <div className="portrait-stage relative isolate aspect-[4/5] overflow-hidden rounded-2xl border border-edge">
           {v.photo ? (
             <img

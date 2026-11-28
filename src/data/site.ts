@@ -45,7 +45,6 @@ export const nav: NavItem[] = [
     to: "/team",
     children: [
       { label: "Current Leadership", note: "The 2026–27 team", to: "/team#leadership" },
-      { label: "Legacy Timeline", note: "Every year since 2011", to: "/team#timeline" },
       { label: "Alumni", note: "The people who shaped ShARE", to: "/team#alumni" },
       { label: "Global Leadership", note: "From IIT Bombay to ShARE Global", to: "/team#global" },
       { label: "Team Memories", note: "Group photos through the years", to: "/team#memories" },
@@ -58,7 +57,7 @@ export const heroStats = [
   { value: 2500, display: "2,500+", label: "Students globally" },
   { value: 130, display: "130+", label: "Top universities" },
   { value: 3000, display: "3,000+", label: "Alumni" },
-  { value: 50, display: "50+", label: "Countries" },
+  { value: 40, display: "40+", label: "Countries" },
 ];
 
 export const globalStats = heroStats;

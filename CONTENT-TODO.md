@@ -18,8 +18,8 @@ The team answered most questions in *Website content doubts clarification.docx*.
 | `src/data/events.ts` → `collabs` | **#3: Inter-chapter Group Discussion** uses a stand-in photo (`glimpses/glimpse-4.jpg`, labelled "Representative photo" on the card) until a real one is supplied. |
 | `src/data/events.ts` → `events` | **Years for The CEO Way, Acing Case Prep and Paisa, Parliament, and Policy.** Not known; they sit under "Other years". |
 | `src/data/events.ts` | **Events from 2023–24 and 2024–25.** To be supplied later if any were held. |
-| Networking map | **The dotted world map** is drawn from the team's country list (`src/data/worldDots.ts`). The team will decide whether to keep it. The map from the content doc is still in `public/images/home/global-map.jpg` (`img.globalMap`) if they want it back. |
-| `src/data/site.ts` → stats, `src/data/events.ts` → `networkingIntro` | **Numbers to reconcile.** The team's list has 41 countries, but the site says "50+ countries". The approved text names Oxford, Cambridge, HEC Paris, Berkeley and the University of Amsterdam, which are not on the team's list (the Netherlands is not on it at all). |
+| `src/data/events.ts` → `networkingIntro`, `src/data/copy.ts` → `home.network` | **Universities named in the approved text.** It names Oxford, Cambridge, HEC Paris, Berkeley and the University of Amsterdam, which are not on the team's country list (the Netherlands is not on it at all). |
+| Join → One academic year | **The goal at the end of the road** reads "A Do Well Do Good future leader", worded from the programme's name. Confirm or replace. |
 | Stories | Hidden until there are articles. |
 
 ## Answered by the team
@@ -36,6 +36,25 @@ The team answered most questions in *Website content doubts clarification.docx*.
 - **Srinivas Pai:** testimonial and "Co-Founder" only, no company.
 - **Pan-India partnership** is no longer active: labelled "2021–22 · no longer active", written in the past tense.
 - **president.share.iitb@gmail.com** is the official email.
+
+## Feedback round (screenshots)
+
+- **Layout:** section headings, notes and long paragraphs are centred across the page instead of sitting on the left. Two-paragraph blocks sit side by side.
+- **Light theme** is a soft off-white (`#ecede7`) instead of near-white.
+- **UGAC logo** is all white in the dark theme (`ugac-white.png`).
+- **Countries:** "40+" everywhere (Home title, the numbers band, the map legend).
+- **Numbers** count up when they scroll into view (Home, About, Weekly Sessions).
+- **World map:** the team's `mapimage.jpeg`, split into two masks so it follows the theme (`public/images/networking/map-*.webp`). On Home it sits to the right of "One programme, 40+ countries"; it is also on Networking. The dotted map and the old content-doc map are removed.
+- **Tony Blair's quote** is a centred pull quote across the page (Home and About).
+- **Four pillars:** hovering or tapping a pillar shows its one line (the team's wording, "former MBB consultants").
+- **Alumni voices:** the portrait is smaller, about as tall as the testimonial.
+- **Glimpses** scroll on their own, edge to edge, and pause under the pointer.
+- **About:** the Do Well / Do Good boxes are centred, the green circle is gone, and the green rules draw in from left to right. The last mission line ("At ShARE IIT Bombay…") is bold. Expertise Network cards keep one height and swap the preview for the full text in place, so they stay aligned.
+- **Join:** "One academic year" is a winding road to the goal that draws itself, with each step appearing as the road reaches it (a vertical road on phones). "Learning by Teaching" is removed. The recruitment steps are three cards.
+- **Projects:** the clients are a collage of logos; hovering or tapping a logo lifts it and shows the client and the first lines; clicking it opens the full write-up.
+- **Pan-India partnership:** the six chapters are white cards in three rows of two.
+- **Weekly Sessions:** the closing note on the deliverables is centred across the page.
+- **Team & Alumni:** the photo collage at the top and the Legacy Timeline are removed. The Alumni part opens with "Built at IIT Bombay. Carried forward by generations. Meet the people who shaped ShARE." Global Leadership is two groups, Global Presidents and Regional Presidents, each a portrait with the name and only the year.
 
 ## Done from the brief
 
@@ -54,8 +73,7 @@ The team answered most questions in *Website content doubts clarification.docx*.
 
 | Part of the site | Source |
 |---|---|
-| World map (Networking) | **Team's country list** (clarification doc), drawn as dots from Natural Earth outlines so only those countries are highlighted. Replaces the content doc's light map image, which is kept in the repo. |
-| No map behind the Home / About numbers | **Final doc** says a map "can" sit there, so it is optional. It was tried and removed. |
+| World map (Home, Networking) | **The team's `mapimage.jpeg`**, sent with the screenshot feedback. Shown beside the Home network heading at the team's request. |
 | Liquid glass cards | **This repo**, commit "second iteration" (`.glass` + `useGlassPointer`). Not in either doc or the HTML concept. Restored and adapted for the light theme. The final doc only asks for consistent cards with "restrained hover" states. |
 | Moon / sun toggle | **Final doc** 1.1: a sun/moon control in the top-right of the header, with an accessible name and a visible active state. Placed after Join ShARE at the user's request. |
 | Home hero: headline + one team photo | **Final doc** 2: "a large real team/event photograph or carefully composed photo collage", plus Explore ShARE and Join ShARE buttons. The HTML concept had the team photo with no buttons; the final doc overrides that. The earlier second, inset photo was a design choice and has been removed. |
@@ -68,5 +86,5 @@ The team answered most questions in *Website content doubts clarification.docx*.
 ## Notes
 
 - **Alumni voices:** all five are kept, including Kshitiz Singhal, although the brief says four.
-- **The ShARE and UGAC logos** have dark lettering, so each has a lightened copy for dark backgrounds (`share-on-dark.png`, `ugac-on-dark.png`).
+- **The ShARE logo** has dark lettering, so it has a lightened copy for dark backgrounds (`share-on-dark.png`). The UGAC logo uses an all-white copy (`ugac-white.png`).
 - **Deep Shah's** portrait comes from `other images/deepshah.png`.

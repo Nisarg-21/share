@@ -65,11 +65,19 @@ export const people: Person[] = stops.filter((s) => !s.current).flatMap((s) => s
 export const isPresident = (p: Person) => p.roles.some((r) => /President/.test(r.title) && !/Vice/.test(r.title));
 export const isGlobalOrRegional = (p: Person) => p.roles.some((r) => r.scope !== "chapter");
 
-/**
- * The pathway band: everyone whose archive entry lists a regional or global
- * role, the two Global Presidents first as the doc features them. Each role
- * sits in its own column; only roles that are actually listed are shown.
- */
-export const pathways = ["Rahul Mallapur", "Aman Verma", "Aniruddh Shrivastava", "Divyanshu Solanki"]
-  .map((name) => people.find((p) => p.name === name))
-  .filter((p): p is Person => Boolean(p));
+/** One person in one ShARE Global or regional presidency. */
+export type Presidency = { name: string; photo?: string; years: string };
+
+const presidencies = (scope: Role["scope"]): Presidency[] =>
+  people
+    .flatMap((p) =>
+      p.roles
+        .filter((r) => r.scope === scope && /President/.test(r.title) && !/Vice/.test(r.title))
+        .map((r) => ({ name: p.name, photo: p.photo, years: r.years })),
+    )
+    .sort((a, b) => startEnd(a.years)[0] - startEnd(b.years)[0]);
+
+/** IIT Bombay alumni who served as Global President, oldest first. */
+export const globalPresidents = presidencies("global");
+/** IIT Bombay alumni who served as a regional (South / South East Asia) President. */
+export const regionalPresidents = presidencies("regional");

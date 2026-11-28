@@ -18,7 +18,7 @@ export default function Chips({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={cn("no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0", className)}
+      className={cn("no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0", className)}
     >
       {options.map((opt) => (
         <button

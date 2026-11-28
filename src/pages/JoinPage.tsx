@@ -11,6 +11,7 @@ import Reveal, { RevealLines } from "@/components/ui/Reveal";
 import Figure from "@/components/ui/Figure";
 import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
+import JourneyRoad from "@/components/sections/JourneyRoad";
 
 const YEARS = ["1st year", "2nd year", "3rd year", "4th year or above"];
 
@@ -59,20 +60,9 @@ export default function JoinPage() {
       {/* ───────────────────── one academic year ───────────────────── */}
       <Section divide>
         <SectionHead title="One academic year" note={`The program runs over ${join.duration.value} ${join.durationNote}`} />
-        <ol className="no-scrollbar -mx-5 mt-12 flex snap-x overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
-          {journey.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 80} className="w-[15rem] shrink-0 snap-start pr-6 md:w-auto">
-              <span className="relative flex items-center">
-                <span className="relative z-10 grid h-9 w-9 place-items-center rounded-full bg-lime font-display text-sm font-bold text-black">
-                  {i + 1}
-                </span>
-                {i < journey.length - 1 && <span aria-hidden="true" className="ml-3 h-px flex-1 bg-edge-2" />}
-              </span>
-              <h3 className="display-sm mt-5 text-cream">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sage">{step.note}</p>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="mt-8 md:mt-0">
+          <JourneyRoad steps={journey} goal="A Do Well Do Good future leader" />
+        </div>
       </Section>
 
       {/* ───────────────────────── modules ───────────────────────── */}
@@ -96,13 +86,15 @@ export default function JoinPage() {
       {/* ───────────────────────── how you learn ───────────────────────── */}
       <Section divide>
         <SectionHead title={join.pedagogyTitle} note={join.pedagogyNote} />
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-2">
           {pedagogy.map((item, i) => (
             <Reveal as="li" key={item.title} delay={i * 100} className="h-full">
-              <div className="glass flex h-full flex-col rounded-2xl p-7">
-                <Icon name={(["users", "spark", "lead"] as const)[i]} className="h-6 w-6 text-accent" strokeWidth={1.7} />
-                <h3 className="display-sm mt-6 text-cream">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-sage">{item.body}</p>
+              <div className="glass card-glow flex h-full flex-col items-center rounded-2xl p-8 text-center md:p-10">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-lime text-black">
+                  <Icon name={(["users", "spark"] as const)[i]} className="h-7 w-7" strokeWidth={1.7} />
+                </span>
+                <h3 className="display-md mt-6 text-cream">{item.title}</h3>
+                <p className="mt-3 max-w-md leading-relaxed text-sage md:text-lg">{item.body}</p>
               </div>
             </Reveal>
           ))}
@@ -112,23 +104,27 @@ export default function JoinPage() {
       {/* ───────────────────── recruitment process ───────────────────── */}
       <Section divide>
         <SectionHead title="Recruitment process" note="Recruitment usually takes place in August, after the Pre-Recruitment Challenge in July." />
-        <p className="mt-8 max-w-3xl text-cream md:text-lg">
+        <p className="mx-auto mt-8 max-w-4xl text-center text-cream md:text-lg">
           <span className="font-semibold">Who can apply: </span>
           <span className="text-sage">{eligibility}</span>
         </p>
-        <ol className="mt-8 max-w-3xl divide-y divide-edge border-y border-edge">
+        <ol className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-3">
           {recruitmentSteps.map((step, i) => (
-            <li key={step.title} className="grid grid-cols-[auto_1fr_auto] items-start gap-5 py-6">
-              <span className="font-display text-2xl font-bold text-sage-2">{i + 1}</span>
-              <span>
-                <span className="display-sm block text-cream">{step.title}</span>
+            <Reveal as="li" key={step.title} delay={i * 100} className="h-full">
+              <div className="glass flex h-full flex-col rounded-2xl p-6 md:p-7">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-lime font-display font-extrabold text-black">
+                    {i + 1}
+                  </span>
+                  <span className="rounded-full border border-edge-2 px-2.5 py-1 text-xs font-semibold text-sage">
+                    {step.status}
+                  </span>
+                </span>
+                <span className="display-sm mt-5 block text-cream">{step.title}</span>
                 <span className="mt-1 block text-sm font-semibold text-accent">{step.when}</span>
-                <span className="mt-1.5 block text-sm leading-relaxed text-sage">{step.note}</span>
-              </span>
-              <span className="rounded-full border border-edge-2 px-2.5 py-1 text-xs font-semibold text-sage">
-                {step.status}
-              </span>
-            </li>
+                <span className="mt-2 block text-sm leading-relaxed text-sage">{step.note}</span>
+              </div>
+            </Reveal>
           ))}
         </ol>
       </Section>
